@@ -1,0 +1,18 @@
+<!-- 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="默认头像">
+  <defs>
+    <linearGradient id="xu_avatar_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff9c4"/>
+      <stop offset="1" stop-color="#ffe60f"/>
+    </linearGradient>
+    <linearGradient id="xu_avatar_body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f2f2f2"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="100" fill="url(#xu_avatar_bg)"/>
+  <circle cx="100" cy="78" r="34" fill="url(#xu_avatar_body)"/>
+  <path d="M42 176c0-32 26-58 58-58s58 26 58 58" fill="url(#xu_avatar_body)"/>
+  <circle cx="150" cy="52" r="10" fill="#1a1a1a" opacity="0.14"/>
+  <circle cx="52" cy="142" r="7" fill="#ffffff" opacity="0.7"/>
+</svg>

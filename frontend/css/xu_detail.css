@@ -1,0 +1,378 @@
+/* 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash */
+
+/* ========== 详情主图 ========== */
+.xu_topbar .xu_topbar-btn {
+  width: 44px;
+  height: 44px;
+}
+
+.xu_detail-hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: var(--xu_radius_lg);
+  background: var(--xu_soft);
+  box-shadow: var(--xu_shadow);
+  animation: xu_fade-up 0.5s ease both;
+}
+
+.xu_detail-hero img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.xu_detail-condition {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(26, 26, 26, 0.86);
+  color: var(--xu_yellow);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* ========== 主信息卡片 ========== */
+.xu_detail-main {
+  margin-top: 12px;
+  padding: 15px 14px;
+  animation: xu_fade-up 0.5s ease both;
+  animation-delay: 0.06s;
+}
+
+.xu_detail-title {
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.xu_detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.xu_detail-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 13px 0 0;
+}
+
+.xu_detail-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--xu_bg);
+  min-width: 0;
+}
+
+.xu_detail-meta-item dt {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11.5px;
+  color: var(--xu_muted);
+}
+
+.xu_detail-meta-item dt .xu_icon {
+  color: var(--xu_yellow_deep);
+}
+
+.xu_detail-meta-item dd {
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--xu_text);
+}
+
+.xu_detail-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 11px;
+}
+
+/* ========== 通用区块 ========== */
+.xu_detail-block {
+  margin-top: 12px;
+  padding: 14px;
+  animation: xu_fade-up 0.5s ease both;
+  animation-delay: 0.12s;
+}
+
+.xu_detail-block-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 9px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.xu_detail-block-title::before {
+  content: "";
+  width: 4px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--xu_yellow_deep);
+}
+
+.xu_detail-desc {
+  font-size: 13.5px;
+  line-height: 1.78;
+  color: #4a4a50;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* ========== 发布者 ========== */
+.xu_detail-owner {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.xu_detail-avatar {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--xu_soft);
+  border: 2px solid var(--xu_yellow_soft);
+}
+
+.xu_detail-owner-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.xu_detail-owner-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.xu_detail-owner-sub {
+  font-size: 11.5px;
+  color: var(--xu_muted);
+}
+
+.xu_detail-contact {
+  margin-top: 11px;
+  padding: 11px 12px;
+  border-radius: 11px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.xu_detail-contact--ok {
+  background: rgba(18, 183, 106, 0.08);
+  border: 1px solid rgba(18, 183, 106, 0.22);
+  color: #15803d;
+}
+
+.xu_detail-contact--locked {
+  background: var(--xu_bg);
+  border: 1px dashed var(--xu_line);
+  color: var(--xu_muted);
+}
+
+.xu_detail-contact-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.xu_detail-contact-row strong {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 14px;
+  letter-spacing: 0.03em;
+}
+
+.xu_detail-contact-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--xu_yellow);
+  color: var(--xu_black);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.xu_detail-contact-link:active {
+  transform: scale(0.96);
+  background: var(--xu_yellow_deep);
+}
+
+/* ========== 收藏操作 ========== */
+.xu_detail-actions {
+  margin-top: 14px;
+}
+
+.xu_detail-fav {
+  border: 1px solid var(--xu_line);
+  background: var(--xu_white);
+  color: var(--xu_text);
+  transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.18s ease;
+}
+
+.xu_detail-fav .xu_icon {
+  color: var(--xu_red);
+  transition: transform 0.2s ease;
+}
+
+.xu_detail-fav:active .xu_icon {
+  transform: scale(1.18);
+}
+
+.xu_detail-fav--active {
+  background: var(--xu_yellow_soft);
+  border-color: var(--xu_yellow_deep);
+  color: #7a5d00;
+  font-weight: 700;
+}
+
+/* ========== 相关推荐 ========== */
+.xu_detail-recommend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.xu_rec-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--xu_line);
+  border-radius: var(--xu_radius);
+  background: var(--xu_white);
+  min-width: 0;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.xu_rec-card:active {
+  transform: scale(0.975);
+  border-color: rgba(245, 196, 0, 0.75);
+  box-shadow: 0 6px 16px rgba(245, 196, 0, 0.16);
+}
+
+.xu_rec-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--xu_soft);
+}
+
+.xu_rec-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.xu_rec-card:active .xu_rec-cover img {
+  transform: scale(1.04);
+}
+
+.xu_rec-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 9px 10px;
+  min-width: 0;
+}
+
+.xu_rec-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  min-height: 35px;
+}
+
+.xu_rec-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--xu_muted);
+  min-width: 0;
+}
+
+.xu_rec-meta span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ========== 错误状态 ========== */
+.xu_detail-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 40px;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.xu_detail-error-title {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.xu_detail-error-text {
+  font-size: 13px;
+  color: var(--xu_muted);
+  margin-bottom: 4px;
+}
+
+/* ========== 小屏适配 ========== */
+@media (max-width: 359px) {
+  .xu_detail-title {
+    font-size: 17px;
+  }
+
+  .xu_detail-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .xu_detail-main,
+  .xu_detail-block {
+    padding: 12px;
+  }
+}

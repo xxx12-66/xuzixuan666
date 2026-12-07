@@ -1,0 +1,465 @@
+// 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+
+(function () {
+  'use strict';
+
+  var xu_fallbackImage = '/images/item-other.svg';
+  var xu_defaultAvatar = 'images/avatar-default.svg';
+  var xu_recentKey = 'xu_recent_items';
+  var xu_recentMax = 6;
+  var xu_itemId = 0;
+  var xu_item = null;
+  var xu_favPending = false;
+
+  var xu_statusNode = document.getElementById('xu_detail_status');
+  var xu_errorNode = document.getElementById('xu_detail_error');
+  var xu_errorTitle = document.getElementById('xu_detail_error_title');
+  var xu_errorText = document.getElementById('xu_detail_error_text');
+  var xu_contentNode = document.getElementById('xu_detail_content');
+  var xu_favBtn = document.getElementById('xu_detail_fav');
+  var xu_favTopBtn = document.getElementById('xu_detail_fav_top');
+  var xu_favIcon = document.getElementById('xu_detail_fav_icon');
+  var xu_favText = document.getElementById('xu_detail_fav_text');
+  var xu_favTopIcon = document.getElementById('xu_detail_fav_top_icon');
+  var xu_recommendNode = document.getElementById('xu_detail_recommend');
+  var xu_recommendStatus = document.getElementById('xu_detail_recommend_status');
+
+  /**
+   * HTML 转义
+   * @param {*} xu_value 原始值
+   * @returns {string}
+   */
+  function xu_escape(xu_value) {
+    return String(xu_value === undefined || xu_value === null ? '' : xu_value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  /**
+   * 时间格式化
+   * @param {string} xu_value 时间
+   * @returns {string}
+   */
+  function xu_timeText(xu_value) {
+    if (window.xu_formatTime) {
+      return window.xu_formatTime(xu_value);
+    }
+    return xu_value ? String(xu_value) : '';
+  }
+
+  /**
+   * 图片失败占位
+   * @param {HTMLElement} xu_container 容器
+   */
+  function xu_bindImageFallback(xu_container) {
+    var xu_images = xu_container.querySelectorAll('img[data-xu-fallback]');
+    Array.prototype.forEach.call(xu_images, function (xu_img) {
+      xu_img.addEventListener('error', function () {
+        var xu_fallback = xu_img.getAttribute('data-xu-avatar') === '1' ? xu_defaultAvatar : xu_fallbackImage;
+        if (xu_img.getAttribute('src') !== xu_fallback) {
+          xu_img.setAttribute('src', xu_fallback);
+        }
+      });
+    });
+  }
+
+  /**
+   * 显示错误状态
+   * @param {string} xu_title 标题
+   * @param {string} xu_text 说明
+   */
+  function xu_showError(xu_title, xu_text) {
+    if (xu_statusNode) {
+      xu_statusNode.classList.add('xu_hide');
+    }
+    if (xu_contentNode) {
+      xu_contentNode.classList.add('xu_hide');
+    }
+    if (xu_errorTitle) {
+      xu_errorTitle.textContent = xu_title;
+    }
+    if (xu_errorText) {
+      xu_errorText.textContent = xu_text;
+    }
+    if (xu_errorNode) {
+      xu_errorNode.classList.remove('xu_hide');
+    }
+    if (xu_favTopBtn) {
+      xu_favTopBtn.disabled = true;
+    }
+    if (xu_favBtn) {
+      xu_favBtn.disabled = true;
+    }
+  }
+
+  /**
+   * 渲染收藏按钮状态
+   * @param {boolean} xu_favorited 是否已收藏
+   */
+  function xu_renderFavState(xu_favorited) {
+    var xu_iconName = xu_favorited ? 'favorite' : 'favorite_border';
+    var xu_label = xu_favorited ? '已收藏' : '收藏物品';
+    if (xu_favIcon) {
+      xu_favIcon.textContent = xu_iconName;
+    }
+    if (xu_favTopIcon) {
+      xu_favTopIcon.textContent = xu_iconName;
+    }
+    if (xu_favText) {
+      xu_favText.textContent = xu_label;
+    }
+    if (xu_favBtn) {
+      xu_favBtn.disabled = false;
+      xu_favBtn.classList.toggle('xu_detail-fav--active', !!xu_favorited);
+      xu_favBtn.setAttribute('aria-pressed', xu_favorited ? 'true' : 'false');
+    }
+    if (xu_favTopBtn) {
+      xu_favTopBtn.disabled = false;
+      xu_favTopBtn.setAttribute('aria-label', xu_favorited ? '取消收藏' : '收藏物品');
+    }
+  }
+
+  /**
+   * 写入最近浏览（最多 6 条）
+   * @param {object} xu_record 物品信息
+   */
+  function xu_writeRecent(xu_record) {
+    try {
+      var xu_raw = window.localStorage.getItem(xu_recentKey);
+      var xu_list = xu_raw ? JSON.parse(xu_raw) : [];
+      if (!Array.isArray(xu_list)) {
+        xu_list = [];
+      }
+      xu_list = xu_list.filter(function (xu_entry) {
+        return xu_entry && String(xu_entry.id) !== String(xu_record.id);
+      });
+      xu_list.unshift(xu_record);
+      window.localStorage.setItem(xu_recentKey, JSON.stringify(xu_list.slice(0, xu_recentMax)));
+    } catch (xu_error) {
+      console.error('[xu_detail] 写入最近浏览失败：', xu_error);
+    }
+  }
+
+  /**
+   * 生成推荐卡片
+   * @param {object} xu_rec 推荐物品
+   * @returns {string}
+   */
+  function xu_recCardHtml(xu_rec) {
+    return '' +
+      '<a class="xu_rec-card" href="detail.html?id=' + encodeURIComponent(xu_rec.id) + '">' +
+        '<span class="xu_rec-cover"><img src="' + xu_escape(xu_rec.imagePath || xu_fallbackImage) + '" alt="' + xu_escape(xu_rec.title) + '" loading="lazy" data-xu-fallback="1"></span>' +
+        '<span class="xu_rec-body">' +
+          '<span class="xu_rec-title">' + xu_escape(xu_rec.title) + '</span>' +
+          '<span class="xu_rec-meta">' +
+            '<span>' + xu_escape(xu_rec.conditionLevel || '') + '</span>' +
+            '<span>' + xu_escape(xu_rec.distanceKm) + 'km</span>' +
+          '</span>' +
+        '</span>' +
+      '</a>';
+  }
+
+  /**
+   * 渲染相关推荐
+   * @param {Array} xu_list 推荐列表
+   */
+  function xu_renderRecommend(xu_list) {
+    if (!xu_recommendNode) {
+      return;
+    }
+    var xu_items = Array.isArray(xu_list) ? xu_list.filter(function (xu_rec) {
+      return xu_rec && String(xu_rec.id) !== String(xu_itemId);
+    }).slice(0, 4) : [];
+
+    if (!xu_items.length) {
+      xu_recommendNode.innerHTML = '';
+      if (xu_recommendStatus) {
+        xu_recommendStatus.textContent = '暂无相关推荐，去看看其他闲置吧。';
+        xu_recommendStatus.className = 'xu_status xu_status--info';
+      }
+      return;
+    }
+
+    if (xu_recommendStatus) {
+      xu_recommendStatus.classList.add('xu_hide');
+    }
+    xu_recommendNode.innerHTML = xu_items.map(xu_recCardHtml).join('');
+    xu_bindImageFallback(xu_recommendNode);
+  }
+
+  /**
+   * 按分类加载同类推荐
+   * @param {number} xu_categoryId 分类 ID
+   */
+  function xu_fallbackRecommend(xu_categoryId) {
+    if (!xu_categoryId) {
+      xu_renderRecommend([]);
+      return;
+    }
+    window.xu_api('/api/items?page=1&size=5&categoryId=' + encodeURIComponent(xu_categoryId)).then(function (xu_data) {
+      var xu_list = xu_data && Array.isArray(xu_data.list) ? xu_data.list : [];
+      xu_renderRecommend(xu_list);
+      console.log('[xu_detail] 同类推荐加载完成：', xu_list);
+    }).catch(function (xu_error) {
+      console.error('[xu_detail] 同类推荐加载失败：', xu_error);
+      if (xu_recommendStatus) {
+        xu_recommendStatus.textContent = '相关推荐加载失败：' + (xu_error.message || '网络异常');
+        xu_recommendStatus.className = 'xu_status xu_status--error';
+      }
+    });
+  }
+
+  /**
+   * 渲染详情
+   * @param {object} xu_data 详情数据
+   */
+  function xu_renderDetail(xu_data) {
+    xu_item = xu_data;
+
+    if (document.title.indexOf(xu_data.title) < 0) {
+      document.title = xu_data.title + ' | 校园物品互助平台';
+    }
+
+    var xu_image = document.getElementById('xu_detail_image');
+    if (xu_image) {
+      xu_image.src = xu_data.imagePath || xu_fallbackImage;
+      xu_image.alt = xu_data.title || '物品图片';
+      xu_image.setAttribute('data-xu-fallback', '1');
+      xu_bindImageFallback(xu_contentNode);
+    }
+
+    var xu_condition = document.getElementById('xu_detail_condition');
+    if (xu_condition) {
+      xu_condition.textContent = xu_data.conditionLevel || '成色未知';
+    }
+
+    var xu_title = document.getElementById('xu_detail_title');
+    if (xu_title) {
+      xu_title.textContent = xu_data.title || '未命名物品';
+    }
+
+    var xu_tags = document.getElementById('xu_detail_tags');
+    if (xu_tags) {
+      xu_tags.innerHTML = '' +
+        '<span class="xu_tag xu_tag--primary">' + xu_escape(xu_data.conditionLevel) + '</span>' +
+        '<span class="xu_tag xu_tag--dark">' + xu_escape(xu_data.exchangeType) + '</span>' +
+        '<span class="xu_tag xu_tag--outline">' + xu_escape(xu_data.categoryName) + '</span>';
+    }
+
+    var xu_distance = document.getElementById('xu_detail_distance');
+    if (xu_distance) {
+      xu_distance.textContent = (xu_data.distanceKm !== undefined ? xu_data.distanceKm : '-') + ' km';
+    }
+    var xu_location = document.getElementById('xu_detail_location');
+    if (xu_location) {
+      xu_location.textContent = xu_data.location || '未填写';
+    }
+    var xu_available = document.getElementById('xu_detail_available');
+    if (xu_available) {
+      xu_available.textContent = xu_data.availableTime || '时间灵活';
+    }
+    var xu_category = document.getElementById('xu_detail_category');
+    if (xu_category) {
+      xu_category.textContent = xu_data.categoryName || '其他';
+    }
+
+    var xu_tagList = document.getElementById('xu_detail_tag_list');
+    if (xu_tagList) {
+      var xu_tagsArray = Array.isArray(xu_data.tags) ? xu_data.tags : [];
+      xu_tagList.innerHTML = xu_tagsArray.map(function (xu_tag) {
+        return '<span class="xu_tag xu_tag--outline">#' + xu_escape(xu_tag) + '</span>';
+      }).join('');
+    }
+
+    var xu_desc = document.getElementById('xu_detail_desc');
+    if (xu_desc) {
+      xu_desc.textContent = xu_data.description || '发布者暂未填写详细描述。';
+    }
+
+    var xu_avatar = document.getElementById('xu_detail_avatar');
+    if (xu_avatar) {
+      xu_avatar.src = xu_data.ownerAvatar || xu_defaultAvatar;
+      xu_avatar.alt = (xu_data.ownerNickname || '发布者') + '的头像';
+      xu_avatar.setAttribute('data-xu-fallback', '1');
+      xu_avatar.setAttribute('data-xu-avatar', '1');
+      xu_bindImageFallback(xu_contentNode);
+    }
+
+    var xu_owner = document.getElementById('xu_detail_owner');
+    if (xu_owner) {
+      xu_owner.textContent = xu_data.ownerNickname || '匿名同学';
+    }
+    var xu_time = document.getElementById('xu_detail_time');
+    if (xu_time) {
+      xu_time.textContent = '发布于 ' + (xu_timeText(xu_data.createdAt) || '未知时间');
+    }
+
+    var xu_contact = document.getElementById('xu_detail_contact');
+    if (xu_contact) {
+      if (window.xu_getToken && window.xu_getToken()) {
+        if (xu_data.ownerPhone) {
+          xu_contact.className = 'xu_detail-contact xu_detail-contact--ok';
+          xu_contact.innerHTML = '' +
+            '<div class="xu_detail-contact-row">' +
+              '<i class="xu_icon xu_icon--sm" aria-hidden="true">phone</i>' +
+              '<strong>' + xu_escape(xu_data.ownerPhone) + '</strong>' +
+            '</div>';
+        } else {
+          xu_contact.className = 'xu_detail-contact xu_detail-contact--locked';
+          xu_contact.textContent = '发布者未填写联系方式，可在“我的”页面查看匹配记录。';
+        }
+      } else {
+        xu_contact.className = 'xu_detail-contact xu_detail-contact--locked';
+        xu_contact.innerHTML = '' +
+          '<div class="xu_detail-contact-row">' +
+            '<i class="xu_icon xu_icon--sm" aria-hidden="true">lock</i>' +
+            '<span>登录后可见发布者联系方式</span>' +
+          '</div>' +
+          '<a class="xu_detail-contact-link" href="login.html?redirect=' + encodeURIComponent(window.location.pathname + window.location.search) + '">' +
+            '<i class="xu_icon xu_icon--sm" aria-hidden="true">login</i>去登录' +
+          '</a>';
+      }
+    }
+
+    xu_renderFavState(xu_data.favorited === true);
+
+    var xu_recommendations = Array.isArray(xu_data.recommendations) ? xu_data.recommendations : [];
+    xu_renderRecommend(xu_recommendations);
+    if (!xu_recommendations.length) {
+      xu_fallbackRecommend(xu_data.categoryId);
+    }
+
+    if (xu_statusNode) {
+      xu_statusNode.classList.add('xu_hide');
+    }
+    if (xu_errorNode) {
+      xu_errorNode.classList.add('xu_hide');
+    }
+    if (xu_contentNode) {
+      xu_contentNode.classList.remove('xu_hide');
+    }
+
+    xu_writeRecent({
+      id: xu_data.id,
+      title: xu_data.title,
+      imagePath: xu_data.imagePath || xu_fallbackImage,
+      conditionLevel: xu_data.conditionLevel,
+      distanceKm: xu_data.distanceKm,
+      location: xu_data.location,
+      viewedAt: new Date().toISOString()
+    });
+
+    console.log('[xu_detail] 详情加载完成：', xu_data);
+  }
+
+  /**
+   * 加载详情
+   */
+  function xu_loadDetail() {
+    window.xu_api('/api/items/' + xu_itemId).then(function (xu_data) {
+      if (!xu_data) {
+        xu_showError('物品不存在', '没有找到对应的物品信息。');
+        return;
+      }
+      xu_renderDetail(xu_data);
+    }).catch(function (xu_error) {
+      console.error('[xu_detail] 详情加载失败：', xu_error);
+      if (Number(xu_error.code) === 404) {
+        xu_showError('物品不存在', '该物品可能已被删除或下架。');
+      } else if (Number(xu_error.code) === 400) {
+        xu_showError('物品编号不合法', '请从闲置列表重新选择物品。');
+      } else {
+        xu_showError('详情加载失败', (xu_error.message || '网络异常') + '，请稍后重试。');
+      }
+    });
+  }
+
+  /**
+   * 切换收藏状态
+   */
+  function xu_toggleFavorite() {
+    if (!xu_item || xu_favPending) {
+      return;
+    }
+    if (!window.xu_getToken || !window.xu_getToken()) {
+      if (window.xu_toast) {
+        window.xu_toast('请先登录后再收藏', 'error');
+      }
+      window.setTimeout(function () {
+        window.location.href = 'login.html?redirect=' + encodeURIComponent(window.location.pathname + window.location.search);
+      }, 700);
+      return;
+    }
+
+    var xu_nextFavorited = !(xu_item.favorited === true);
+    var xu_method = xu_nextFavorited ? 'POST' : 'DELETE';
+
+    xu_favPending = true;
+    if (xu_favBtn) {
+      xu_favBtn.disabled = true;
+    }
+    if (xu_favTopBtn) {
+      xu_favTopBtn.disabled = true;
+    }
+
+    window.xu_api('/api/user/favorites/' + xu_item.id, { method: xu_method }).then(function (xu_data) {
+      xu_favPending = false;
+      xu_item.favorited = xu_data && xu_data.favorited !== undefined ? xu_data.favorited === true : xu_nextFavorited;
+      xu_renderFavState(xu_item.favorited);
+      if (window.xu_toast) {
+        window.xu_toast(xu_item.favorited ? '已加入收藏' : '已取消收藏', 'success');
+      }
+      console.log('[xu_detail] 收藏状态更新：', xu_data);
+    }).catch(function (xu_error) {
+      xu_favPending = false;
+      xu_renderFavState(xu_item.favorited === true);
+      console.error('[xu_detail] 收藏操作失败：', xu_error);
+      if (window.xu_toast) {
+        window.xu_toast('操作失败：' + (xu_error.message || '网络异常'), 'error');
+      }
+    });
+  }
+
+  /**
+   * 初始化返回按钮
+   */
+  function xu_initBack() {
+    var xu_back = document.getElementById('xu_detail_back');
+    if (!xu_back) {
+      return;
+    }
+    xu_back.addEventListener('click', function (xu_event) {
+      if (window.history.length > 1) {
+        xu_event.preventDefault();
+        window.history.back();
+      }
+    });
+  }
+
+  /* ---------- 初始化 ---------- */
+  xu_initBack();
+
+  xu_itemId = parseInt(window.xu_query ? window.xu_query('id') : '', 10);
+  if (!Number.isFinite(xu_itemId) || xu_itemId < 1) {
+    xu_showError('缺少物品编号', '请从闲置列表或首页选择物品后进入详情页。');
+    console.error('[xu_detail] URL 缺少合法的 id 参数');
+  } else {
+    xu_loadDetail();
+  }
+
+  if (xu_favBtn) {
+    xu_favBtn.addEventListener('click', xu_toggleFavorite);
+  }
+  if (xu_favTopBtn) {
+    xu_favTopBtn.addEventListener('click', xu_toggleFavorite);
+  }
+
+  if (window.xu_initBottomNav) {
+    window.xu_initBottomNav('list');
+  }
+
+  console.log('[xu_detail] 详情页初始化完成，物品 ID：' + xu_itemId);
+})();

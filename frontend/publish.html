@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<!-- 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffe60f">
+  <meta name="description" content="校园物品互助平台 - 发布闲置 - 徐梓轩 24001011020">
+  <title>发布闲置 | 校园物品互助平台</title>
+  <link rel="stylesheet" href="css/xu_common.css">
+  <link rel="stylesheet" href="css/xu_publish.css">
+  <link rel="stylesheet" href="css/xu_pc.css">
+</head>
+<body>
+  <div class="xu_app">
+    <header class="xu_topbar xu_topbar--light">
+      <a class="xu_back" href="index.html">
+        <i class="xu_icon xu_icon--sm" aria-hidden="true">arrow_back</i>
+        返回
+      </a>
+      <span class="xu_topbar-spacer"></span>
+      <span class="xu_topbar-title">发布闲置</span>
+    </header>
+
+    <main class="xu_page xu_pub_main">
+      <form id="xu_pub_form" class="xu_form" novalidate>
+        <section class="xu_pub_panel">
+          <h2 class="xu_pub_heading">
+            <span class="xu_pub_step">01</span>
+            基本信息
+          </h2>
+
+          <label class="xu_field xu_pub_field--wide" for="xu_pub_title">
+            <span class="xu_field-label">物品标题</span>
+            <input id="xu_pub_title" name="title" class="xu_input" type="text"
+                   placeholder="例如：九成新机械键盘，支持物物交换" maxlength="100" required>
+            <span class="xu_pub_hint">最多 100 个字符，写清物品名称与亮点。</span>
+          </label>
+
+          <label class="xu_field xu_pub_field--wide" for="xu_pub_description">
+            <span class="xu_field-label">物品种类与描述</span>
+            <textarea id="xu_pub_description" name="description" class="xu_textarea"
+                      placeholder="描述物品用途、成色、瑕疵和使用说明…" maxlength="500" required></textarea>
+            <span class="xu_pub_hint">最多 500 个字符，如实描述有助于更快匹配。</span>
+          </label>
+
+          <div class="xu_field">
+            <label class="xu_field-label" for="xu_pub_category">所属分类</label>
+            <select id="xu_pub_category" name="categoryId" class="xu_select" required>
+              <option value="">正在加载分类…</option>
+            </select>
+            <span id="xu_pub_category_hint" class="xu_pub_hint">分类数据来自 /api/categories。</span>
+            <button id="xu_pub_category_retry" class="xu_pub_retry" type="button" hidden>重新加载分类</button>
+          </div>
+
+          <label class="xu_field" for="xu_pub_condition">
+            <span class="xu_field-label">物品成色</span>
+            <select id="xu_pub_condition" name="conditionLevel" class="xu_select">
+              <option value="全新">全新</option>
+              <option value="几乎全新">几乎全新</option>
+              <option value="轻微使用" selected>轻微使用</option>
+              <option value="明显使用">明显使用</option>
+              <option value="有磨损">有磨损</option>
+            </select>
+          </label>
+
+          <label class="xu_field" for="xu_pub_exchange">
+            <span class="xu_field-label">交易方式</span>
+            <select id="xu_pub_exchange" name="exchangeType" class="xu_select">
+              <option value="赠送">赠送</option>
+              <option value="物物交换">物物交换</option>
+              <option value="低价转让">低价转让</option>
+              <option value="免费借用">免费借用</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="xu_pub_panel">
+          <h2 class="xu_pub_heading">
+            <span class="xu_pub_step">02</span>
+            特征标签
+          </h2>
+          <p class="xu_pub_hint">可多选，标签会参与智能匹配打分。</p>
+          <div id="xu_pub_tags" class="xu_pub_chips" role="group" aria-label="特征标签">
+            <button class="xu_pub_chip" type="button" data-xu-tag="数码" aria-pressed="false">数码</button>
+            <button class="xu_pub_chip" type="button" data-xu-tag="学习" aria-pressed="false">学习</button>
+            <button class="xu_pub_chip" type="button" data-xu-tag="生活" aria-pressed="false">生活</button>
+            <button class="xu_pub_chip" type="button" data-xu-tag="运动" aria-pressed="false">运动</button>
+            <button class="xu_pub_chip" type="button" data-xu-tag="免费" aria-pressed="false">免费</button>
+            <button class="xu_pub_chip" type="button" data-xu-tag="急转" aria-pressed="false">急转</button>
+          </div>
+        </section>
+
+        <section class="xu_pub_panel">
+          <h2 class="xu_pub_heading">
+            <span class="xu_pub_step">03</span>
+            地点与时间
+          </h2>
+
+          <label class="xu_field" for="xu_pub_location">
+            <span class="xu_field-label">交易地点</span>
+            <input id="xu_pub_location" name="location" class="xu_input" type="text"
+                   placeholder="例如：东区宿舍 3 栋楼下快递点" maxlength="100" required>
+          </label>
+
+          <div class="xu_field xu_pub_field--wide">
+            <div class="xu_pub_range-head">
+              <label class="xu_field-label" for="xu_pub_distance">可接受距离</label>
+              <span id="xu_pub_distance_value" class="xu_pub_range-value">2 km</span>
+            </div>
+            <input id="xu_pub_distance" name="distanceKm" class="xu_pub_range" type="range"
+                   min="0" max="20" step="0.5" value="2">
+            <span class="xu_pub_hint">拖动滑块设置 0-20 km 的校内距离范围。</span>
+          </div>
+
+          <label class="xu_field" for="xu_pub_available">
+            <span class="xu_field-label">可用时间</span>
+            <select id="xu_pub_available" name="availableTime" class="xu_select">
+              <option value="今天">今天</option>
+              <option value="两天内">两天内</option>
+              <option value="本周" selected>本周</option>
+              <option value="周末">周末</option>
+              <option value="不限">不限</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="xu_pub_panel">
+          <h2 class="xu_pub_heading">
+            <span class="xu_pub_step">04</span>
+            物品图片
+          </h2>
+          <p class="xu_pub_hint">从本地示意图中选择一张作为封面。</p>
+          <div id="xu_pub_images" class="xu_pub_images" role="radiogroup" aria-label="物品图片">
+            <label class="xu_pub_image xu_pub_image--on">
+              <input type="radio" name="imagePath" value="/images/item-digital.svg" checked>
+              <img src="images/item-digital.svg" alt="数码好物示意图">
+              <span class="xu_pub_image-name">数码好物</span>
+              <span class="xu_pub_image-check"><i class="xu_icon xu_icon--sm" aria-hidden="true">check</i></span>
+            </label>
+            <label class="xu_pub_image">
+              <input type="radio" name="imagePath" value="/images/item-book.svg">
+              <img src="images/item-book.svg" alt="教材书籍示意图">
+              <span class="xu_pub_image-name">教材书籍</span>
+              <span class="xu_pub_image-check"><i class="xu_icon xu_icon--sm" aria-hidden="true">check</i></span>
+            </label>
+            <label class="xu_pub_image">
+              <input type="radio" name="imagePath" value="/images/item-clothes.svg">
+              <img src="images/item-clothes.svg" alt="衣物穿搭示意图">
+              <span class="xu_pub_image-name">衣物穿搭</span>
+              <span class="xu_pub_image-check"><i class="xu_icon xu_icon--sm" aria-hidden="true">check</i></span>
+            </label>
+            <label class="xu_pub_image">
+              <input type="radio" name="imagePath" value="/images/item-life.svg">
+              <img src="images/item-life.svg" alt="生活日用示意图">
+              <span class="xu_pub_image-name">生活日用</span>
+              <span class="xu_pub_image-check"><i class="xu_icon xu_icon--sm" aria-hidden="true">check</i></span>
+            </label>
+            <label class="xu_pub_image">
+              <input type="radio" name="imagePath" value="/images/item-sport.svg">
+              <img src="images/item-sport.svg" alt="运动器材示意图">
+              <span class="xu_pub_image-name">运动器材</span>
+              <span class="xu_pub_image-check"><i class="xu_icon xu_icon--sm" aria-hidden="true">check</i></span>
+            </label>
+            <label class="xu_pub_image">
+              <input type="radio" name="imagePath" value="/images/item-other.svg">
+              <img src="images/item-other.svg" alt="其他物品示意图">
+              <span class="xu_pub_image-name">其他</span>
+              <span class="xu_pub_image-check"><i class="xu_icon xu_icon--sm" aria-hidden="true">check</i></span>
+            </label>
+          </div>
+        </section>
+
+        <p id="xu_pub_error" class="xu_pub_alert" role="alert" aria-live="assertive" hidden></p>
+
+        <button id="xu_pub_submit" class="xu_btn xu_btn--primary xu_btn--block xu_pub_submit" type="submit">
+          <i class="xu_icon xu_icon--sm" aria-hidden="true">publish</i>
+          发布闲置
+        </button>
+        <p class="xu_pub_hint xu_pub_tip">发布后会跳转到详情页；可在「我的」页面管理已发布物品。</p>
+      </form>
+
+      <footer class="xu_footer">
+        <span>徐梓轩 · 24001011020</span>
+        <span>校园物品互助平台 · 2026</span>
+      </footer>
+    </main>
+
+    <nav class="xu_tabbar" aria-label="底部导航">
+      <a class="xu_tabbar-item" data-xu-nav="index" href="index.html">
+        <i class="xu_icon" aria-hidden="true">home</i>
+        <span>首页</span>
+      </a>
+      <a class="xu_tabbar-item" data-xu-nav="list" href="list.html">
+        <i class="xu_icon" aria-hidden="true">view_list</i>
+        <span>列表</span>
+      </a>
+      <a class="xu_tabbar-item" data-xu-nav="match" href="match.html">
+        <i class="xu_icon" aria-hidden="true">auto_awesome</i>
+        <span>匹配</span>
+      </a>
+      <a class="xu_tabbar-item" data-xu-nav="profile" href="profile.html">
+        <i class="xu_icon" aria-hidden="true">person</i>
+        <span>我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="js/xu_common.js"></script>
+  <script src="js/xu_publish.js"></script>
+  <script src="js/xu_pc_nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!-- 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="数码物品占位图">
+  <defs>
+    <linearGradient id="xu_digital_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#131c2e"/>
+      <stop offset="1" stop-color="#2b4664"/>
+    </linearGradient>
+    <linearGradient id="xu_digital_screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe60f"/>
+      <stop offset="1" stop-color="#ffc400"/>
+    </linearGradient>
+    <linearGradient id="xu_digital_glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#xu_digital_bg)"/>
+  <circle cx="118" cy="110" r="150" fill="#ffe60f" opacity="0.10"/>
+  <circle cx="500" cy="500" r="190" fill="#6fd6ff" opacity="0.10"/>
+  <rect x="78" y="404" width="150" height="96" rx="20" fill="#ffffff" opacity="0.08" transform="rotate(-12 153 452)"/>
+  <rect x="420" y="96" width="112" height="112" rx="26" fill="#ffe60f" opacity="0.16" transform="rotate(14 476 152)"/>
+  <rect x="208" y="104" width="184" height="392" rx="40" fill="#0a1120" opacity="0.55"/>
+  <rect x="222" y="118" width="156" height="364" rx="30" fill="url(#xu_digital_screen)"/>
+  <rect x="238" y="140" width="124" height="320" rx="20" fill="#0f1a2c" opacity="0.88"/>
+  <rect x="238" y="140" width="124" height="320" rx="20" fill="url(#xu_digital_glass)"/>
+  <circle cx="300" cy="470" r="7" fill="#ffffff" opacity="0.45"/>
+  <rect x="262" y="176" width="76" height="10" rx="5" fill="#ffe60f" opacity="0.75"/>
+  <rect x="262" y="204" width="56" height="10" rx="5" fill="#ffffff" opacity="0.35"/>
+  <rect x="262" y="236" width="76" height="76" rx="16" fill="#ffe60f" opacity="0.22"/>
+  <path d="M276 274l16-20 14 16 10-12 16 16" fill="none" stroke="#ffe60f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="470" cy="398" r="44" fill="#ffffff" opacity="0.14"/>
+  <path d="M450 398h40M470 378v40" stroke="#ffe60f" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+  <circle cx="120" cy="330" r="18" fill="#ffe60f" opacity="0.5"/>
+  <circle cx="156" cy="366" r="9" fill="#ffffff" opacity="0.35"/>
+</svg>

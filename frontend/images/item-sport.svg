@@ -1,0 +1,25 @@
+<!-- 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="运动户外占位图">
+  <defs>
+    <linearGradient id="xu_sport_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe8c9"/>
+      <stop offset="1" stop-color="#ff9f43"/>
+    </linearGradient>
+    <linearGradient id="xu_sport_ball" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ffe60f"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#xu_sport_bg)"/>
+  <circle cx="118" cy="112" r="142" fill="#ffffff" opacity="0.28"/>
+  <circle cx="492" cy="486" r="168" fill="#c2410c" opacity="0.12"/>
+  <path d="M96 300a204 204 0 0 1 408 0" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" opacity="0.55"/>
+  <circle cx="300" cy="318" r="132" fill="url(#xu_sport_ball)"/>
+  <path d="M300 186c34 30 54 74 54 132s-20 102-54 132" fill="none" stroke="#1a1a1a" stroke-width="12" opacity="0.55"/>
+  <path d="M300 186c-34 30-54 74-54 132s20 102 54 132" fill="none" stroke="#1a1a1a" stroke-width="12" opacity="0.55"/>
+  <path d="M182 290h236M182 346h236" stroke="#1a1a1a" stroke-width="12" stroke-linecap="round" opacity="0.45"/>
+  <circle cx="300" cy="318" r="40" fill="#ff9f43" opacity="0.55"/>
+  <path d="M412 150l30 52-34 12" fill="none" stroke="#1a1a1a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/>
+  <circle cx="150" cy="438" r="16" fill="#ffffff" opacity="0.65"/>
+  <circle cx="462" cy="392" r="10" fill="#1a1a1a" opacity="0.2"/>
+</svg>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!-- 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffe60f">
+  <meta name="description" content="校园物品互助平台后台管理 - 用户管理 - 徐梓轩 24001011020">
+  <title>用户管理 | 校园物品互助平台后台</title>
+  <link rel="stylesheet" href="../css/xu_common.css">
+  <link rel="stylesheet" href="../css/xu_admin.css">
+</head>
+<body>
+  <div class="xu_admin-app">
+    <div id="xu_admin_nav"></div>
+
+    <main class="xu_admin-main">
+      <section class="xu_admin-page-head">
+        <h1>用户管理</h1>
+        <p id="xu_admin_users_count">正在读取用户数据…</p>
+      </section>
+
+      <div class="xu_admin-toolbar">
+        <form class="xu_admin-search" id="xu_admin_users_search" role="search">
+          <input class="xu_input" id="xu_admin_users_kw" type="search" placeholder="搜索用户名 / 昵称 / 邮箱" autocomplete="off">
+          <button class="xu_btn xu_btn--dark" type="submit">搜索</button>
+        </form>
+      </div>
+
+      <section class="xu_admin-list" id="xu_admin_users_list" aria-live="polite"></section>
+      <div class="xu_admin-pager" id="xu_admin_users_pager"></div>
+
+      <footer class="xu_admin-foot">徐梓轩 · 24001011020 · 数据来自 /api/admin/users</footer>
+    </main>
+  </div>
+
+  <div class="xu_admin-modal" id="xu_admin_user_modal" aria-hidden="true">
+    <div class="xu_admin-modal-sheet" role="dialog" aria-modal="true" aria-labelledby="xu_admin_user_modal_title">
+      <div class="xu_admin-modal-head">
+        <h2 class="xu_admin-modal-title" id="xu_admin_user_modal_title">编辑用户</h2>
+        <button class="xu_admin-modal-close" type="button" data-xu-admin-close aria-label="关闭">
+          <i class="xu_icon">close</i>
+        </button>
+      </div>
+      <form class="xu_admin-modal-body" id="xu_admin_user_form" novalidate>
+        <div class="xu_admin-form-error" id="xu_admin_user_error" role="alert"></div>
+
+        <div class="xu_field">
+          <label class="xu_field-label" for="xu_admin_user_username">用户名（只读）</label>
+          <input class="xu_input" id="xu_admin_user_username" name="username" type="text" readonly>
+        </div>
+
+        <div class="xu_field">
+          <label class="xu_field-label" for="xu_admin_user_nickname">昵称</label>
+          <input class="xu_input" id="xu_admin_user_nickname" name="nickname" type="text" maxlength="50" placeholder="请输入昵称" required>
+        </div>
+
+        <div class="xu_field">
+          <label class="xu_field-label" for="xu_admin_user_email">邮箱</label>
+          <input class="xu_input" id="xu_admin_user_email" name="email" type="email" maxlength="100" placeholder="name@campus.edu.cn">
+        </div>
+
+        <div class="xu_field">
+          <label class="xu_field-label" for="xu_admin_user_role">角色</label>
+          <select class="xu_select" id="xu_admin_user_role" name="role"></select>
+        </div>
+
+        <div class="xu_admin-modal-actions">
+          <button class="xu_btn xu_btn--ghost" type="button" data-xu-admin-close>取消</button>
+          <button class="xu_btn xu_btn--primary" type="submit" id="xu_admin_user_submit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/xu_admin_common.js"></script>
+  <script src="../js/xu_admin_users.js"></script>
+</body>
+</html>

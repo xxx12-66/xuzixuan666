@@ -1,0 +1,164 @@
+/* 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash */
+
+/* ========== 登录 / 注册页 ========== */
+.xu_auth_main {
+  padding-top: 16px;
+}
+
+.xu_auth_card {
+  padding: 20px 16px 16px;
+  border: 1px solid var(--xu_line);
+  border-radius: var(--xu_radius_lg);
+  background: var(--xu_white);
+  box-shadow: var(--xu_shadow);
+  animation: xu_fade-up 0.5s ease both;
+}
+
+.xu_auth_head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.xu_auth_logo {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 6px;
+  border-radius: 16px;
+  background: var(--xu_black);
+  color: var(--xu_yellow);
+  box-shadow: 0 8px 18px rgba(26, 26, 26, 0.18);
+}
+
+.xu_auth_title {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.xu_auth_sub {
+  font-size: 12.5px;
+  color: var(--xu_muted);
+  line-height: 1.6;
+}
+
+/* ========== 测试账号提示 ========== */
+.xu_auth_demo {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--xu_yellow_soft);
+  border: 1px solid rgba(245, 196, 0, 0.42);
+}
+
+.xu_auth_demo-title {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #7a5d00;
+}
+
+.xu_auth_demo-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.xu_auth_demo-btn {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid rgba(122, 93, 0, 0.18);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.82);
+  color: #5d4700;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.xu_auth_demo-btn strong {
+  font-weight: 700;
+}
+
+.xu_auth_demo-btn:active {
+  transform: scale(0.96);
+  background: var(--xu_white);
+  border-color: var(--xu_yellow_deep);
+}
+
+/* ========== 表单错误 ========== */
+.xu_auth_alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 59, 48, 0.24);
+  border-radius: 10px;
+  background: rgba(255, 59, 48, 0.07);
+  color: #b91c1c;
+  font-size: 12.5px;
+  line-height: 1.6;
+  word-break: break-all;
+  animation: xu_fade-up 0.25s ease both;
+}
+
+.xu_auth_alert[hidden] {
+  display: none;
+}
+
+.xu_field--error .xu_input {
+  border-color: var(--xu_red);
+  box-shadow: 0 0 0 3px rgba(255, 59, 48, 0.12);
+}
+
+/* ========== 切换链接 ========== */
+.xu_auth_switch {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--xu_muted);
+  text-align: center;
+}
+
+.xu_auth_link {
+  color: #8a6d00;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(245, 196, 0, 0.7);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.xu_auth_link:active {
+  color: var(--xu_black);
+  border-color: var(--xu_black);
+}
+
+.xu_auth_tip {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px dashed var(--xu_line);
+  color: var(--xu_muted);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+/* ========== 注册页补充 ========== */
+.xu_auth_hint {
+  font-size: 11.5px;
+  color: var(--xu_muted);
+}
+
+.xu_auth_hint--error {
+  color: var(--xu_red);
+}

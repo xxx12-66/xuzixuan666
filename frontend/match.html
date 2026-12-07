@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<!-- 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffe60f">
+  <meta name="description" content="校园物品互助平台 - 智能匹配：算法筛选候选物品，AI 互助参谋解读推荐理由 - 徐梓轩 24001011020">
+  <title>智能匹配 | 校园物品互助平台</title>
+  <link rel="stylesheet" href="css/xu_common.css">
+  <link rel="stylesheet" href="css/xu_match.css">
+  <link rel="stylesheet" href="css/xu_pc.css">
+</head>
+<body>
+  <div class="xu_app">
+    <header class="xu_topbar">
+      <a class="xu_back" href="index.html" aria-label="返回首页">
+        <i class="xu_icon xu_icon--sm" aria-hidden="true">arrow_back</i>
+        首页
+      </a>
+      <div class="xu_topbar-brand">
+        <span class="xu_topbar-logo" aria-hidden="true">
+          <i class="xu_icon xu_icon--md">auto_awesome</i>
+        </span>
+        <div>
+          <h1 class="xu_topbar-title">智能匹配</h1>
+          <p class="xu_topbar-sub">算法筛选 · AI 参谋</p>
+        </div>
+      </div>
+      <span class="xu_topbar-spacer"></span>
+      <a class="xu_topbar-btn" href="about.html" aria-label="查看安全互助公约">
+        <i class="xu_icon">verified_user</i>
+      </a>
+    </header>
+
+    <main class="xu_page">
+      <section class="xu_match-intro" aria-label="匹配说明">
+        <span class="xu_match-intro-label">
+          <i class="xu_icon xu_icon--sm" aria-hidden="true">target</i>
+          六维加权匹配
+        </span>
+        <h2 class="xu_match-intro-title">说出你的需求，先匹配再解释</h2>
+        <p class="xu_match-intro-text">分类、交易方式、距离、成色、可用时间、标签共同计分，返回最合适的 Top 5，再由 AI 互助参谋说明推荐理由与安全建议。</p>
+      </section>
+
+      <section id="xu_recent_section" class="xu_match-recent xu_hide" aria-labelledby="xu_recent_title">
+        <div class="xu_section-head">
+          <h2 id="xu_recent_title" class="xu_section-title">
+            <i class="xu_icon xu_icon--sm" aria-hidden="true">history</i>
+            最近匹配
+          </h2>
+          <span class="xu_count">最多保留 6 条</span>
+        </div>
+        <div id="xu_recent_list" class="xu_match-recent-list"></div>
+      </section>
+
+      <div class="xu_pc_match-left">
+      <section class="xu_match-panel" aria-labelledby="xu_match_form_title">
+        <div class="xu_section-head">
+          <h2 id="xu_match_form_title" class="xu_section-title">需求特征</h2>
+          <span class="xu_count">必填 4 项</span>
+        </div>
+
+        <form id="xu_match_form" class="xu_form" novalidate autocomplete="off">
+          <div class="xu_match-field">
+            <label class="xu_match-label" for="xu_category">
+              物品分类<span class="xu_match-required">*</span>
+            </label>
+            <div class="xu_match-select-wrap">
+              <select id="xu_category" class="xu_select" aria-describedby="xu_category_help">
+                <option value="">正在加载分类…</option>
+              </select>
+              <i class="xu_icon xu_match-select-caret" aria-hidden="true">expand_more</i>
+            </div>
+            <p id="xu_category_help" class="xu_help">来自分类接口 /api/categories</p>
+          </div>
+
+          <div class="xu_match-field">
+            <span class="xu_match-label" id="xu_exchange_label">
+              交易方式<span class="xu_match-required">*</span>
+            </span>
+            <div id="xu_exchange_choices" class="xu_match-choice-grid" role="group" aria-labelledby="xu_exchange_label">
+              <button type="button" class="xu_match-choice" data-xu-exchange="低价转让">低价转让</button>
+              <button type="button" class="xu_match-choice" data-xu-exchange="赠送">赠送</button>
+              <button type="button" class="xu_match-choice" data-xu-exchange="物物交换">物物交换</button>
+              <button type="button" class="xu_match-choice" data-xu-exchange="免费借用">免费借用</button>
+            </div>
+          </div>
+
+          <div class="xu_match-field">
+            <span class="xu_match-label" id="xu_condition_label">
+              可接受成色<span class="xu_match-required">*</span>
+            </span>
+            <div id="xu_condition_choices" class="xu_match-choice-grid xu_match-choice-grid--five" role="group" aria-labelledby="xu_condition_label">
+              <button type="button" class="xu_match-choice" data-xu-condition="全新">全新</button>
+              <button type="button" class="xu_match-choice" data-xu-condition="几乎全新">几乎全新</button>
+              <button type="button" class="xu_match-choice" data-xu-condition="轻微使用">轻微使用</button>
+              <button type="button" class="xu_match-choice" data-xu-condition="明显使用">明显使用</button>
+              <button type="button" class="xu_match-choice" data-xu-condition="有磨损">有磨损</button>
+            </div>
+          </div>
+
+          <div class="xu_match-field">
+            <div class="xu_match-label-row">
+              <label class="xu_match-label" for="xu_distance">可接受距离</label>
+              <output id="xu_distance_value" class="xu_match-distance-value" for="xu_distance">5 km</output>
+            </div>
+            <input id="xu_distance" class="xu_match-range" type="range" min="0" max="20" step="1" value="5" aria-describedby="xu_distance_help">
+            <div class="xu_match-range-scale" aria-hidden="true">
+              <span>0</span>
+              <span>10</span>
+              <span>20 km</span>
+            </div>
+            <p id="xu_distance_help" class="xu_help">0 km 表示不限距离</p>
+          </div>
+
+          <div class="xu_match-field">
+            <span class="xu_match-label" id="xu_time_label">
+              可用时间<span class="xu_match-required">*</span>
+            </span>
+            <div id="xu_time_choices" class="xu_match-choice-grid xu_match-choice-grid--five" role="group" aria-labelledby="xu_time_label"></div>
+            <p id="xu_time_hint" class="xu_help">取值与物品可用时间字段保持一致</p>
+          </div>
+
+          <div class="xu_match-field">
+            <span class="xu_match-label" id="xu_tags_label">标签（可多选）</span>
+            <div id="xu_tags" class="xu_match-tags" role="group" aria-labelledby="xu_tags_label">
+              <button type="button" class="xu_match-tag" data-xu-tag="数码" aria-pressed="false">数码</button>
+              <button type="button" class="xu_match-tag" data-xu-tag="学习" aria-pressed="false">学习</button>
+              <button type="button" class="xu_match-tag" data-xu-tag="生活" aria-pressed="false">生活</button>
+              <button type="button" class="xu_match-tag" data-xu-tag="运动" aria-pressed="false">运动</button>
+              <button type="button" class="xu_match-tag" data-xu-tag="免费" aria-pressed="false">免费</button>
+              <button type="button" class="xu_match-tag" data-xu-tag="急转" aria-pressed="false">急转</button>
+              <button type="button" class="xu_match-tag" data-xu-tag="九成新" aria-pressed="false">九成新</button>
+              <button type="button" class="xu_match-tag" data-xu-tag="可自取" aria-pressed="false">可自取</button>
+              <button type="button" class="xu_match-tag" data-xu-tag="教材" aria-pressed="false">教材</button>
+              <button type="button" class="xu_match-tag" data-xu-tag="考研" aria-pressed="false">考研</button>
+              <button type="button" class="xu_match-tag" data-xu-tag="电脑" aria-pressed="false">电脑</button>
+              <button type="button" class="xu_match-tag" data-xu-tag="宿舍" aria-pressed="false">宿舍</button>
+              <button type="button" class="xu_match-tag" data-xu-tag="健身" aria-pressed="false">健身</button>
+              <button type="button" class="xu_match-tag" data-xu-tag="阅读" aria-pressed="false">阅读</button>
+            </div>
+            <p class="xu_help">命中的标签越多，标签相似度得分越高</p>
+          </div>
+
+          <div id="xu_form_error" class="xu_status xu_status--error xu_hide" role="alert"></div>
+
+          <button id="xu_match_submit" class="xu_btn xu_btn--primary xu_btn--block xu_match-submit" type="submit">
+            <i class="xu_icon xu_icon--sm" aria-hidden="true">auto_awesome</i>
+            <span id="xu_match_submit_text">开始匹配</span>
+          </button>
+        </form>
+      </section>
+      </div>
+
+      <div class="xu_pc_match-right">
+      <section id="xu_results_section" class="xu_match-results xu_hide" aria-labelledby="xu_results_title">
+        <div class="xu_section-head">
+          <h2 id="xu_results_title" class="xu_section-title">匹配结果</h2>
+          <span id="xu_results_count" class="xu_count"></span>
+        </div>
+        <div id="xu_results" class="xu_match-list"></div>
+        <div id="xu_results_empty" class="xu_empty xu_hide">
+          <span class="xu_empty-icon"><i class="xu_icon xu_icon--lg" aria-hidden="true">search_off</i></span>
+          <p class="xu_empty-title">没有找到候选物品</p>
+          <p class="xu_empty-text">试试放宽距离、更换交易方式或减少标签</p>
+        </div>
+      </section>
+
+      <section id="xu_ai_section" class="xu_match-ai xu_hide" aria-labelledby="xu_ai_toggle">
+        <button id="xu_ai_toggle" class="xu_match-ai-toggle" type="button" aria-expanded="true" aria-controls="xu_ai_body">
+          <span class="xu_match-ai-title">
+            <i class="xu_icon" aria-hidden="true">smart_toy</i>
+            AI 互助参谋
+          </span>
+          <i class="xu_icon xu_match-ai-caret" aria-hidden="true">expand_more</i>
+        </button>
+
+        <div id="xu_ai_body" class="xu_match-ai-body">
+          <div id="xu_ai_status" class="xu_match-ai-note" role="status" aria-live="polite">
+            等待匹配结果…
+          </div>
+          <div id="xu_ai_answer" class="xu_match-ai-answer"></div>
+
+          <div class="xu_match-ai-divider">
+            <span>快捷追问（仅限 1 轮）</span>
+          </div>
+          <div id="xu_ai_quick" class="xu_match-ai-quick">
+            <button type="button" class="xu_match-ai-chip" data-xu-question="两者的关键区别是什么？">两者的关键区别是什么？</button>
+            <button type="button" class="xu_match-ai-chip" data-xu-question="下一步怎么安全联系？">下一步怎么安全联系？</button>
+            <button type="button" class="xu_match-ai-chip" data-xu-question="这个物品适合我吗？">这个物品适合我吗？</button>
+          </div>
+
+          <div class="xu_match-ai-input-row">
+            <input id="xu_ai_input" class="xu_input xu_match-ai-input" type="text" maxlength="80" placeholder="也可以自己输入一个问题" aria-label="AI 追问内容">
+            <button id="xu_ai_send" class="xu_btn xu_btn--dark xu_btn--sm xu_match-ai-send" type="button">发送</button>
+          </div>
+          <p id="xu_ai_hint" class="xu_match-ai-hint xu_hide">本轮 AI 咨询已结束</p>
+        </div>
+      </section>
+      </div>
+
+      <footer class="xu_footer">
+        <span>徐梓轩 · 24001011020</span>
+        <span>算法负责筛选 · AI 负责解释</span>
+      </footer>
+    </main>
+
+    <nav class="xu_tabbar" aria-label="底部导航">
+      <a class="xu_tabbar-item" data-xu-nav="index" href="index.html">
+        <i class="xu_icon" aria-hidden="true">home</i>
+        <span>首页</span>
+      </a>
+      <a class="xu_tabbar-item" data-xu-nav="list" href="list.html">
+        <i class="xu_icon" aria-hidden="true">view_list</i>
+        <span>列表</span>
+      </a>
+      <a class="xu_tabbar-item xu_tabbar-item--active" data-xu-nav="match" href="match.html">
+        <i class="xu_icon" aria-hidden="true">auto_awesome</i>
+        <span>匹配</span>
+      </a>
+      <a class="xu_tabbar-item" data-xu-nav="profile" href="profile.html">
+        <i class="xu_icon" aria-hidden="true">person</i>
+        <span>我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="js/xu_common.js"></script>
+  <script src="js/xu_match.js"></script>
+  <script src="js/xu_pc_nav.js"></script>
+</body>
+</html>

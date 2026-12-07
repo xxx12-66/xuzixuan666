@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!-- 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffe60f">
+  <meta name="description" content="校园物品互助平台后台管理 - 物品管理 - 徐梓轩 24001011020">
+  <title>物品管理 | 校园物品互助平台后台</title>
+  <link rel="stylesheet" href="../css/xu_common.css">
+  <link rel="stylesheet" href="../css/xu_admin.css">
+</head>
+<body>
+  <div class="xu_admin-app">
+    <div id="xu_admin_nav"></div>
+
+    <main class="xu_admin-main">
+      <section class="xu_admin-page-head">
+        <h1>物品管理</h1>
+        <p id="xu_admin_items_count">正在读取物品数据…</p>
+      </section>
+
+      <div class="xu_admin-toolbar">
+        <form class="xu_admin-search" id="xu_admin_items_search" role="search">
+          <input class="xu_input" id="xu_admin_items_kw" type="search" placeholder="搜索标题 / 描述 / 标签 / 发布者" autocomplete="off">
+          <button class="xu_btn xu_btn--dark" type="submit">搜索</button>
+        </form>
+        <button class="xu_btn xu_btn--primary xu_btn--block" type="button" id="xu_admin_items_add">新增物品</button>
+      </div>
+
+      <section class="xu_admin-list" id="xu_admin_items_list" aria-live="polite"></section>
+      <div class="xu_admin-pager" id="xu_admin_items_pager"></div>
+
+      <footer class="xu_admin-foot">徐梓轩 · 24001011020 · 数据来自 /api/admin/items</footer>
+    </main>
+  </div>
+
+  <div class="xu_admin-modal" id="xu_admin_item_modal" aria-hidden="true">
+    <div class="xu_admin-modal-sheet" role="dialog" aria-modal="true" aria-labelledby="xu_admin_item_modal_title">
+      <div class="xu_admin-modal-head">
+        <h2 class="xu_admin-modal-title" id="xu_admin_item_modal_title">新增物品</h2>
+        <button class="xu_admin-modal-close" type="button" data-xu-admin-close aria-label="关闭">
+          <i class="xu_icon">close</i>
+        </button>
+      </div>
+      <form class="xu_admin-modal-body" id="xu_admin_item_form" novalidate>
+        <div class="xu_admin-form-error" id="xu_admin_item_error" role="alert"></div>
+
+        <div class="xu_field">
+          <label class="xu_field-label" for="xu_admin_item_title">标题</label>
+          <input class="xu_input" id="xu_admin_item_title" name="title" type="text" maxlength="100" placeholder="例如：九成新机械键盘" required>
+        </div>
+
+        <div class="xu_field">
+          <label class="xu_field-label" for="xu_admin_item_description">描述</label>
+          <textarea class="xu_textarea" id="xu_admin_item_description" name="description" maxlength="500" placeholder="补充物品状况、使用情况等"></textarea>
+        </div>
+
+        <div class="xu_field">
+          <label class="xu_field-label" for="xu_admin_item_category">分类</label>
+          <select class="xu_select" id="xu_admin_item_category" name="categoryId" required></select>
+        </div>
+
+        <div class="xu_admin-form-grid">
+          <div class="xu_field">
+            <label class="xu_field-label" for="xu_admin_item_condition">成色</label>
+            <select class="xu_select" id="xu_admin_item_condition" name="conditionLevel"></select>
+          </div>
+          <div class="xu_field">
+            <label class="xu_field-label" for="xu_admin_item_exchange">交易方式</label>
+            <select class="xu_select" id="xu_admin_item_exchange" name="exchangeType"></select>
+          </div>
+        </div>
+
+        <div class="xu_field">
+          <label class="xu_field-label" for="xu_admin_item_tags">标签</label>
+          <input class="xu_input" id="xu_admin_item_tags" name="tags" type="text" placeholder="用逗号分隔，如：键盘,外设,电脑">
+        </div>
+
+        <div class="xu_field">
+          <label class="xu_field-label" for="xu_admin_item_location">地点</label>
+          <input class="xu_input" id="xu_admin_item_location" name="location" type="text" maxlength="100" placeholder="例如：东区 3 号宿舍楼">
+        </div>
+
+        <div class="xu_admin-form-grid">
+          <div class="xu_field">
+            <label class="xu_field-label" for="xu_admin_item_distance">距离（公里）</label>
+            <input class="xu_input" id="xu_admin_item_distance" name="distanceKm" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="0.5" required>
+          </div>
+          <div class="xu_field">
+            <label class="xu_field-label" for="xu_admin_item_status">状态</label>
+            <select class="xu_select" id="xu_admin_item_status" name="status"></select>
+          </div>
+        </div>
+
+        <div class="xu_field">
+          <label class="xu_field-label" for="xu_admin_item_time">可用时间</label>
+          <input class="xu_input" id="xu_admin_item_time" name="availableTime" type="text" maxlength="100" placeholder="例如：工作日晚间,周末白天">
+        </div>
+
+        <div class="xu_field">
+          <label class="xu_field-label" for="xu_admin_item_image">图片路径</label>
+          <select class="xu_select" id="xu_admin_item_image" name="imagePath"></select>
+        </div>
+
+        <div class="xu_admin-modal-actions">
+          <button class="xu_btn xu_btn--ghost" type="button" data-xu-admin-close>取消</button>
+          <button class="xu_btn xu_btn--primary" type="submit" id="xu_admin_item_submit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/xu_admin_common.js"></script>
+  <script src="../js/xu_admin_items.js"></script>
+</body>
+</html>

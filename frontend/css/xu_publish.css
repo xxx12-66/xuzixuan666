@@ -1,0 +1,263 @@
+/* 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash */
+
+/* ========== 发布闲置页 ========== */
+.xu_pub_main {
+  padding-top: 14px;
+}
+
+.xu_pub_panel {
+  padding: 14px 13px;
+  border: 1px solid var(--xu_line);
+  border-radius: var(--xu_radius);
+  background: var(--xu_white);
+  box-shadow: 0 2px 10px rgba(20, 20, 24, 0.03);
+  animation: xu_fade-up 0.45s ease both;
+}
+
+.xu_pub_panel:nth-of-type(2) {
+  animation-delay: 0.05s;
+}
+
+.xu_pub_panel:nth-of-type(3) {
+  animation-delay: 0.1s;
+}
+
+.xu_pub_panel:nth-of-type(4) {
+  animation-delay: 0.15s;
+}
+
+.xu_pub_heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.xu_pub_step {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 7px;
+  background: var(--xu_yellow_soft);
+  color: #7a5d00;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.xu_pub_panel .xu_field + .xu_field {
+  margin-top: 12px;
+}
+
+.xu_pub_hint {
+  font-size: 11.5px;
+  color: var(--xu_muted);
+  line-height: 1.55;
+}
+
+.xu_pub_hint--error {
+  color: var(--xu_red);
+}
+
+.xu_pub_retry {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 59, 48, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 59, 48, 0.06);
+  color: #b91c1c;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.xu_pub_retry:active {
+  transform: scale(0.96);
+  background: rgba(255, 59, 48, 0.12);
+}
+
+.xu_pub_retry[hidden] {
+  display: none;
+}
+
+/* ========== 标签多选 ========== */
+.xu_pub_chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.xu_pub_chip {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--xu_line);
+  border-radius: 999px;
+  background: var(--xu_white);
+  color: #4a4a50;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.xu_pub_chip:active {
+  transform: scale(0.94);
+}
+
+.xu_pub_chip--on {
+  border-color: var(--xu_yellow_deep);
+  background: var(--xu_yellow);
+  color: var(--xu_black);
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(245, 196, 0, 0.28);
+}
+
+/* ========== 距离滑块 ========== */
+.xu_pub_range-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.xu_pub_range-value {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--xu_black);
+  color: var(--xu_yellow);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.xu_pub_range {
+  width: 100%;
+  height: 44px;
+  margin: 2px 0 0;
+  accent-color: var(--xu_yellow_deep);
+  cursor: pointer;
+}
+
+/* ========== 图片单选 ========== */
+.xu_pub_images {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.xu_pub_image {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: var(--xu_soft);
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.xu_pub_image input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.xu_pub_image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.xu_pub_image-name {
+  display: block;
+  padding: 5px 2px 6px;
+  font-size: 11.5px;
+  color: #5f5f66;
+  text-align: center;
+  background: var(--xu_white);
+}
+
+.xu_pub_image-check {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--xu_yellow);
+  color: var(--xu_black);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.xu_pub_image--on {
+  border-color: var(--xu_yellow_deep);
+  box-shadow: 0 0 0 3px rgba(255, 230, 15, 0.3);
+}
+
+.xu_pub_image--on .xu_pub_image-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.xu_pub_image--on .xu_pub_image-name {
+  background: var(--xu_yellow_soft);
+  color: #6b5200;
+  font-weight: 600;
+}
+
+/* ========== 提交与错误 ========== */
+.xu_pub_alert {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 59, 48, 0.24);
+  border-radius: 10px;
+  background: rgba(255, 59, 48, 0.07);
+  color: #b91c1c;
+  font-size: 12.5px;
+  line-height: 1.6;
+  word-break: break-all;
+  animation: xu_fade-up 0.25s ease both;
+}
+
+.xu_pub_alert[hidden] {
+  display: none;
+}
+
+.xu_pub_submit {
+  min-height: 48px;
+  font-size: 16px;
+}
+
+.xu_pub_tip {
+  text-align: center;
+}
+
+.xu_field--error .xu_input,
+.xu_field--error .xu_textarea,
+.xu_field--error .xu_select {
+  border-color: var(--xu_red);
+  box-shadow: 0 0 0 3px rgba(255, 59, 48, 0.12);
+}
+
+@media (max-width: 359px) {
+  .xu_pub_images {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

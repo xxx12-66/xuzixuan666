@@ -1,0 +1,41 @@
+/* 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash */
+
+.xu_db_main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 18px;
+}
+
+.xu_panel {
+  padding: 20px 18px 18px;
+  border: 1px solid var(--xu_line);
+  border-radius: var(--xu_radius_lg);
+  background: var(--xu_white);
+  box-shadow: var(--xu_shadow);
+  animation: xu_fade-up 0.55s ease both;
+}
+
+.xu_panel-head {
+  margin-bottom: 18px;
+}
+
+.xu_panel-head h2 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.xu_panel-head p {
+  margin-top: 5px;
+  font-size: 12.5px;
+  color: var(--xu_muted);
+}
+
+.xu_panel .xu_form {
+  gap: 16px;
+}
+
+.xu_panel .xu_btn {
+  margin-top: 4px;
+}

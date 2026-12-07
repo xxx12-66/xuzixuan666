@@ -1,0 +1,491 @@
+/* 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash */
+
+/* ========== 个人中心 ========== */
+.xu_prof_main {
+  padding-top: 14px;
+}
+
+.xu_prof_main [hidden] {
+  display: none !important;
+}
+
+/* 账号信息卡片 */
+.xu_prof_head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 14px;
+  border-radius: var(--xu_radius_lg);
+  background: linear-gradient(135deg, #fffde3 0%, #fff17a 46%, var(--xu_yellow) 100%);
+  color: var(--xu_black);
+  box-shadow: var(--xu_shadow_yellow);
+  animation: xu_fade-up 0.5s ease both;
+}
+
+.xu_prof_avatar {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--xu_white);
+  box-shadow: 0 4px 12px rgba(26, 26, 26, 0.12);
+}
+
+.xu_prof_info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.xu_prof_name {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.xu_prof_account {
+  font-size: 12px;
+  color: rgba(26, 26, 26, 0.6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.xu_prof_head .xu_tag {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--xu_black);
+  font-weight: 600;
+}
+
+.xu_prof_logout {
+  flex: none;
+  min-height: 40px;
+  padding: 0 12px;
+  border-color: rgba(26, 26, 26, 0.16);
+  background: rgba(255, 255, 255, 0.62);
+  font-size: 12.5px;
+}
+
+/* 数据概览 */
+.xu_prof_stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 12px;
+  overflow: hidden;
+  border: 1px solid var(--xu_line);
+  border-radius: var(--xu_radius);
+  background: var(--xu_line);
+  animation: xu_fade-up 0.5s ease 0.05s both;
+}
+
+.xu_prof_stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 11px 6px;
+  background: var(--xu_white);
+}
+
+.xu_prof_stat strong {
+  font-size: 19px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.xu_prof_stat span {
+  font-size: 11.5px;
+  color: var(--xu_muted);
+}
+
+/* 管理端入口 */
+.xu_prof_admin {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: var(--xu_radius_lg);
+  background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2e 100%);
+  color: var(--xu_white);
+  box-shadow: 0 10px 24px rgba(20, 20, 24, 0.22);
+  animation: xu_fade-up 0.5s ease 0.1s both;
+}
+
+.xu_prof_admin-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.xu_prof_admin-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 12px;
+  background: var(--xu_yellow);
+  color: var(--xu_black);
+}
+
+.xu_prof_admin-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.xu_prof_admin-sub {
+  margin-top: 1px;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.58);
+  line-height: 1.5;
+}
+
+.xu_prof_admin-url {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 7px 8px 7px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.xu_prof_admin-url code {
+  flex: 1;
+  min-width: 0;
+  color: var(--xu_yellow);
+  font-family: "Consolas", "SFMono-Regular", monospace;
+  font-size: 11.5px;
+  line-height: 1.5;
+  word-break: break-all;
+}
+
+.xu_prof_admin-url .xu_btn {
+  flex: none;
+  min-height: 38px;
+  border-color: rgba(255, 255, 255, 0.24);
+  color: var(--xu_white);
+  font-size: 12px;
+}
+
+.xu_prof_admin .xu_btn--dark {
+  margin-top: 10px;
+  background: var(--xu_yellow);
+  color: var(--xu_black);
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(245, 196, 0, 0.24);
+}
+
+.xu_prof_admin-tip {
+  margin-top: 8px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.46);
+  text-align: center;
+}
+
+/* 标签页 */
+.xu_prof_tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 14px;
+  padding: 4px;
+  border: 1px solid var(--xu_line);
+  border-radius: 999px;
+  background: var(--xu_white);
+  box-shadow: var(--xu_shadow);
+}
+
+.xu_prof_tab {
+  min-height: 44px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--xu_muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease, transform 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.xu_prof_tab:active {
+  transform: scale(0.96);
+}
+
+.xu_prof_tab--on {
+  background: var(--xu_yellow);
+  color: var(--xu_black);
+  box-shadow: 0 4px 12px rgba(245, 196, 0, 0.32);
+}
+
+/* 列表 */
+.xu_prof_panel {
+  margin-top: 12px;
+  animation: xu_fade-up 0.35s ease both;
+}
+
+.xu_prof_list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.xu_prof_item {
+  overflow: hidden;
+  border: 1px solid var(--xu_line);
+  border-radius: var(--xu_radius);
+  background: var(--xu_white);
+  transition: opacity 0.25s ease, transform 0.25s ease, box-shadow 0.2s ease;
+}
+
+.xu_prof_item:active {
+  box-shadow: 0 4px 14px rgba(20, 20, 24, 0.08);
+}
+
+.xu_prof_item--out {
+  opacity: 0;
+  transform: translateX(24px);
+}
+
+.xu_prof_item-link {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+}
+
+.xu_prof_item-img {
+  width: 86px;
+  height: 86px;
+  flex: none;
+  border-radius: 10px;
+  object-fit: cover;
+  background: var(--xu_soft);
+}
+
+.xu_prof_item-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.xu_prof_item-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.42;
+}
+
+.xu_prof_item-meta {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--xu_muted);
+  line-height: 1.5;
+}
+
+.xu_prof_item-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.xu_prof_item-tags .xu_tag {
+  padding: 2px 7px;
+  font-size: 10.5px;
+}
+
+.xu_prof_remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 42px;
+  border: none;
+  border-top: 1px solid var(--xu_line);
+  background: var(--xu_white);
+  color: var(--xu_red);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.xu_prof_remove:active {
+  background: rgba(255, 59, 48, 0.08);
+}
+
+/* 匹配记录卡片 */
+.xu_prof_match {
+  padding: 12px;
+  border: 1px solid var(--xu_line);
+  border-radius: var(--xu_radius);
+  background: var(--xu_white);
+}
+
+.xu_prof_match-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.xu_prof_score {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 13px;
+  background: var(--xu_yellow);
+  color: var(--xu_black);
+  font-size: 14px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.xu_prof_match-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.xu_prof_score-track {
+  height: 7px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--xu_soft);
+}
+
+.xu_prof_score-track span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffe60f 0%, #f5c400 100%);
+  transition: width 0.6s ease;
+}
+
+.xu_prof_match-llm {
+  margin-top: 9px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: #fbfbf3;
+  border: 1px solid rgba(245, 196, 0, 0.24);
+  color: #4a4a50;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.xu_prof_match-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.xu_prof_match-link {
+  margin-top: 9px;
+}
+
+.xu_prof_match-foot {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--xu_muted);
+}
+
+/* 提示与加载 */
+.xu_prof-alert {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 59, 48, 0.24);
+  border-radius: 10px;
+  background: rgba(255, 59, 48, 0.07);
+  color: #b91c1c;
+  font-size: 12.5px;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+.xu_prof_more {
+  margin-top: 10px;
+  min-height: 44px;
+}
+
+/* 设置区 */
+.xu_prof_card {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid var(--xu_line);
+  border-radius: var(--xu_radius);
+  background: var(--xu_white);
+}
+
+.xu_prof_card-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.xu_prof_tips {
+  display: flex;
+  flex-direction: column;
+}
+
+.xu_prof_tips li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--xu_line);
+  color: #5f5f66;
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.xu_prof_tips li:last-child {
+  border-bottom: none;
+}
+
+.xu_prof_tips .xu_icon {
+  flex: none;
+  margin-top: 1px;
+  color: #b99b00;
+}
+
+.xu_prof_about-link {
+  margin-top: 10px;
+  min-height: 44px;
+  font-size: 13px;
+}
+
+@media (max-width: 359px) {
+  .xu_prof_item-img {
+    width: 72px;
+    height: 72px;
+  }
+
+  .xu_prof_admin-url {
+    flex-wrap: wrap;
+  }
+}

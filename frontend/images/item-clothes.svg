@@ -1,0 +1,23 @@
+<!-- 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="服饰鞋包占位图">
+  <defs>
+    <linearGradient id="xu_clothes_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe3ee"/>
+      <stop offset="1" stop-color="#ff8fb8"/>
+    </linearGradient>
+    <linearGradient id="xu_clothes_shirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ffe9f2"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#xu_clothes_bg)"/>
+  <circle cx="112" cy="118" r="146" fill="#ffffff" opacity="0.30"/>
+  <circle cx="492" cy="474" r="170" fill="#c2185b" opacity="0.10"/>
+  <rect x="390" y="104" width="120" height="120" rx="30" fill="#ffffff" opacity="0.26" transform="rotate(18 450 164)"/>
+  <path d="M226 170l-84 44 40 82 50-24v182c0 10 8 18 18 18h100c10 0 18-8 18-18V272l50 24 40-82-84-44c-12 34-42 56-74 56s-62-22-74-56Z" fill="url(#xu_clothes_shirt)"/>
+  <path d="M226 170c12 34 42 56 74 56s62-22 74-56" fill="none" stroke="#1a1a1a" stroke-width="12" stroke-linecap="round"/>
+  <path d="M250 316h100M250 356h72" stroke="#ff8fb8" stroke-width="12" stroke-linecap="round" opacity="0.55"/>
+  <circle cx="300" cy="248" r="14" fill="#ffe60f"/>
+  <path d="M118 430l56-28M132 470l52-26" stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity="0.6"/>
+  <circle cx="462" cy="300" r="14" fill="#ffffff" opacity="0.7"/>
+</svg>

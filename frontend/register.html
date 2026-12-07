@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<!-- 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffe60f">
+  <meta name="description" content="校园物品互助平台 - 注册 - 徐梓轩 24001011020">
+  <title>注册 | 校园物品互助平台</title>
+  <link rel="stylesheet" href="css/xu_common.css">
+  <link rel="stylesheet" href="css/xu_auth.css">
+  <link rel="stylesheet" href="css/xu_pc.css">
+</head>
+<body>
+  <div class="xu_app">
+    <header class="xu_topbar xu_topbar--light">
+      <a class="xu_back" href="index.html">
+        <i class="xu_icon xu_icon--sm" aria-hidden="true">arrow_back</i>
+        返回
+      </a>
+      <span class="xu_topbar-spacer"></span>
+      <span class="xu_topbar-title">注册</span>
+    </header>
+
+    <main class="xu_page xu_page--plain xu_auth_main">
+      <section class="xu_auth_card" aria-labelledby="xu_reg_title">
+        <div class="xu_auth_head">
+          <span class="xu_auth_logo" aria-hidden="true">
+            <i class="xu_icon xu_icon--lg">person_add</i>
+          </span>
+          <h1 id="xu_reg_title" class="xu_auth_title">创建账号</h1>
+          <p class="xu_auth_sub">加入校园物品互助平台，让闲置物品流动起来。</p>
+        </div>
+
+        <form id="xu_reg_form" class="xu_form" novalidate>
+          <label class="xu_field" for="xu_reg_username">
+            <span class="xu_field-label">用户名</span>
+            <input id="xu_reg_username" name="username" class="xu_input" type="text"
+                   autocomplete="username" placeholder="4-20 位字母、数字或下划线" maxlength="20" required>
+            <span class="xu_auth_hint">用于登录，注册后不可修改。</span>
+          </label>
+
+          <label class="xu_field" for="xu_reg_nickname">
+            <span class="xu_field-label">昵称</span>
+            <input id="xu_reg_nickname" name="nickname" class="xu_input" type="text"
+                   autocomplete="nickname" placeholder="展示在物品详情中的称呼" maxlength="20" required>
+          </label>
+
+          <label class="xu_field" for="xu_reg_email">
+            <span class="xu_field-label">邮箱</span>
+            <input id="xu_reg_email" name="email" class="xu_input" type="email"
+                   autocomplete="email" placeholder="name@campus.edu.cn" maxlength="100" required>
+          </label>
+
+          <label class="xu_field" for="xu_reg_password">
+            <span class="xu_field-label">密码</span>
+            <input id="xu_reg_password" name="password" class="xu_input" type="password"
+                   autocomplete="new-password" placeholder="至少 6 位" maxlength="64" required>
+          </label>
+
+          <label class="xu_field" for="xu_reg_confirm">
+            <span class="xu_field-label">确认密码</span>
+            <input id="xu_reg_confirm" name="confirmPassword" class="xu_input" type="password"
+                   autocomplete="new-password" placeholder="请再次输入密码" maxlength="64" required>
+          </label>
+
+          <p id="xu_reg_error" class="xu_auth_alert" role="alert" aria-live="assertive" hidden></p>
+
+          <button id="xu_reg_submit" class="xu_btn xu_btn--primary xu_btn--block" type="submit">
+            <i class="xu_icon xu_icon--sm" aria-hidden="true">person_add</i>
+            注册并登录
+          </button>
+        </form>
+
+        <p class="xu_auth_switch">
+          已有账号？
+          <a id="xu_reg_login_link" class="xu_auth_link" href="login.html">去登录</a>
+        </p>
+      </section>
+
+      <p class="xu_auth_tip">
+        注册即表示同意平台安全互助公约：真实发布、校内当面交易、不提前转账。
+      </p>
+
+      <footer class="xu_footer">
+        <span>徐梓轩 · 24001011020</span>
+        <span>校园物品互助平台 · 2026</span>
+      </footer>
+    </main>
+
+    <nav class="xu_tabbar" aria-label="底部导航">
+      <a class="xu_tabbar-item" data-xu-nav="index" href="index.html">
+        <i class="xu_icon" aria-hidden="true">home</i>
+        <span>首页</span>
+      </a>
+      <a class="xu_tabbar-item" data-xu-nav="list" href="list.html">
+        <i class="xu_icon" aria-hidden="true">view_list</i>
+        <span>列表</span>
+      </a>
+      <a class="xu_tabbar-item" data-xu-nav="match" href="match.html">
+        <i class="xu_icon" aria-hidden="true">auto_awesome</i>
+        <span>匹配</span>
+      </a>
+      <a class="xu_tabbar-item" data-xu-nav="profile" href="profile.html">
+        <i class="xu_icon" aria-hidden="true">person</i>
+        <span>我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="js/xu_common.js"></script>
+  <script src="js/xu_register.js"></script>
+  <script src="js/xu_pc_nav.js"></script>
+</body>
+</html>

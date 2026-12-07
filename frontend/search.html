@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!-- 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffe60f">
+  <meta name="description" content="校园物品互助平台 - 搜索物品 - 徐梓轩 24001011020">
+  <title>搜索物品 | 校园物品互助平台</title>
+  <link rel="stylesheet" href="css/xu_common.css">
+  <link rel="stylesheet" href="css/xu_list.css">
+  <link rel="stylesheet" href="css/xu_pc.css">
+</head>
+<body>
+  <div class="xu_app">
+    <header class="xu_topbar xu_topbar--light">
+      <a class="xu_topbar-btn" href="list.html" aria-label="返回列表">
+        <i class="xu_icon">arrow_back</i>
+      </a>
+      <h1 class="xu_topbar-title">搜索物品</h1>
+      <span class="xu_topbar-spacer"></span>
+      <a class="xu_topbar-btn" href="index.html" aria-label="返回首页">
+        <i class="xu_icon">home</i>
+      </a>
+    </header>
+
+    <main class="xu_page xu_pc_search">
+      <form class="xu_keyword-bar" id="xu_search_form" role="search">
+        <i class="xu_icon xu_icon--sm" aria-hidden="true">search</i>
+        <input class="xu_keyword-input" id="xu_search_input" type="search" name="kw" placeholder="输入关键词，如：教材、耳机、单车" autocomplete="off" enterkeyhint="search">
+        <button class="xu_keyword-btn" type="submit">搜索</button>
+      </form>
+
+      <div class="xu_pc_search-panels">
+        <section class="xu_search-panel" aria-label="热门搜索">
+          <div class="xu_search-head">
+            <h2 class="xu_search-title"><i class="xu_icon xu_icon--sm" aria-hidden="true">local_fire_department</i>热门搜索</h2>
+          </div>
+          <div class="xu_chip-row" id="xu_search_hot">
+            <button class="xu_hot-chip" type="button" data-xu-kw="教材"><i class="xu_icon" aria-hidden="true">trending_up</i>教材</button>
+            <button class="xu_hot-chip" type="button" data-xu-kw="耳机"><i class="xu_icon" aria-hidden="true">trending_up</i>耳机</button>
+            <button class="xu_hot-chip" type="button" data-xu-kw="单车"><i class="xu_icon" aria-hidden="true">trending_up</i>单车</button>
+            <button class="xu_hot-chip" type="button" data-xu-kw="台灯"><i class="xu_icon" aria-hidden="true">trending_up</i>台灯</button>
+            <button class="xu_hot-chip" type="button" data-xu-kw="键盘"><i class="xu_icon" aria-hidden="true">trending_up</i>键盘</button>
+            <button class="xu_hot-chip" type="button" data-xu-kw="篮球"><i class="xu_icon" aria-hidden="true">trending_up</i>篮球</button>
+            <button class="xu_hot-chip" type="button" data-xu-kw="音箱"><i class="xu_icon" aria-hidden="true">trending_up</i>音箱</button>
+            <button class="xu_hot-chip" type="button" data-xu-kw="显示器"><i class="xu_icon" aria-hidden="true">trending_up</i>显示器</button>
+          </div>
+        </section>
+
+        <section class="xu_search-panel" aria-label="搜索历史">
+          <div class="xu_search-head">
+            <h2 class="xu_search-title"><i class="xu_icon xu_icon--sm" aria-hidden="true">history</i>搜索历史</h2>
+            <button class="xu_search-clear" id="xu_search_history_clear" type="button">清空</button>
+          </div>
+          <div class="xu_chip-row" id="xu_search_history"></div>
+          <p class="xu_history-empty" id="xu_search_history_empty">暂无搜索历史</p>
+        </section>
+      </div>
+
+      <div class="xu_result-head">
+        <h2 class="xu_result-title">
+          搜索结果
+          <span class="xu_result-kw" id="xu_search_kw"></span>
+        </h2>
+        <span class="xu_list-total" id="xu_search_total">共 0 件</span>
+      </div>
+
+      <div class="xu_list" id="xu_search_results"></div>
+
+      <div class="xu_status xu_status--info" id="xu_search_status" role="status">输入关键词开始搜索，或点击热门关键词。</div>
+
+      <div class="xu_empty xu_hide" id="xu_search_empty">
+        <span class="xu_empty-icon"><i class="xu_icon xu_icon--xl">search_off</i></span>
+        <span class="xu_empty-title">没有找到相关物品</span>
+        <span class="xu_empty-text">换个关键词试试，例如「教材」「耳机」</span>
+      </div>
+
+      <button class="xu_btn xu_btn--ghost xu_btn--block xu_hide" id="xu_search_more" type="button">加载更多</button>
+    </main>
+
+    <nav class="xu_tabbar" aria-label="底部导航">
+      <a class="xu_tabbar-item" data-xu-nav="index" href="index.html">
+        <i class="xu_icon" aria-hidden="true">home</i>
+        <span>首页</span>
+      </a>
+      <a class="xu_tabbar-item xu_tabbar-item--active" data-xu-nav="list" href="list.html">
+        <i class="xu_icon" aria-hidden="true">view_list</i>
+        <span>列表</span>
+      </a>
+      <a class="xu_tabbar-item" data-xu-nav="match" href="match.html">
+        <i class="xu_icon" aria-hidden="true">auto_awesome</i>
+        <span>匹配</span>
+      </a>
+      <a class="xu_tabbar-item" data-xu-nav="profile" href="profile.html">
+        <i class="xu_icon" aria-hidden="true">person</i>
+        <span>我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="js/xu_common.js"></script>
+  <script src="js/xu_search.js"></script>
+  <script src="js/xu_pc_nav.js"></script>
+</body>
+</html>

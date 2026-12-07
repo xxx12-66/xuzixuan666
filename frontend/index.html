@@ -1,83 +1,287 @@
 <!DOCTYPE html>
-<!-- 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="校园二手交易平台 - 徐梓轩 24001011020">
-  <title>校园二手交易平台 | 徐梓轩</title>
+  <meta name="theme-color" content="#ffe60f">
+  <meta name="description" content="校园物品互助平台 - 校园互助平台网站的模仿与制作 - 徐梓轩 24001011020">
+  <title>校园物品互助平台 | 徐梓轩</title>
+  <link rel="stylesheet" href="css/xu_common.css">
   <link rel="stylesheet" href="css/xu_index.css">
+  <link rel="stylesheet" href="css/xu_pc.css">
 </head>
 <body>
   <canvas id="xu_canvas" class="xu_canvas" aria-hidden="true"></canvas>
 
-  <div class="xu_wrap">
-    <header class="xu_header">
-      <div class="xu_brand">
-        <span class="xu_logo" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5.2 8.4h13.6l-1.1 11.2a1.6 1.6 0 0 1-1.6 1.4H7.9a1.6 1.6 0 0 1-1.6-1.4L5.2 8.4Z" />
-            <path d="M9 8.4V6.6a3 3 0 0 1 6 0v1.8" />
-            <path d="M9.6 12.6h4.8" />
-          </svg>
+  <div class="xu_app xu_app--canvas">
+    <header class="xu_topbar">
+      <div class="xu_topbar-brand">
+        <span class="xu_topbar-logo" aria-hidden="true">
+          <i class="xu_icon xu_icon--md">storefront</i>
         </span>
         <div>
-          <h1 class="xu_title">校园二手交易平台</h1>
-          <p class="xu_subtitle">Campus Second-hand Market</p>
+          <h1 class="xu_topbar-title">校园物品互助平台</h1>
+          <p class="xu_topbar-sub">Campus Mutual Help</p>
         </div>
       </div>
-      <div class="xu_meta">
-        <span class="xu_tag xu_tag--primary">项目类别 · 自选</span>
-        <span class="xu_tag">原生 HTML / CSS / JS</span>
-        <span class="xu_tag">Supabase</span>
-      </div>
+      <span class="xu_topbar-spacer"></span>
+      <a class="xu_topbar-btn" href="search.html" aria-label="搜索物品">
+        <i class="xu_icon">search</i>
+      </a>
     </header>
 
-    <section class="xu_student" aria-label="学生信息">
-      <div class="xu_student-item">
-        <span class="xu_label">姓名</span>
-        <strong>徐梓轩</strong>
-      </div>
-      <div class="xu_student-item">
-        <span class="xu_label">学号</span>
-        <strong>24001011020</strong>
-      </div>
-      <div class="xu_student-item">
-        <span class="xu_label">项目名称</span>
-        <strong>校园二手交易平台</strong>
-      </div>
-    </section>
+    <main class="xu_page">
+      <section class="xu_pc_hero" aria-label="推荐与平台说明">
+        <div class="xu_pc_hero-main">
+          <section class="xu_banner" id="xu_banner" aria-label="推荐轮播" aria-roledescription="carousel">
+            <div class="xu_banner-track" id="xu_banner_track">
+              <article class="xu_banner-slide xu_banner-slide--1">
+                <span class="xu_banner-badge">校园互助</span>
+                <h2 class="xu_banner-title">让闲置流动起来</h2>
+                <p class="xu_banner-text">教材、数码、生活好物，物尽其用不浪费</p>
+              </article>
+              <article class="xu_banner-slide xu_banner-slide--2">
+                <span class="xu_banner-badge">毕业季</span>
+                <h2 class="xu_banner-title">学长学姐好物流转</h2>
+                <p class="xu_banner-text">低价转让 · 物物交换 · 免费借用</p>
+              </article>
+              <article class="xu_banner-slide xu_banner-slide--3">
+                <span class="xu_banner-badge">智能匹配</span>
+                <h2 class="xu_banner-title">算法 + AI 找到它</h2>
+                <p class="xu_banner-text">填写需求特征，候选物品按匹配度排序</p>
+              </article>
+            </div>
+            <button class="xu_banner-arrow xu_banner-arrow--prev" id="xu_banner_prev" type="button" aria-label="上一张">
+              <i class="xu_icon">chevron_left</i>
+            </button>
+            <button class="xu_banner-arrow xu_banner-arrow--next" id="xu_banner_next" type="button" aria-label="下一张">
+              <i class="xu_icon">chevron_right</i>
+            </button>
+            <div class="xu_banner-dots" id="xu_banner_dots" role="tablist" aria-label="轮播指示点"></div>
+          </section>
+        </div>
 
-    <main class="xu_main">
-      <div class="xu_section-head">
-        <h2>页面导航</h2>
-        <span id="xu_page_count" class="xu_count">共 1 个页面</span>
+        <aside class="xu_pc_hero-side" aria-label="平台说明与发布入口">
+          <section class="xu_hero">
+            <span class="xu_hero-label">
+              <i class="xu_icon xu_icon--sm">verified</i>
+              项目类别 · 模仿
+            </span>
+            <h2 class="xu_hero-title">校园物品互助平台</h2>
+            <p class="xu_hero-topic">校园互助平台网站的模仿与制作</p>
+            <div class="xu_hero-meta">
+              <span>PC 端</span>
+              <span>原生 HTML / CSS / JS</span>
+              <span>Node.js + MySQL</span>
+            </div>
+            <a class="xu_hero-cta" href="publish.html">
+              <i class="xu_icon xu_icon--sm" aria-hidden="true">add_circle</i>
+              去发布闲置
+            </a>
+          </section>
+
+          <section class="xu_info-grid" aria-label="学生信息">
+            <div class="xu_info-item">
+              <span class="xu_info-label">姓名</span>
+              <strong class="xu_info-value">徐梓轩</strong>
+            </div>
+            <div class="xu_info-item">
+              <span class="xu_info-label">学号</span>
+              <strong class="xu_info-value">24001011020</strong>
+            </div>
+            <div class="xu_info-item">
+              <span class="xu_info-label">项目名称</span>
+              <strong class="xu_info-value">校园物品互助平台</strong>
+            </div>
+            <div class="xu_info-item">
+              <span class="xu_info-label">技术栈</span>
+              <strong class="xu_info-value">原生前端 + Express</strong>
+            </div>
+          </section>
+
+          <a class="xu_search-entry" href="search.html" aria-label="搜索校园闲置">
+            <i class="xu_icon xu_icon--sm">search</i>
+            <span>搜一搜：教材、耳机、单车、台灯…</span>
+            <i class="xu_icon xu_icon--sm xu_search-entry-go">qr_code_scanner</i>
+          </a>
+        </aside>
+      </section>
+
+      <section class="xu_section" aria-label="分类入口">
+        <div class="xu_section-head">
+          <h2 class="xu_section-title">分类逛逛</h2>
+          <a class="xu_section-more" href="list.html">全部分类<i class="xu_icon xu_icon--sm">chevron_right</i></a>
+        </div>
+        <div class="xu_cat-grid" id="xu_cat_grid"></div>
+        <div class="xu_status xu_status--error xu_hide" id="xu_cat_status" role="status"></div>
+      </section>
+
+      <section class="xu_section" aria-label="猜你喜欢">
+        <div class="xu_section-head">
+          <h2 class="xu_section-title">猜你喜欢</h2>
+          <a class="xu_section-more" href="list.html">更多闲置<i class="xu_icon xu_icon--sm">chevron_right</i></a>
+        </div>
+        <div class="xu_item-grid" id="xu_recommend_grid"></div>
+        <div class="xu_status xu_status--info" id="xu_recommend_status" role="status">正在加载推荐物品…</div>
+      </section>
+
+      <div class="xu_pc_two-col">
+        <section class="xu_section" aria-label="最近浏览">
+          <div class="xu_section-head">
+            <h2 class="xu_section-title">最近浏览</h2>
+            <button class="xu_clear-btn" id="xu_recent_items_clear" type="button">清空</button>
+          </div>
+          <ul class="xu_recent-list" id="xu_recent_items_list"></ul>
+          <div class="xu_status xu_status--info xu_hide" id="xu_recent_items_empty" role="status">还没有浏览记录，去看看感兴趣的物品吧。</div>
+        </section>
+
+        <section class="xu_section" aria-label="最近匹配">
+          <div class="xu_section-head">
+            <h2 class="xu_section-title">最近匹配</h2>
+            <button class="xu_clear-btn" id="xu_recent_matches_clear" type="button">清空</button>
+          </div>
+          <ul class="xu_recent-list" id="xu_recent_matches_list"></ul>
+          <div class="xu_status xu_status--info xu_hide" id="xu_recent_matches_empty" role="status">暂无匹配记录，试试智能匹配功能。</div>
+        </section>
       </div>
 
-      <nav class="xu_nav" aria-label="页面导航">
-        <!-- 新建页面后，在下方追加 <a class="xu_card"> 入口；文件名包含 detail 的页面除外 -->
-        <a class="xu_card" href="index.html">
-          <span class="xu_card-index">01</span>
-          <span class="xu_card-body">
-            <span class="xu_card-title">首页</span>
-            <span class="xu_card-desc">项目信息与全部页面入口</span>
-          </span>
-          <span class="xu_card-arrow" aria-hidden="true">→</span>
-        </a>
-      </nav>
+      <section class="xu_section">
+        <div class="xu_section-head">
+          <h2 class="xu_section-title">页面导航</h2>
+          <span id="xu_page_count" class="xu_count">共 11 个页面</span>
+        </div>
 
-      <p class="xu_hint">后续新建的页面会按顺序追加到上方导航中。</p>
+        <nav class="xu_nav" aria-label="页面导航">
+          <a class="xu_card" href="index.html">
+            <span class="xu_card-icon"><i class="xu_icon">home</i></span>
+            <span class="xu_card-text">
+              <span class="xu_card-title"><span class="xu_card-index">01</span>首页</span>
+              <span class="xu_card-desc">轮播推荐与全部页面入口</span>
+            </span>
+            <i class="xu_icon xu_card-arrow" aria-hidden="true">chevron_right</i>
+          </a>
+
+          <a class="xu_card" href="list.html">
+            <span class="xu_card-icon"><i class="xu_icon">view_list</i></span>
+            <span class="xu_card-text">
+              <span class="xu_card-title"><span class="xu_card-index">02</span>闲置列表</span>
+              <span class="xu_card-desc">按分类、成色与交易方式浏览</span>
+            </span>
+            <i class="xu_icon xu_card-arrow" aria-hidden="true">chevron_right</i>
+          </a>
+
+          <a class="xu_card" href="search.html">
+            <span class="xu_card-icon"><i class="xu_icon">search</i></span>
+            <span class="xu_card-text">
+              <span class="xu_card-title"><span class="xu_card-index">03</span>搜索物品</span>
+              <span class="xu_card-desc">关键词快速查找校园闲置</span>
+            </span>
+            <i class="xu_icon xu_card-arrow" aria-hidden="true">chevron_right</i>
+          </a>
+
+          <a class="xu_card" href="detail.html">
+            <span class="xu_card-icon"><i class="xu_icon">description</i></span>
+            <span class="xu_card-text">
+              <span class="xu_card-title"><span class="xu_card-index">04</span>物品详情</span>
+              <span class="xu_card-desc">查看物品信息与发布者</span>
+            </span>
+            <i class="xu_icon xu_card-arrow" aria-hidden="true">chevron_right</i>
+          </a>
+
+          <a class="xu_card" href="publish.html">
+            <span class="xu_card-icon"><i class="xu_icon">add_circle</i></span>
+            <span class="xu_card-text">
+              <span class="xu_card-title"><span class="xu_card-index">05</span>发布闲置</span>
+              <span class="xu_card-desc">发布物品或互助需求</span>
+            </span>
+            <i class="xu_icon xu_card-arrow" aria-hidden="true">chevron_right</i>
+          </a>
+
+          <a class="xu_card" href="match.html">
+            <span class="xu_card-icon"><i class="xu_icon">auto_awesome</i></span>
+            <span class="xu_card-text">
+              <span class="xu_card-title"><span class="xu_card-index">06</span>智能匹配</span>
+              <span class="xu_card-desc">算法候选与 AI 互助参谋</span>
+            </span>
+            <i class="xu_icon xu_card-arrow" aria-hidden="true">chevron_right</i>
+          </a>
+
+          <a class="xu_card" href="login.html">
+            <span class="xu_card-icon"><i class="xu_icon">login</i></span>
+            <span class="xu_card-text">
+              <span class="xu_card-title"><span class="xu_card-index">07</span>登录</span>
+              <span class="xu_card-desc">登录后发布、收藏与匹配</span>
+            </span>
+            <i class="xu_icon xu_card-arrow" aria-hidden="true">chevron_right</i>
+          </a>
+
+          <a class="xu_card" href="register.html">
+            <span class="xu_card-icon"><i class="xu_icon">person_add</i></span>
+            <span class="xu_card-text">
+              <span class="xu_card-title"><span class="xu_card-index">08</span>注册</span>
+              <span class="xu_card-desc">创建校园互助账号</span>
+            </span>
+            <i class="xu_icon xu_card-arrow" aria-hidden="true">chevron_right</i>
+          </a>
+
+          <a class="xu_card" href="profile.html">
+            <span class="xu_card-icon"><i class="xu_icon">person</i></span>
+            <span class="xu_card-text">
+              <span class="xu_card-title"><span class="xu_card-index">09</span>我的</span>
+              <span class="xu_card-desc">我的发布、匹配与收藏</span>
+            </span>
+            <i class="xu_icon xu_card-arrow" aria-hidden="true">chevron_right</i>
+          </a>
+
+          <a class="xu_card" href="about.html">
+            <span class="xu_card-icon"><i class="xu_icon">info</i></span>
+            <span class="xu_card-text">
+              <span class="xu_card-title"><span class="xu_card-index">10</span>关于与公约</span>
+              <span class="xu_card-desc">平台说明与安全互助公约</span>
+            </span>
+            <i class="xu_icon xu_card-arrow" aria-hidden="true">chevron_right</i>
+          </a>
+
+          <a class="xu_card" href="database.html">
+            <span class="xu_card-icon"><i class="xu_icon">storage</i></span>
+            <span class="xu_card-text">
+              <span class="xu_card-title"><span class="xu_card-index">11</span>数据库连接</span>
+              <span class="xu_card-desc">测试 MySQL 数据库连接</span>
+            </span>
+            <i class="xu_icon xu_card-arrow" aria-hidden="true">chevron_right</i>
+          </a>
+        </nav>
+      </section>
+
+      <footer class="xu_footer">
+        <span>徐梓轩 · 24001011020</span>
+        <span>校园物品互助平台 · 2026</span>
+      </footer>
     </main>
 
-    <footer class="xu_footer">
-      <span>徐梓轩 · 24001011020</span>
-      <span>校园二手交易平台 · 2026</span>
-    </footer>
+    <nav class="xu_tabbar" aria-label="底部导航">
+      <a class="xu_tabbar-item xu_tabbar-item--active" data-xu-nav="index" href="index.html">
+        <i class="xu_icon" aria-hidden="true">home</i>
+        <span>首页</span>
+      </a>
+      <a class="xu_tabbar-item" data-xu-nav="list" href="list.html">
+        <i class="xu_icon" aria-hidden="true">view_list</i>
+        <span>列表</span>
+      </a>
+      <a class="xu_tabbar-item" data-xu-nav="match" href="match.html">
+        <i class="xu_icon" aria-hidden="true">auto_awesome</i>
+        <span>匹配</span>
+      </a>
+      <a class="xu_tabbar-item" data-xu-nav="profile" href="profile.html">
+        <i class="xu_icon" aria-hidden="true">person</i>
+        <span>我的</span>
+      </a>
+    </nav>
   </div>
 
-  <script src="js/vendor/supabase.js"></script>
-  <script src="js/xu_config.js"></script>
-  <script src="js/xu_supabase.js"></script>
+  <script src="js/xu_common.js"></script>
   <script src="js/xu_index.js"></script>
+  <script src="js/xu_pc_nav.js"></script>
 </body>
 </html>

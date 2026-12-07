@@ -1,0 +1,276 @@
+/* 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash */
+
+/* ========== 关于与公约 ========== */
+.xu_about_main {
+  padding-top: 14px;
+}
+
+.xu_about_hero {
+  animation-delay: 0.02s;
+}
+
+.xu_about_card {
+  padding: 14px;
+}
+
+.xu_about_text {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #4a4a50;
+}
+
+.xu_about_text + .xu_about_text {
+  margin-top: 9px;
+}
+
+.xu_about_highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.xu_about_highlights .xu_tag {
+  padding: 6px 10px;
+  font-size: 11.5px;
+}
+
+/* 模仿对象 */
+.xu_about_mimic-head {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+}
+
+.xu_about_mimic-logo {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 13px;
+  background: var(--xu_yellow);
+  color: var(--xu_black);
+  box-shadow: 0 5px 12px rgba(245, 196, 0, 0.3);
+}
+
+.xu_about_mimic-name {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.xu_about_mimic-sub {
+  margin-top: 2px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--xu_muted);
+}
+
+.xu_about_mimic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.xu_about_mimic-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #4a4a50;
+}
+
+.xu_about_mimic-list li::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 4px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--xu_yellow_deep);
+}
+
+/* 安全互助公约 */
+.xu_about_pacts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.xu_about_pact {
+  display: flex;
+  gap: 11px;
+  padding: 12px;
+  border: 1px solid var(--xu_line);
+  border-radius: var(--xu_radius);
+  background: var(--xu_white);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.xu_about_pact:active {
+  transform: scale(0.99);
+  border-color: rgba(245, 196, 0, 0.55);
+  box-shadow: 0 5px 14px rgba(245, 196, 0, 0.14);
+}
+
+.xu_about_pact-num {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 10px;
+  background: var(--xu_yellow_soft);
+  color: #7a5d00;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.xu_about_pact-title {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.xu_about_pact-title .xu_icon {
+  color: #b99b00;
+}
+
+.xu_about_pact p {
+  margin-top: 3px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #5f5f66;
+}
+
+/* FAQ 手风琴 */
+.xu_about_faq {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.xu_about_faq-item {
+  overflow: hidden;
+  border: 1px solid var(--xu_line);
+  border-radius: 13px;
+  background: var(--xu_white);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.xu_about_faq-item--on {
+  border-color: rgba(245, 196, 0, 0.6);
+  box-shadow: 0 5px 16px rgba(245, 196, 0, 0.14);
+}
+
+.xu_about_faq-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 50px;
+  padding: 10px 13px;
+  border: none;
+  background: transparent;
+  color: var(--xu_text);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.xu_about_faq-q:active {
+  background: rgba(255, 230, 15, 0.12);
+}
+
+.xu_about_faq-q .xu_icon {
+  flex: none;
+  color: var(--xu_muted);
+  transition: transform 0.28s ease, color 0.28s ease;
+}
+
+.xu_about_faq-item--on .xu_about_faq-q .xu_icon {
+  transform: rotate(180deg);
+  color: #b99b00;
+}
+
+.xu_about_faq-a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+
+.xu_about_faq-item--on .xu_about_faq-a {
+  grid-template-rows: 1fr;
+}
+
+.xu_about_faq-a-inner {
+  overflow: hidden;
+}
+
+.xu_about_faq-a-inner p {
+  padding: 0 13px 13px;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: #5f5f66;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.xu_about_faq-item--on .xu_about_faq-a-inner p {
+  opacity: 1;
+}
+
+/* 项目信息 */
+.xu_about_info {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--xu_line);
+  border-radius: var(--xu_radius);
+  background: var(--xu_white);
+}
+
+.xu_about_info-row {
+  display: flex;
+  gap: 10px;
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--xu_line);
+}
+
+.xu_about_info-row:last-child {
+  border-bottom: none;
+}
+
+.xu_about_info-row dt {
+  width: 88px;
+  flex: none;
+  font-size: 12.5px;
+  color: var(--xu_muted);
+}
+
+.xu_about_info-row dd {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.65;
+  color: var(--xu_text);
+}
+
+@media (max-width: 359px) {
+  .xu_about_info-row {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .xu_about_info-row dt {
+    width: auto;
+  }
+}

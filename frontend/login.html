@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!-- 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffe60f">
+  <meta name="description" content="校园物品互助平台 - 登录 - 徐梓轩 24001011020">
+  <title>登录 | 校园物品互助平台</title>
+  <link rel="stylesheet" href="css/xu_common.css">
+  <link rel="stylesheet" href="css/xu_auth.css">
+  <link rel="stylesheet" href="css/xu_pc.css">
+</head>
+<body>
+  <div class="xu_app">
+    <header class="xu_topbar xu_topbar--light">
+      <a class="xu_back" href="index.html">
+        <i class="xu_icon xu_icon--sm" aria-hidden="true">arrow_back</i>
+        返回
+      </a>
+      <span class="xu_topbar-spacer"></span>
+      <span class="xu_topbar-title">登录</span>
+    </header>
+
+    <main class="xu_page xu_page--plain xu_auth_main">
+      <div class="xu_pc_auth">
+        <aside class="xu_pc_auth-brand" aria-label="平台介绍">
+          <span class="xu_pc_auth-logo" aria-hidden="true">
+            <i class="xu_icon xu_icon--xl">storefront</i>
+          </span>
+          <h2 class="xu_pc_auth-brand-title">校园物品互助平台</h2>
+          <p class="xu_pc_auth-brand-text">把毕业季带不走的教材、宿舍里闲置的小家电、只用过几次的运动器材发布出来，让闲置物品在校园里继续流动。</p>
+          <ul class="xu_pc_auth-points">
+            <li><i class="xu_icon xu_icon--sm" aria-hidden="true">bolt</i>快速发布，分类与标签一眼看清</li>
+            <li><i class="xu_icon xu_icon--sm" aria-hidden="true">auto_awesome</i>算法筛选 + AI 互助参谋</li>
+            <li><i class="xu_icon xu_icon--sm" aria-hidden="true">lock</i>登录鉴权，联系方式按需展示</li>
+          </ul>
+        </aside>
+
+        <section class="xu_auth_card" aria-labelledby="xu_login_title">
+        <div class="xu_auth_head">
+          <span class="xu_auth_logo" aria-hidden="true">
+            <i class="xu_icon xu_icon--lg">storefront</i>
+          </span>
+          <h1 id="xu_login_title" class="xu_auth_title">欢迎回来</h1>
+          <p class="xu_auth_sub">登录后可发布闲置、收藏物品，并查看智能互助匹配结果。</p>
+        </div>
+
+        <div class="xu_auth_demo">
+          <p class="xu_auth_demo-title">
+            <i class="xu_icon xu_icon--sm" aria-hidden="true">info</i>
+            可用测试账号（点击自动填入）
+          </p>
+          <div class="xu_auth_demo-list">
+            <button class="xu_auth_demo-btn" type="button" data-xu-demo="admin|admin123">
+              管理员 <strong>admin</strong> / <strong>admin123</strong>
+            </button>
+            <button class="xu_auth_demo-btn" type="button" data-xu-demo="linxiaoyu|123456">
+              普通用户 <strong>linxiaoyu</strong> / <strong>123456</strong>
+            </button>
+          </div>
+        </div>
+
+        <form id="xu_login_form" class="xu_form" novalidate>
+          <label class="xu_field" for="xu_login_username">
+            <span class="xu_field-label">用户名</span>
+            <input id="xu_login_username" name="username" class="xu_input" type="text"
+                   autocomplete="username" placeholder="请输入用户名（3-20 位）" maxlength="20" required>
+          </label>
+
+          <label class="xu_field" for="xu_login_password">
+            <span class="xu_field-label">密码</span>
+            <input id="xu_login_password" name="password" class="xu_input" type="password"
+                   autocomplete="current-password" placeholder="请输入密码（至少 6 位）" maxlength="64" required>
+          </label>
+
+          <p id="xu_login_error" class="xu_auth_alert" role="alert" aria-live="assertive" hidden></p>
+
+          <button id="xu_login_submit" class="xu_btn xu_btn--primary xu_btn--block" type="submit">
+            <i class="xu_icon xu_icon--sm" aria-hidden="true">login</i>
+            登录
+          </button>
+        </form>
+
+        <p class="xu_auth_switch">
+          还没有账号？
+          <a class="xu_auth_link" href="register.html">立即注册</a>
+        </p>
+        </section>
+      </div>
+
+      <p class="xu_auth_tip">
+        登录状态保存在本机浏览器中，刷新页面不会丢失；发布、收藏与匹配功能需要登录后使用。
+      </p>
+
+      <footer class="xu_footer">
+        <span>徐梓轩 · 24001011020</span>
+        <span>校园物品互助平台 · 2026</span>
+      </footer>
+    </main>
+
+    <nav class="xu_tabbar" aria-label="底部导航">
+      <a class="xu_tabbar-item" data-xu-nav="index" href="index.html">
+        <i class="xu_icon" aria-hidden="true">home</i>
+        <span>首页</span>
+      </a>
+      <a class="xu_tabbar-item" data-xu-nav="list" href="list.html">
+        <i class="xu_icon" aria-hidden="true">view_list</i>
+        <span>列表</span>
+      </a>
+      <a class="xu_tabbar-item" data-xu-nav="match" href="match.html">
+        <i class="xu_icon" aria-hidden="true">auto_awesome</i>
+        <span>匹配</span>
+      </a>
+      <a class="xu_tabbar-item" data-xu-nav="profile" href="profile.html">
+        <i class="xu_icon" aria-hidden="true">person</i>
+        <span>我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="js/xu_common.js"></script>
+  <script src="js/xu_login.js"></script>
+  <script src="js/xu_pc_nav.js"></script>
+</body>
+</html>

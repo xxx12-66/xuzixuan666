@@ -1,0 +1,26 @@
+<!-- 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="生活用品占位图">
+  <defs>
+    <linearGradient id="xu_life_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9f8f1"/>
+      <stop offset="1" stop-color="#63cdb8"/>
+    </linearGradient>
+    <linearGradient id="xu_life_glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.45"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#xu_life_bg)"/>
+  <circle cx="496" cy="118" r="140" fill="#ffffff" opacity="0.30"/>
+  <circle cx="96" cy="486" r="150" fill="#0f766e" opacity="0.10"/>
+  <rect x="104" y="360" width="392" height="112" rx="30" fill="#ffffff" opacity="0.24"/>
+  <rect x="244" y="168" width="112" height="248" rx="26" fill="url(#xu_life_glass)"/>
+  <rect x="268" y="132" width="64" height="46" rx="14" fill="#1a1a1a" opacity="0.75"/>
+  <rect x="258" y="236" width="84" height="108" rx="12" fill="#63cdb8" opacity="0.55"/>
+  <path d="M258 262h84M258 300h84" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity="0.8"/>
+  <path d="M402 236h58c18 0 32 14 32 32v54c0 30-24 54-54 54h-36V236Z" fill="#ffe60f"/>
+  <path d="M492 268c26 0 26 56 0 56" fill="none" stroke="#ffe60f" stroke-width="16" stroke-linecap="round"/>
+  <path d="M414 262h46M414 298h46" stroke="#1a1a1a" stroke-width="9" stroke-linecap="round" opacity="0.35"/>
+  <path d="M150 246l38 22-38 22" fill="none" stroke="#1a1a1a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity="0.28"/>
+  <circle cx="166" cy="330" r="10" fill="#1a1a1a" opacity="0.2"/>
+</svg>

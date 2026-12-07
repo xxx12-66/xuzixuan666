@@ -1,0 +1,1197 @@
+/* 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash */
+
+/* ========== 后台基础 ========== */
+:root {
+  --xu_admin_bg: #f4f5f7;
+  --xu_admin_panel: #ffffff;
+  --xu_admin_dark: #1a1a1a;
+  --xu_admin_line: #ececef;
+}
+
+body {
+  background: #e9eaee;
+}
+
+.xu_admin-app {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding-bottom: calc(26px + env(safe-area-inset-bottom));
+  background: var(--xu_admin_bg);
+  overflow-x: hidden;
+}
+
+@media (min-width: 481px) {
+  .xu_admin-app {
+    box-shadow: 0 0 42px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* ========== 顶部导航 ========== */
+.xu_admin-navigate {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--xu_admin_panel);
+  box-shadow: 0 3px 14px rgba(20, 20, 24, 0.07);
+}
+
+.xu_admin-topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: calc(58px + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) 14px 0;
+  background: var(--xu_yellow);
+  color: var(--xu_black);
+}
+
+.xu_admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.xu_admin-logo {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 11px;
+  background: var(--xu_black);
+  color: var(--xu_yellow);
+}
+
+.xu_admin-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  line-height: 1.15;
+}
+
+.xu_admin-brand-text strong {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.xu_admin-brand-text small {
+  font-size: 10.5px;
+  color: rgba(26, 26, 26, 0.6);
+}
+
+.xu_admin-topbar-user {
+  margin-left: auto;
+  max-width: 42%;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 导航标签 */
+.xu_admin-tabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-top: 1px solid rgba(26, 26, 26, 0.06);
+  background: var(--xu_admin_panel);
+}
+
+.xu_admin-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 50px;
+  padding: 6px 2px;
+  border: none;
+  background: transparent;
+  color: #8a8a92;
+  font-size: 10.5px;
+  line-height: 1.1;
+  font-family: inherit;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.xu_admin-tab .xu_icon {
+  font-size: 21px;
+  transition: transform 0.2s ease;
+}
+
+.xu_admin-tab:active .xu_icon {
+  transform: scale(0.88);
+}
+
+.xu_admin-tab--active {
+  color: var(--xu_black);
+  font-weight: 700;
+  background: rgba(255, 230, 15, 0.18);
+}
+
+.xu_admin-tab--active .xu_icon {
+  color: #b99b00;
+}
+
+.xu_admin-tab--logout {
+  color: #c24740;
+}
+
+/* ========== 主体 ========== */
+.xu_admin-main {
+  padding: 14px 13px calc(20px + env(safe-area-inset-bottom));
+}
+
+.xu_admin-page-head {
+  margin-bottom: 12px;
+}
+
+.xu_admin-page-head h1 {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.xu_admin-page-head p {
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: var(--xu_muted);
+}
+
+.xu_admin-foot {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--xu_admin_line);
+  color: #a3a3ab;
+  font-size: 11.5px;
+  text-align: center;
+}
+
+/* ========== 状态与加载 ========== */
+.xu_admin-status {
+  margin-bottom: 12px;
+  padding: 11px 13px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  word-break: break-word;
+  transition: opacity 0.2s ease;
+}
+
+.xu_admin-status[hidden] {
+  display: none !important;
+}
+
+.xu_admin-status--info {
+  color: #1d4ed8;
+  background: rgba(37, 99, 235, 0.07);
+  border-color: rgba(37, 99, 235, 0.18);
+}
+
+.xu_admin-status--success {
+  color: #15803d;
+  background: rgba(18, 183, 106, 0.08);
+  border-color: rgba(18, 183, 106, 0.22);
+}
+
+.xu_admin-status--error {
+  color: #b91c1c;
+  background: rgba(255, 59, 48, 0.07);
+  border-color: rgba(255, 59, 48, 0.2);
+}
+
+.xu_admin-status .xu_btn {
+  margin-top: 8px;
+}
+
+.xu_admin-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 34px 16px;
+  color: var(--xu_muted);
+  font-size: 13px;
+}
+
+.xu_admin-loading::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(245, 196, 0, 0.28);
+  border-top-color: var(--xu_yellow_deep);
+  animation: xu_admin_spin 0.8s linear infinite;
+}
+
+@keyframes xu_admin_spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.xu_admin-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 38px 20px;
+  color: var(--xu_muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.xu_admin-empty .xu_icon {
+  font-size: 38px;
+  color: #d4d4da;
+}
+
+/* ========== 统计卡片 ========== */
+.xu_admin-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.xu_admin-stat {
+  padding: 13px 13px 12px;
+  border-radius: 15px;
+  background: var(--xu_admin_panel);
+  border: 1px solid var(--xu_admin_line);
+  box-shadow: 0 4px 12px rgba(20, 20, 24, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: xu_admin_fade-up 0.5s ease both;
+}
+
+.xu_admin-stat:active {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(20, 20, 24, 0.08);
+}
+
+.xu_admin-stat-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 8px;
+  border-radius: 11px;
+  background: var(--xu_yellow_soft);
+  color: #8a6d00;
+}
+
+.xu_admin-stat--dark .xu_admin-stat-icon {
+  background: var(--xu_black);
+  color: var(--xu_yellow);
+}
+
+.xu_admin-stat--green .xu_admin-stat-icon {
+  background: rgba(18, 183, 106, 0.12);
+  color: #0f9960;
+}
+
+.xu_admin-stat-value {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--xu_text);
+}
+
+.xu_admin-stat-label {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--xu_muted);
+}
+
+@keyframes xu_admin_fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========== 图表卡片 ========== */
+.xu_admin-card {
+  margin-bottom: 14px;
+  padding: 13px;
+  border-radius: 16px;
+  background: var(--xu_admin_panel);
+  border: 1px solid var(--xu_admin_line);
+  box-shadow: 0 4px 12px rgba(20, 20, 24, 0.04);
+}
+
+.xu_admin-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.xu_admin-card-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.xu_admin-card-title::before {
+  content: "";
+  width: 4px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--xu_yellow_deep);
+}
+
+.xu_admin-card-sub {
+  font-size: 11.5px;
+  color: var(--xu_muted);
+}
+
+.xu_admin-chart {
+  width: 100%;
+  height: 236px;
+}
+
+.xu_admin-chart--line {
+  height: 218px;
+}
+
+/* ========== 搜索与工具栏 ========== */
+.xu_admin-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.xu_admin-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.xu_admin-search .xu_input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  height: 44px;
+  padding: 0 14px;
+}
+
+.xu_admin-search .xu_btn {
+  flex: none;
+  min-height: 44px;
+}
+
+.xu_admin-toolbar .xu_btn {
+  min-height: 44px;
+}
+
+/* ========== 物品卡片 ========== */
+.xu_admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.xu_admin-item {
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--xu_admin_panel);
+  border: 1px solid var(--xu_admin_line);
+  box-shadow: 0 4px 12px rgba(20, 20, 24, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: xu_admin_fade-up 0.4s ease both;
+}
+
+.xu_admin-item:active {
+  transform: scale(0.995);
+}
+
+.xu_admin-item-head {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+}
+
+.xu_admin-item-thumb {
+  width: 62px;
+  height: 62px;
+  flex: none;
+  border-radius: 12px;
+  object-fit: cover;
+  background: var(--xu_soft);
+  border: 1px solid var(--xu_admin_line);
+}
+
+.xu_admin-item-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.xu_admin-item-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.xu_admin-item-title span:first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.xu_admin-item-desc {
+  display: -webkit-box;
+  margin-top: 3px;
+  overflow: hidden;
+  color: var(--xu_muted);
+  font-size: 12px;
+  line-height: 1.5;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.xu_admin-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.xu_admin-item-meta .xu_tag {
+  font-size: 11px;
+}
+
+.xu_admin-item-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.xu_admin-item-actions .xu_btn,
+.xu_admin-row-actions .xu_btn {
+  flex: 1;
+  min-height: 44px;
+}
+
+/* ========== 通用行卡片（分类/用户/匹配） ========== */
+.xu_admin-row {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--xu_admin_panel);
+  border: 1px solid var(--xu_admin_line);
+  box-shadow: 0 4px 12px rgba(20, 20, 24, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: xu_admin_fade-up 0.4s ease both;
+}
+
+.xu_admin-row-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.xu_admin-row-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--xu_yellow_soft);
+  color: #8a6d00;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.xu_admin-row-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.xu_admin-row-icon--avatar {
+  border-radius: 50%;
+  background: var(--xu_soft);
+}
+
+.xu_admin-row-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.xu_admin-row-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.xu_admin-row-sub {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--xu_muted);
+  word-break: break-all;
+}
+
+.xu_admin-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+  font-size: 11.5px;
+  color: var(--xu_muted);
+}
+
+.xu_admin-row-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ========== 徽章 ========== */
+.xu_admin-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #f0f0f3;
+  color: #5f5f66;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.xu_admin-badge--available,
+.xu_admin-badge--success,
+.xu_admin-badge--user {
+  background: rgba(18, 183, 106, 0.12);
+  color: #0f8a56;
+}
+
+.xu_admin-badge--matched,
+.xu_admin-badge--pending {
+  background: rgba(245, 196, 0, 0.22);
+  color: #8a6d00;
+}
+
+.xu_admin-badge--done,
+.xu_admin-badge--failed {
+  background: rgba(138, 138, 146, 0.14);
+  color: #6b6b73;
+}
+
+.xu_admin-badge--admin {
+  background: var(--xu_black);
+  color: var(--xu_yellow);
+}
+
+/* ========== 匹配分数 ========== */
+.xu_admin-score {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 4px;
+}
+
+.xu_admin-score-track {
+  flex: 1;
+  min-width: 0;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #f0f0f3;
+}
+
+.xu_admin-score-bar {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffd400, #f5a400);
+  transition: width 0.5s ease;
+}
+
+.xu_admin-score-value {
+  flex: none;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #8a6d00;
+}
+
+.xu_admin-explain {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #fafafa;
+  color: #6b6b73;
+  font-size: 11.5px;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+/* ========== 分页 ========== */
+.xu_admin-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.xu_admin-page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--xu_admin_line);
+  border-radius: 999px;
+  background: var(--xu_admin_panel);
+  color: var(--xu_text);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.xu_admin-page-btn:active:not(:disabled) {
+  transform: scale(0.96);
+  background: var(--xu_yellow_soft);
+}
+
+.xu_admin-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.xu_admin-page-info {
+  font-size: 11.5px;
+  color: var(--xu_muted);
+  text-align: center;
+}
+
+/* ========== 弹窗 ========== */
+body.xu_admin-modal-open {
+  overflow: hidden;
+}
+
+.xu_admin-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  background: rgba(20, 20, 24, 0.48);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.xu_admin-modal--open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.xu_admin-modal-sheet {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  border-radius: 20px 20px 0 0;
+  background: var(--xu_admin_panel);
+  box-shadow: 0 -10px 30px rgba(20, 20, 24, 0.16);
+  transform: translateY(102%);
+  transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.xu_admin-modal--open .xu_admin-modal-sheet {
+  transform: translateY(0);
+}
+
+.xu_admin-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 14px 10px;
+  border-bottom: 1px solid var(--xu_admin_line);
+}
+
+.xu_admin-modal-title {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.xu_admin-modal-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 12px;
+  background: #f2f2f5;
+  color: #5f5f66;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.xu_admin-modal-close:active {
+  transform: scale(0.92);
+  background: #e6e6ea;
+}
+
+.xu_admin-modal-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  padding: 13px 14px calc(16px + env(safe-area-inset-bottom));
+  -webkit-overflow-scrolling: touch;
+}
+
+.xu_admin-form-error {
+  margin-bottom: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: rgba(255, 59, 48, 0.08);
+  border: 1px solid rgba(255, 59, 48, 0.2);
+  color: #b91c1c;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.xu_admin-form-error:empty {
+  display: none;
+}
+
+.xu_admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.xu_admin-modal-actions {
+  display: flex;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.xu_admin-modal-actions .xu_btn {
+  flex: 1;
+  min-height: 46px;
+}
+
+/* ========== 确认框 ========== */
+.xu_admin-confirm {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: rgba(20, 20, 24, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.xu_admin-confirm--show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.xu_admin-confirm-panel {
+  width: 100%;
+  max-width: 330px;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--xu_admin_panel);
+  box-shadow: 0 16px 40px rgba(20, 20, 24, 0.2);
+  transform: scale(0.94);
+  transition: transform 0.22s ease;
+}
+
+.xu_admin-confirm--show .xu_admin-confirm-panel {
+  transform: scale(1);
+}
+
+.xu_admin-confirm-title {
+  font-size: 16px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.xu_admin-confirm-text {
+  margin-top: 8px;
+  color: #5f5f66;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+  word-break: break-word;
+}
+
+.xu_admin-confirm-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.xu_admin-confirm-actions .xu_btn {
+  flex: 1;
+  min-height: 44px;
+}
+
+/* ========== 提示条 ========== */
+.xu_admin-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  z-index: 100;
+  max-width: 320px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: rgba(26, 26, 26, 0.92);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 12px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+  pointer-events: none;
+}
+
+.xu_admin-toast--show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.xu_admin-toast--success {
+  background: rgba(18, 140, 88, 0.95);
+}
+
+.xu_admin-toast--error {
+  background: rgba(200, 40, 32, 0.95);
+}
+
+/* ========== 小屏适配 ========== */
+@media (max-width: 359px) {
+  .xu_admin-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .xu_admin-stat-value {
+    font-size: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
+   PC 端后台布局（1280 内容 + 左侧 220px 固定导航）
+   ============================================================ */
+body {
+  background: #eef0f3;
+}
+
+.xu_admin-app {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  max-width: 1280px;
+  padding-bottom: 0;
+  overflow: visible;
+  box-shadow: 0 0 42px rgba(0, 0, 0, 0.08);
+}
+
+#xu_admin_nav {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-width: 0;
+  overflow: auto;
+}
+
+.xu_admin-navigate {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--xu_admin_panel);
+  border-right: 1px solid var(--xu_admin_line);
+  box-shadow: none;
+}
+
+.xu_admin-topbar {
+  flex-wrap: wrap;
+  height: auto;
+  min-height: 76px;
+  padding: 16px 18px;
+  background: var(--xu_admin_panel);
+  color: var(--xu_black);
+  border-bottom: 1px solid var(--xu_admin_line);
+}
+
+.xu_admin-brand-text strong {
+  font-size: 16px;
+}
+
+.xu_admin-brand-text small {
+  font-size: 11px;
+}
+
+.xu_admin-topbar-user {
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+  margin-top: 10px;
+  padding: 6px 10px;
+  background: #f4f4f6;
+}
+
+.xu_admin-tabs {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 12px;
+  border-top: none;
+  background: var(--xu_admin_panel);
+}
+
+.xu_admin-tab {
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+}
+
+.xu_admin-tab .xu_icon {
+  font-size: 20px;
+}
+
+.xu_admin-tab--logout {
+  margin-top: auto;
+}
+
+.xu_admin-main {
+  min-width: 0;
+  padding: 26px 30px 44px;
+}
+
+.xu_admin-page-head h1 {
+  font-size: 22px;
+}
+
+.xu_admin-page-head p {
+  font-size: 13px;
+}
+
+.xu_admin-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.xu_admin-stat {
+  padding: 16px 18px;
+  border-radius: 14px;
+}
+
+.xu_admin-stat-value {
+  font-size: 26px;
+}
+
+.xu_admin-card {
+  margin-bottom: 18px;
+  padding: 18px 20px;
+  border-radius: 14px;
+}
+
+.xu_admin-chart,
+.xu_admin-chart--line {
+  height: 320px;
+}
+
+.xu_admin-toolbar {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.xu_admin-search {
+  flex: 1;
+  max-width: 560px;
+}
+
+.xu_admin-toolbar .xu_btn--block {
+  width: auto;
+  min-width: 140px;
+  padding: 0 22px;
+}
+
+.xu_admin-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.xu_admin-item {
+  padding: 16px;
+  border-radius: 14px;
+}
+
+.xu_admin-item-thumb {
+  width: 76px;
+  height: 76px;
+}
+
+.xu_admin-item-actions .xu_btn,
+.xu_admin-row-actions .xu_btn {
+  flex: none;
+  min-width: 110px;
+  min-height: 40px;
+}
+
+.xu_admin-row {
+  padding: 16px;
+  border-radius: 14px;
+}
+
+.xu_admin-row-actions {
+  justify-content: flex-end;
+}
+
+.xu_admin-item:hover,
+.xu_admin-row:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(20, 20, 24, 0.08);
+}
+
+.xu_admin-pager {
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.xu_admin-modal {
+  align-items: center;
+  padding: 32px;
+}
+
+.xu_admin-modal-sheet {
+  max-width: 720px;
+  max-height: 86vh;
+  border-radius: 16px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: transform 0.26s ease, opacity 0.26s ease;
+}
+
+.xu_admin-modal--open .xu_admin-modal-sheet {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.xu_admin-modal-head {
+  padding: 16px 20px 12px;
+}
+
+.xu_admin-modal-body {
+  gap: 14px;
+  padding: 16px 20px 20px;
+}
+
+.xu_admin-form-grid {
+  gap: 14px 16px;
+}
+
+.xu_admin-toast {
+  bottom: 36px;
+}
+
+@media (max-width: 1080px) {
+  .xu_admin-app {
+    grid-template-columns: 1fr;
+  }
+
+  #xu_admin_nav {
+    position: static;
+    height: auto;
+  }
+
+  .xu_admin-navigate {
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--xu_admin_line);
+  }
+
+  .xu_admin-tabs {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .xu_admin-tab {
+    flex: 1 1 auto;
+  }
+
+  .xu_admin-tab--logout {
+    margin-top: 0;
+  }
+
+  .xu_admin-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .xu_admin-list {
+    grid-template-columns: 1fr;
+  }
+}

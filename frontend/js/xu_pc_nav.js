@@ -1,0 +1,181 @@
+// 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+
+(function (xu_window, xu_document) {
+  'use strict';
+
+  var xu_tokenKey = 'xu_token';
+  var xu_userKey = 'xu_user';
+
+  /**
+   * HTML 转义
+   * @param {*} xu_value 原始值
+   * @returns {string}
+   */
+  function xu_pcEscape(xu_value) {
+    return String(xu_value === undefined || xu_value === null ? '' : xu_value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  /**
+   * 读取本地登录信息
+   * @returns {{token: string, user: object|null}}
+   */
+  function xu_pcReadAuth() {
+    var xu_result = { token: '', user: null };
+    try {
+      xu_result.token = xu_window.localStorage.getItem(xu_tokenKey) || '';
+      var xu_raw = xu_window.localStorage.getItem(xu_userKey);
+      if (xu_raw) {
+        var xu_parsed = JSON.parse(xu_raw);
+        if (xu_parsed && typeof xu_parsed === 'object') {
+          xu_result.user = xu_parsed;
+        }
+      }
+    } catch (xu_error) {
+      console.error('[xu_pc_nav] 读取登录信息失败：', xu_error);
+    }
+    return xu_result;
+  }
+
+  /**
+   * 解析当前页面标识
+   * @returns {string}
+   */
+  function xu_pcPageKey() {
+    var xu_path = String(xu_window.location.pathname || '').toLowerCase();
+    var xu_file = xu_path.split('/').pop() || 'index.html';
+
+    if (xu_path.indexOf('/admin/') > -1) {
+      return 'admin';
+    }
+    if (xu_file === '' || xu_file === 'index.html') {
+      return 'index';
+    }
+    if (xu_file.indexOf('list') > -1 || xu_file.indexOf('detail') > -1) {
+      return 'list';
+    }
+    if (xu_file.indexOf('search') > -1) {
+      return 'search';
+    }
+    if (xu_file.indexOf('match') > -1) {
+      return 'match';
+    }
+    if (xu_file.indexOf('publish') > -1) {
+      return 'publish';
+    }
+    if (xu_file.indexOf('about') > -1) {
+      return 'about';
+    }
+    if (xu_file.indexOf('profile') > -1) {
+      return 'profile';
+    }
+    if (xu_file.indexOf('login') > -1) {
+      return 'login';
+    }
+    if (xu_file.indexOf('register') > -1) {
+      return 'register';
+    }
+    if (xu_file.indexOf('database') > -1) {
+      return 'database';
+    }
+    return 'other';
+  }
+
+  /**
+   * 生成右侧登录/用户区域
+   * @param {object} xu_auth 登录信息
+   * @returns {string}
+   */
+  function xu_pcUserHtml(xu_auth) {
+    if (xu_auth.token) {
+      var xu_user = xu_auth.user || {};
+      var xu_nickname = xu_user.nickname || xu_user.username || '校园用户';
+      return '' +
+        '<div class="xu_pc_nav-user">' +
+          '<span class="xu_pc_nav-nick">' + xu_pcEscape(xu_nickname) + '</span>' +
+          '<a class="xu_pc_nav-mini" href="profile.html">我的</a>' +
+          '<a class="xu_pc_nav-mini xu_pc_nav-mini--dark" href="admin/index.html">管理端</a>' +
+        '</div>';
+    }
+    return '' +
+      '<div class="xu_pc_nav-auth">' +
+        '<a class="xu_pc_nav-auth-link" href="login.html">登录</a>' +
+        '<a class="xu_pc_nav-auth-link xu_pc_nav-auth-link--primary" href="register.html">注册</a>' +
+      '</div>';
+  }
+
+  /**
+   * 生成顶部导航 HTML
+   * @param {string} xu_key 当前页面标识
+   * @param {object} xu_auth 登录信息
+   * @returns {string}
+   */
+  function xu_pcNavHtml(xu_key, xu_auth) {
+    var xu_links = [
+      { key: 'index', href: 'index.html', label: '首页' },
+      { key: 'list', href: 'list.html', label: '闲置列表' },
+      { key: 'match', href: 'match.html', label: '智能匹配' },
+      { key: 'publish', href: 'publish.html', label: '发布闲置' },
+      { key: 'about', href: 'about.html', label: '关于' }
+    ];
+    var xu_searchActive = xu_key === 'search' ? ' xu_pc_nav-icon--active' : '';
+
+    return '' +
+      '<div class="xu_pc_nav-inner">' +
+        '<a class="xu_pc_nav-brand" href="index.html" aria-label="校园物品互助平台首页">' +
+          '<span class="xu_pc_nav-logo"><i class="xu_icon xu_icon--md" aria-hidden="true">storefront</i></span>' +
+          '<span class="xu_pc_nav-name">校园物品互助平台<em class="xu_pc_nav-tag">模仿</em></span>' +
+        '</a>' +
+        '<nav class="xu_pc_nav-links" aria-label="主导航">' +
+          xu_links.map(function (xu_link) {
+            var xu_active = xu_link.key === xu_key ? ' xu_pc_nav-link--active' : '';
+            return '<a class="xu_pc_nav-link' + xu_active + '" data-xu-pc-nav="' + xu_link.key + '" href="' + xu_link.href + '">' + xu_link.label + '</a>';
+          }).join('') +
+        '</nav>' +
+        '<div class="xu_pc_nav-right">' +
+          '<a class="xu_pc_nav-icon' + xu_searchActive + '" href="search.html" aria-label="搜索物品">' +
+            '<i class="xu_icon" aria-hidden="true">search</i>' +
+          '</a>' +
+          xu_pcUserHtml(xu_auth) +
+        '</div>' +
+      '</div>';
+  }
+
+  /**
+   * 注入统一 PC 顶部导航
+   */
+  function xu_pcMountNav() {
+    if (xu_document.querySelector('.xu_pc_nav')) {
+      return;
+    }
+    var xu_key = xu_pcPageKey();
+    var xu_nav = xu_document.createElement('header');
+    xu_nav.className = 'xu_pc_nav';
+    xu_nav.setAttribute('role', 'banner');
+    xu_nav.innerHTML = xu_pcNavHtml(xu_key, xu_pcReadAuth());
+
+    xu_document.body.insertBefore(xu_nav, xu_document.body.firstChild);
+    xu_document.body.classList.add('xu_pc_has-nav', 'xu_pc_page-' + xu_key);
+
+    /**
+     * 同步 body 顶部内边距，避免固定导航遮挡内容
+     */
+    function xu_pcSyncOffset() {
+      xu_document.body.style.paddingTop = xu_nav.offsetHeight + 'px';
+    }
+
+    xu_pcSyncOffset();
+    xu_window.addEventListener('resize', xu_pcSyncOffset);
+    console.log('[xu_pc_nav] 顶部导航已注入，当前页：' + xu_key);
+  }
+
+  if (xu_document.readyState === 'loading') {
+    xu_document.addEventListener('DOMContentLoaded', xu_pcMountNav);
+  } else {
+    xu_pcMountNav();
+  }
+})(window, document);
