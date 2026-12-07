@@ -25,6 +25,7 @@
           <input class="xu_input" id="xu_admin_users_kw" type="search" placeholder="搜索用户名 / 昵称 / 邮箱" autocomplete="off">
           <button class="xu_btn xu_btn--dark" type="submit">搜索</button>
         </form>
+        <button class="xu_btn xu_btn--primary xu_btn--block" type="button" id="xu_admin_users_add">新增用户</button>
       </div>
 
       <section class="xu_admin-list" id="xu_admin_users_list" aria-live="polite"></section>
@@ -46,8 +47,13 @@
         <div class="xu_admin-form-error" id="xu_admin_user_error" role="alert"></div>
 
         <div class="xu_field">
-          <label class="xu_field-label" for="xu_admin_user_username">用户名（只读）</label>
-          <input class="xu_input" id="xu_admin_user_username" name="username" type="text" readonly>
+          <label class="xu_field-label" for="xu_admin_user_username">用户名</label>
+          <input class="xu_input" id="xu_admin_user_username" name="username" type="text" maxlength="50" placeholder="请输入用户名" readonly>
+        </div>
+
+        <div class="xu_field xu_hide" id="xu_admin_user_password_field">
+          <label class="xu_field-label" for="xu_admin_user_password">密码</label>
+          <input class="xu_input" id="xu_admin_user_password" name="password" type="password" minlength="6" maxlength="50" placeholder="至少 6 位" autocomplete="new-password">
         </div>
 
         <div class="xu_field">

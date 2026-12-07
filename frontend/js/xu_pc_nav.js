@@ -146,10 +146,51 @@
   }
 
   /**
+   * 生成 PC 公共页脚 HTML
+   * @returns {string}
+   */
+  function xu_pcFooterHtml() {
+    var xu_links = [
+      { href: 'index.html', label: '首页' },
+      { href: 'list.html', label: '列表' },
+      { href: 'match.html', label: '匹配' },
+      { href: 'publish.html', label: '发布' },
+      { href: 'about.html', label: '关于' },
+      { href: 'profile.html', label: '我的' }
+    ];
+    return '' +
+      '<div class="xu_pc_footer-inner">' +
+        '<span class="xu_pc_footer-brand">校园物品互助平台 · 模仿项目</span>' +
+        '<nav class="xu_pc_footer-links" aria-label="页脚导航">' +
+          xu_links.map(function (xu_link) {
+            return '<a class="xu_pc_footer-link" href="' + xu_link.href + '">' + xu_link.label + '</a>';
+          }).join('') +
+        '</nav>' +
+        '<span class="xu_pc_footer-meta">徐梓轩 24001011020 · 2026 高级网页设计I</span>' +
+      '</div>';
+  }
+
+  /**
+   * 追加 PC 公共页脚（页面已有 footer 时不重复注入）
+   */
+  function xu_pcMountFooter() {
+    if (xu_document.querySelector('footer')) {
+      return;
+    }
+    var xu_footer = xu_document.createElement('footer');
+    xu_footer.className = 'xu_pc_footer';
+    xu_footer.setAttribute('role', 'contentinfo');
+    xu_footer.innerHTML = xu_pcFooterHtml();
+    xu_document.body.appendChild(xu_footer);
+    console.log('[xu_pc_nav] 公共页脚已注入');
+  }
+
+  /**
    * 注入统一 PC 顶部导航
    */
   function xu_pcMountNav() {
     if (xu_document.querySelector('.xu_pc_nav')) {
+      xu_pcMountFooter();
       return;
     }
     var xu_key = xu_pcPageKey();
@@ -171,6 +212,7 @@
     xu_pcSyncOffset();
     xu_window.addEventListener('resize', xu_pcSyncOffset);
     console.log('[xu_pc_nav] 顶部导航已注入，当前页：' + xu_key);
+    xu_pcMountFooter();
   }
 
   if (xu_document.readyState === 'loading') {

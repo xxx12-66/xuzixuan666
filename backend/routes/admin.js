@@ -3,6 +3,7 @@
 'use strict';
 
 const express = require('express');
+const bcrypt = require('bcryptjs');
 const { xu_query } = require('../db');
 const { xu_requireAdmin } = require('../middleware/auth');
 const { xu_ok, xu_fail } = require('../utils/response');
@@ -14,6 +15,7 @@ const xu_router = express.Router();
 
 const xu_statusList = ['available', 'matched', 'done'];
 const xu_roleList = ['user', 'admin'];
+const xu_matchStatusList = ['success', 'failed', 'pending'];
 
 xu_router.use(xu_requireAdmin);
 
@@ -335,6 +337,68 @@ xu_router.get('/users', xu_wrap(async function (xu_req, xu_res) {
   });
 }));
 
+xu_router.post('/users', xu_wrap(async function (xu_req, xu_res) {
+  const xu_body = xu_req.body || {};
+  const xu_username = typeof xu_body.username === 'string' ? xu_body.username.trim() : '';
+  const xu_password = typeof xu_body.password === 'string' ? xu_body.password : '';
+  const xu_nickname = typeof xu_body.nickname === 'string' ? xu_body.nickname.trim() : '';
+  const xu_email = typeof xu_body.email === 'string' ? xu_body.email.trim() : '';
+  const xu_role = typeof xu_body.role === 'string' ? xu_body.role.trim() : 'user';
+
+  if (!xu_username) {
+    xu_fail(xu_res, 400, '请填写用户名');
+    return;
+  }
+  if (xu_username.length > 50) {
+    xu_fail(xu_res, 400, '用户名不能超过 50 个字符');
+    return;
+  }
+  if (xu_password.length < 6) {
+    xu_fail(xu_res, 400, '密码长度不能少于 6 位');
+    return;
+  }
+  if (xu_email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(xu_email)) {
+    xu_fail(xu_res, 400, '邮箱格式不正确');
+    return;
+  }
+  if (xu_roleList.indexOf(xu_role) < 0) {
+    xu_fail(xu_res, 400, '角色取值不合法');
+    return;
+  }
+
+  const xu_exists = await xu_query('SELECT id FROM xu_user WHERE username = ? LIMIT 1', [xu_username]);
+  if (xu_exists.length > 0) {
+    xu_fail(xu_res, 400, '用户名已存在');
+    return;
+  }
+
+  const xu_hash = await bcrypt.hash(xu_password, 10);
+  const xu_result = await xu_query(
+    'INSERT INTO xu_user (username, password_hash, nickname, email, phone, role, avatar, status) VALUES (?, ?, ?, ?, ?, ?, ?, 1)',
+    [xu_username, xu_hash, xu_nickname || xu_username, xu_email || null, null, xu_role, '']
+  );
+
+  const xu_rows = await xu_query(
+    'SELECT u.id, u.username, u.nickname, u.email, u.phone, u.role, u.status, u.created_at, COUNT(i.id) AS xu_item_count ' +
+    'FROM xu_user u LEFT JOIN xu_item i ON i.owner_id = u.id WHERE u.id = ? GROUP BY u.id',
+    [xu_result.insertId]
+  );
+  const xu_row = xu_rows[0];
+
+  console.log('[xu_admin] 新增用户成功：' + xu_username + '（' + xu_role + '）');
+  xu_ok(xu_res, {
+    id: xu_row.id,
+    username: xu_row.username,
+    nickname: xu_row.nickname,
+    email: xu_row.email,
+    phone: xu_row.phone,
+    role: xu_row.role,
+    status: xu_row.status,
+    itemCount: Number(xu_row.xu_item_count),
+    createdAt: xu_row.created_at
+  }, '新增用户成功');
+}));
+
 xu_router.put('/users/:id', xu_wrap(async function (xu_req, xu_res) {
   const xu_id = parseInt(xu_req.params.id, 10);
   if (!Number.isFinite(xu_id) || xu_id < 1) {
@@ -424,6 +488,121 @@ xu_router.get('/matches', xu_wrap(async function (xu_req, xu_res) {
     page: xu_pageInfo.page,
     size: xu_pageInfo.size
   });
+}));
+
+xu_router.post('/matches', xu_wrap(async function (xu_req, xu_res) {
+  const xu_body = xu_req.body || {};
+  const xu_userId = parseInt(xu_body.userId, 10);
+  const xu_resultItemId = parseInt(xu_body.resultItemId, 10);
+  const xu_matchScore = xu_body.matchScore !== undefined ? Number(xu_body.matchScore) : 0;
+  const xu_status = xu_body.status !== undefined ? String(xu_body.status).trim() : 'success';
+  const xu_explanation = typeof xu_body.llmExplanation === 'string' ? xu_body.llmExplanation.trim() : '';
+
+  if (!Number.isFinite(xu_userId) || xu_userId < 1) {
+    xu_fail(xu_res, 400, '用户 ID 不合法');
+    return;
+  }
+  if (!Number.isFinite(xu_resultItemId) || xu_resultItemId < 1) {
+    xu_fail(xu_res, 400, '结果物品 ID 不合法');
+    return;
+  }
+  if (!Number.isFinite(xu_matchScore) || xu_matchScore < 0 || xu_matchScore > 100) {
+    xu_fail(xu_res, 400, '匹配分需为 0-100 之间的数字');
+    return;
+  }
+  if (xu_matchStatusList.indexOf(xu_status) < 0) {
+    xu_fail(xu_res, 400, '状态取值不合法');
+    return;
+  }
+
+  let xu_demandText = '';
+  const xu_demandRaw = xu_body.demandFeatures;
+  if (typeof xu_demandRaw === 'string') {
+    xu_demandText = xu_demandRaw.trim();
+    if (!xu_demandText) {
+      xu_fail(xu_res, 400, '请填写需求特征');
+      return;
+    }
+    try {
+      JSON.parse(xu_demandText);
+    } catch (xu_parseError) {
+      xu_fail(xu_res, 400, '需求特征需为合法 JSON');
+      return;
+    }
+  } else if (xu_demandRaw && typeof xu_demandRaw === 'object') {
+    xu_demandText = JSON.stringify(xu_demandRaw);
+  } else {
+    xu_fail(xu_res, 400, '需求特征需为对象或 JSON 字符串');
+    return;
+  }
+
+  const xu_userRows = await xu_query('SELECT id FROM xu_user WHERE id = ? LIMIT 1', [xu_userId]);
+  if (xu_userRows.length === 0) {
+    xu_fail(xu_res, 400, '用户不存在');
+    return;
+  }
+  const xu_itemRows = await xu_query('SELECT id FROM xu_item WHERE id = ? LIMIT 1', [xu_resultItemId]);
+  if (xu_itemRows.length === 0) {
+    xu_fail(xu_res, 400, '结果物品不存在');
+    return;
+  }
+
+  const xu_result = await xu_query(
+    'INSERT INTO xu_match_record (user_id, demand_features_json, result_item_id, match_score, llm_explanation, status) VALUES (?, ?, ?, ?, ?, ?)',
+    [xu_userId, xu_demandText, xu_resultItemId, xu_matchScore, xu_explanation || null, xu_status]
+  );
+
+  const xu_rows = await xu_query(
+    'SELECT m.*, u.nickname AS user_nickname, i.title AS result_item_title, i.image_path AS result_item_image_path ' +
+    'FROM xu_match_record m LEFT JOIN xu_user u ON m.user_id = u.id LEFT JOIN xu_item i ON m.result_item_id = i.id WHERE m.id = ?',
+    [xu_result.insertId]
+  );
+
+  console.log('[xu_admin] 新增匹配记录成功：#' + xu_result.insertId + '（用户 ' + xu_userId + ' → 物品 ' + xu_resultItemId + '）');
+  xu_ok(xu_res, xu_mapMatchRecord(xu_rows[0]), '新增匹配记录成功');
+}));
+
+xu_router.put('/matches/:id', xu_wrap(async function (xu_req, xu_res) {
+  const xu_id = parseInt(xu_req.params.id, 10);
+  if (!Number.isFinite(xu_id) || xu_id < 1) {
+    xu_fail(xu_res, 400, '匹配记录 ID 不合法');
+    return;
+  }
+  const xu_rows = await xu_query('SELECT * FROM xu_match_record WHERE id = ? LIMIT 1', [xu_id]);
+  if (xu_rows.length === 0) {
+    xu_fail(xu_res, 404, '匹配记录不存在');
+    return;
+  }
+  const xu_row = xu_rows[0];
+  const xu_body = xu_req.body || {};
+  const xu_matchScore = xu_body.matchScore !== undefined ? Number(xu_body.matchScore) : Number(xu_row.match_score);
+  const xu_status = xu_body.status !== undefined ? String(xu_body.status).trim() : xu_row.status;
+  const xu_explanation = xu_body.llmExplanation !== undefined
+    ? String(xu_body.llmExplanation).trim()
+    : (xu_row.llm_explanation || '');
+
+  if (!Number.isFinite(xu_matchScore) || xu_matchScore < 0 || xu_matchScore > 100) {
+    xu_fail(xu_res, 400, '匹配分需为 0-100 之间的数字');
+    return;
+  }
+  if (xu_matchStatusList.indexOf(xu_status) < 0) {
+    xu_fail(xu_res, 400, '状态取值不合法');
+    return;
+  }
+
+  await xu_query(
+    'UPDATE xu_match_record SET match_score = ?, llm_explanation = ?, status = ? WHERE id = ?',
+    [xu_matchScore, xu_explanation || null, xu_status, xu_id]
+  );
+
+  const xu_updatedRows = await xu_query(
+    'SELECT m.*, u.nickname AS user_nickname, i.title AS result_item_title, i.image_path AS result_item_image_path ' +
+    'FROM xu_match_record m LEFT JOIN xu_user u ON m.user_id = u.id LEFT JOIN xu_item i ON m.result_item_id = i.id WHERE m.id = ?',
+    [xu_id]
+  );
+
+  console.log('[xu_admin] 修改匹配记录成功：#' + xu_id);
+  xu_ok(xu_res, xu_mapMatchRecord(xu_updatedRows[0]), '修改匹配记录成功');
 }));
 
 xu_router.delete('/matches/:id', xu_wrap(async function (xu_req, xu_res) {

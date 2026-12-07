@@ -1585,3 +1585,64 @@ body.xu_pc_has-nav {
     grid-template-columns: 1fr;
   }
 }
+
+/* ============================================================
+   PC 公共页脚（由 xu_pc_nav.js 注入）
+   ============================================================ */
+.xu_pc_footer {
+  max-width: var(--xu_pc_max);
+  margin: 32px auto 0;
+  padding: 22px 8px 30px;
+  border-top: 1px solid var(--xu_line);
+  background: #fafafa;
+  color: #8a8a92;
+  font-size: 12.5px;
+}
+
+.xu_pc_footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+}
+
+.xu_pc_footer-brand {
+  font-weight: 700;
+  color: #5f5f66;
+}
+
+.xu_pc_footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+
+.xu_pc_footer-link {
+  color: #5f5f66;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.xu_pc_footer-link:hover {
+  color: var(--xu_black);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.xu_pc_footer-meta {
+  color: #a0a0a8;
+}
+
+@media (max-width: 899px) {
+  .xu_pc_footer {
+    margin-top: 24px;
+    padding: 18px 14px 24px;
+  }
+
+  .xu_pc_footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

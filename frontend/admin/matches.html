@@ -25,6 +25,7 @@
           <input class="xu_input" id="xu_admin_matches_kw" type="search" placeholder="搜索用户 / 结果物品 / AI 解读" autocomplete="off">
           <button class="xu_btn xu_btn--dark" type="submit">搜索</button>
         </form>
+        <button class="xu_btn xu_btn--primary xu_btn--block" type="button" id="xu_admin_matches_add">新增记录</button>
       </div>
 
       <section class="xu_admin-list" id="xu_admin_matches_list" aria-live="polite"></section>
@@ -32,6 +33,56 @@
 
       <footer class="xu_admin-foot">徐梓轩 · 24001011020 · 数据来自 /api/admin/matches</footer>
     </main>
+  </div>
+
+  <div class="xu_admin-modal" id="xu_admin_match_modal" aria-hidden="true">
+    <div class="xu_admin-modal-sheet" role="dialog" aria-modal="true" aria-labelledby="xu_admin_match_modal_title">
+      <div class="xu_admin-modal-head">
+        <h2 class="xu_admin-modal-title" id="xu_admin_match_modal_title">新增匹配记录</h2>
+        <button class="xu_admin-modal-close" type="button" data-xu-admin-close aria-label="关闭">
+          <i class="xu_icon">close</i>
+        </button>
+      </div>
+      <form class="xu_admin-modal-body" id="xu_admin_match_form" novalidate>
+        <div class="xu_admin-form-error" id="xu_admin_match_error" role="alert"></div>
+
+        <div class="xu_field" id="xu_admin_match_user_field">
+          <label class="xu_field-label" for="xu_admin_match_user">用户</label>
+          <select class="xu_select" id="xu_admin_match_user" name="userId"></select>
+        </div>
+
+        <div class="xu_field" id="xu_admin_match_item_field">
+          <label class="xu_field-label" for="xu_admin_match_item">结果物品</label>
+          <select class="xu_select" id="xu_admin_match_item" name="resultItemId"></select>
+        </div>
+
+        <div class="xu_field" id="xu_admin_match_demand_field">
+          <label class="xu_field-label" for="xu_admin_match_demand">需求特征（JSON）</label>
+          <textarea class="xu_textarea" id="xu_admin_match_demand" name="demandFeatures" placeholder='例如：{"categoryId":1,"tags":["键盘"]}'></textarea>
+        </div>
+
+        <div class="xu_admin-form-grid">
+          <div class="xu_field">
+            <label class="xu_field-label" for="xu_admin_match_score">匹配分（0-100）</label>
+            <input class="xu_input" id="xu_admin_match_score" name="matchScore" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="90">
+          </div>
+          <div class="xu_field">
+            <label class="xu_field-label" for="xu_admin_match_status">状态</label>
+            <select class="xu_select" id="xu_admin_match_status" name="status"></select>
+          </div>
+        </div>
+
+        <div class="xu_field">
+          <label class="xu_field-label" for="xu_admin_match_explanation">AI 解读</label>
+          <textarea class="xu_textarea" id="xu_admin_match_explanation" name="llmExplanation" maxlength="1000" placeholder="AI 对本次匹配的解读说明"></textarea>
+        </div>
+
+        <div class="xu_admin-modal-actions">
+          <button class="xu_btn xu_btn--ghost" type="button" data-xu-admin-close>取消</button>
+          <button class="xu_btn xu_btn--primary" type="submit" id="xu_admin_match_submit">保存</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <script src="../js/xu_admin_common.js"></script>

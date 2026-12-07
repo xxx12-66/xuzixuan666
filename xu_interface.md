@@ -1517,3 +1517,100 @@ GET /api/admin/users?page=1&size=10&kw=linxiaoyu
   "xu_code": "ER_ACCESS_DENIED_ERROR"
 }
 ```
+
+### 30. 后台新增用户
+
+- **方法 / 路径**：`POST /api/admin/users`
+- **是否需登录**：是
+- **是否需管理员**：是
+- **请求 Body**：
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| username | string | 是 | 用户名，唯一 |
+| password | string | 是 | 密码，不少于 6 位，bcrypt 加密存储 |
+| nickname | string | 否 | 昵称 |
+| email | string | 否 | 邮箱，需符合格式 |
+| role | string | 否 | user / admin，默认 user |
+
+成功响应：
+
+```json
+{
+  "code": 0,
+  "message": "新增用户成功",
+  "data": {
+    "id": 21,
+    "username": "xu_test_user",
+    "nickname": "测试同学",
+    "email": "test@campus.edu.cn",
+    "role": "user",
+    "createdAt": "2026-12-07T09:30:00.000Z"
+  }
+}
+```
+
+### 31. 后台新增匹配记录
+
+- **方法 / 路径**：`POST /api/admin/matches`
+- **是否需登录**：是
+- **是否需管理员**：是
+- **请求 Body**：
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| userId | number | 是 | 用户 ID，需存在 |
+| resultItemId | number | 是 | 结果物品 ID，需存在 |
+| demandFeatures | object/string | 否 | 需求特征，对象会序列化为 JSON |
+| matchScore | number | 否 | 匹配分 0–100 |
+| llmExplanation | string | 否 | AI 解读 |
+| status | string | 否 | success / failed / pending，默认 success |
+
+成功响应：
+
+```json
+{
+  "code": 0,
+  "message": "新增匹配记录成功",
+  "data": {
+    "id": 21,
+    "userId": 2,
+    "userNickname": "林小雨",
+    "resultItemId": 1,
+    "resultItemTitle": "九成新机械键盘 87 键青轴",
+    "matchScore": 88.5,
+    "llmExplanation": "类别与交易方式高度匹配。",
+    "status": "pending",
+    "createdAt": "2026-12-07T09:32:00.000Z"
+  }
+}
+```
+
+### 32. 后台更新匹配记录
+
+- **方法 / 路径**：`PUT /api/admin/matches/:id`
+- **是否需登录**：是
+- **是否需管理员**：是
+- **请求 Path 参数**：`id`（匹配记录 ID）
+- **请求 Body**：
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| matchScore | number | 否 | 匹配分 0–100 |
+| llmExplanation | string | 否 | AI 解读 |
+| status | string | 否 | success / failed / pending |
+
+成功响应：
+
+```json
+{
+  "code": 0,
+  "message": "更新匹配记录成功",
+  "data": {
+    "id": 21,
+    "matchScore": 91.5,
+    "llmExplanation": "更新后的 AI 解读。",
+    "status": "success"
+  }
+}
+```

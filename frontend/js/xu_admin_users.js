@@ -26,11 +26,14 @@
   var xu_countNode = document.getElementById('xu_admin_users_count');
   var xu_searchForm = document.getElementById('xu_admin_users_search');
   var xu_kwInput = document.getElementById('xu_admin_users_kw');
+  var xu_addBtn = document.getElementById('xu_admin_users_add');
   var xu_modalTitle = document.getElementById('xu_admin_user_modal_title');
   var xu_errorNode = document.getElementById('xu_admin_user_error');
   var xu_form = document.getElementById('xu_admin_user_form');
   var xu_submitBtn = document.getElementById('xu_admin_user_submit');
   var xu_usernameInput = document.getElementById('xu_admin_user_username');
+  var xu_passwordField = document.getElementById('xu_admin_user_password_field');
+  var xu_passwordInput = document.getElementById('xu_admin_user_password');
   var xu_nicknameInput = document.getElementById('xu_admin_user_nickname');
   var xu_emailInput = document.getElementById('xu_admin_user_email');
   var xu_roleSelect = document.getElementById('xu_admin_user_role');
@@ -117,21 +120,29 @@
   }
 
   /**
-   * 打开编辑弹窗
-   * @param {object} xu_user 用户
+   * 打开新增/编辑弹窗
+   * @param {object|null} xu_user 用户，传 null 表示新增
    */
   function xu_openModal(xu_user) {
-    xu_currentUser = xu_user;
+    xu_currentUser = xu_user || null;
+    var xu_isEdit = !!xu_currentUser;
     if (xu_modalTitle) {
-      xu_modalTitle.textContent = '编辑用户 #' + xu_user.id;
+      xu_modalTitle.textContent = xu_isEdit ? '编辑用户 #' + xu_currentUser.id : '新增用户';
     }
     if (xu_errorNode) {
       xu_errorNode.textContent = '';
     }
-    xu_usernameInput.value = xu_user.username || '';
-    xu_nicknameInput.value = xu_user.nickname || '';
-    xu_emailInput.value = xu_user.email || '';
-    xu_admin_fillSelect(xu_roleSelect, xu_roleOptions, xu_user.role);
+    xu_usernameInput.value = xu_isEdit ? (xu_currentUser.username || '') : '';
+    xu_usernameInput.readOnly = xu_isEdit;
+    if (xu_passwordField) {
+      xu_passwordField.classList.toggle('xu_hide', xu_isEdit);
+    }
+    if (xu_passwordInput) {
+      xu_passwordInput.value = '';
+    }
+    xu_nicknameInput.value = xu_isEdit ? (xu_currentUser.nickname || '') : '';
+    xu_emailInput.value = xu_isEdit ? (xu_currentUser.email || '') : '';
+    xu_admin_fillSelect(xu_roleSelect, xu_roleOptions, xu_isEdit ? xu_currentUser.role : 'user');
     xu_admin_openModal('xu_admin_user_modal');
   }
 
@@ -141,13 +152,30 @@
    */
   function xu_submitForm(xu_event) {
     xu_event.preventDefault();
-    if (xu_submitting || !xu_currentUser) {
+    if (xu_submitting) {
       return;
     }
+    var xu_isEdit = !!xu_currentUser;
+    var xu_username = xu_usernameInput.value.trim();
+    var xu_password = xu_passwordInput ? xu_passwordInput.value : '';
     var xu_nickname = xu_nicknameInput.value.trim();
     var xu_email = xu_emailInput.value.trim();
     var xu_role = xu_roleSelect.value;
 
+    if (!xu_isEdit && !xu_username) {
+      if (xu_errorNode) {
+        xu_errorNode.textContent = '用户名不能为空';
+      }
+      xu_admin_toast('用户名不能为空', 'error');
+      return;
+    }
+    if (!xu_isEdit && xu_password.length < 6) {
+      if (xu_errorNode) {
+        xu_errorNode.textContent = '密码长度不能少于 6 位';
+      }
+      xu_admin_toast('密码长度不能少于 6 位', 'error');
+      return;
+    }
     if (!xu_nickname) {
       if (xu_errorNode) {
         xu_errorNode.textContent = '昵称不能为空';
@@ -178,14 +206,24 @@
       xu_submitBtn.textContent = '提交中…';
     }
 
-    xu_admin_api('/api/admin/users/' + xu_currentUser.id, {
-      method: 'PUT',
-      body: { nickname: xu_nickname, email: xu_email, role: xu_role }
-    })
+    var xu_request = xu_isEdit
+      ? xu_admin_api('/api/admin/users/' + xu_currentUser.id, {
+        method: 'PUT',
+        body: { nickname: xu_nickname, email: xu_email, role: xu_role }
+      })
+      : xu_admin_api('/api/admin/users', {
+        method: 'POST',
+        body: { username: xu_username, password: xu_password, nickname: xu_nickname, email: xu_email, role: xu_role }
+      });
+
+    xu_request
       .then(function (xu_data) {
         console.log('[xu_admin_users] 保存成功：', xu_data);
-        xu_admin_toast('修改用户成功', 'success');
+        xu_admin_toast(xu_isEdit ? '修改用户成功' : '新增用户成功', 'success');
         xu_admin_closeModal('xu_admin_user_modal');
+        if (!xu_isEdit) {
+          xu_state.page = 1;
+        }
         xu_loadUsers();
       })
       .catch(function (xu_error) {
@@ -248,6 +286,12 @@
       xu_state.page = 1;
       xu_loadUsers();
     }, 420));
+  }
+
+  if (xu_addBtn) {
+    xu_addBtn.addEventListener('click', function () {
+      xu_openModal(null);
+    });
   }
 
   if (xu_listNode) {
