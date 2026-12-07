@@ -148,9 +148,6 @@
             '<div class="xu_pc_nav-hot">' + xu_pcHotHtml() + '</div>' +
           '</div>' +
           '<div class="xu_pc_nav-right">' +
-            '<a class="xu_pc_nav-publish" href="publish.html">' +
-              '<i class="xu_icon xu_icon--sm" aria-hidden="true">add_circle</i>发布闲置' +
-            '</a>' +
             xu_pcUserHtml(xu_auth) +
           '</div>' +
         '</div>' +
@@ -217,6 +214,9 @@
    */
   function xu_pcMountDock() {
     if (xu_document.querySelector('.xu_pc_dock')) {
+      return;
+    }
+    if (xu_document.querySelector('.xu_float-tool')) {
       return;
     }
     var xu_dock = xu_document.createElement('div');

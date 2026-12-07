@@ -1,13 +1,24 @@
 // 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
 
-(function () {
+(function (xu_window, xu_document) {
   'use strict';
 
-  var xu_canvas = document.getElementById('xu_canvas');
-  var xu_banner = document.getElementById('xu_index_banner');
-  var xu_recentItemsKey = 'xu_recent_items';
-  var xu_recentMatchesKey = 'xu_recent_matches';
+  var xu_tokenKey = 'xu_token';
+  var xu_filterKey = 'xu_index_filter';
   var xu_fallbackImage = '/images/item-other.svg';
+
+  /* 当前筛选状态：左侧分类 / 主题卡 / 标签 / 关键词 */
+  var xu_state = {
+    catId: null,
+    theme: '',
+    tab: 'guess',
+    kw: ''
+  };
+
+  var xu_items = [];
+  var xu_categories = [];
+
+  /* 左侧分类图标与子标签（按分类名映射） */
   var xu_categoryIconMap = {
     '数码': 'devices',
     '书籍': 'menu_book',
@@ -19,12 +30,25 @@
   var xu_categorySubMap = {
     '数码': ['手机', '电脑'],
     '书籍': ['教材', '考研'],
-    '衣物': ['外套', '鞋靴'],
-    '生活用品': ['台灯', '收纳'],
+    '衣物': ['穿搭', '鞋包'],
+    '生活用品': ['日用', '家电'],
     '运动户外': ['球类', '健身'],
-    '其他': ['免费送', '互助']
+    '其他': ['免费', '求助']
   };
-  var xu_likeTab = 'all';
+
+  /* 主题卡筛选规则：分类名 + 交易方式 */
+  var xu_themeFilter = {
+    free: { catName: '', ways: ['赠送', '免费借用'] },
+    digital: { catName: '数码', ways: null },
+    book: { catName: '书籍', ways: null },
+    life: { catName: '生活用品', ways: null }
+  };
+
+  var xu_validTabs = [
+    'guess', 'free', 'swap', 'cheap',
+    'cat:数码', 'cat:书籍', 'cat:衣物', 'cat:生活用品', 'cat:运动户外', 'cat:其他',
+    'new', 'near'
+  ];
 
   /**
    * HTML 转义，避免接口文本破坏结构
@@ -41,7 +65,7 @@
   }
 
   /**
-   * 读取物品图片地址
+   * 物品图片地址
    * @param {object} xu_item 物品对象
    * @returns {string}
    */
@@ -50,45 +74,521 @@
   }
 
   /**
-   * 交易方式转闲鱼式文案
+   * 分类名（去空格）
+   * @param {object} xu_item 物品对象
+   * @returns {string}
+   */
+  function xu_itemCategory(xu_item) {
+    return String((xu_item && xu_item.categoryName) || '').trim();
+  }
+
+  /**
+   * 交易方式映射价格行文案
    * @param {string} xu_type 交易方式
    * @returns {string}
    */
-  function xu_exchangeLabel(xu_type) {
+  function xu_tradeLabel(xu_type) {
     if (xu_type === '赠送' || xu_type === '免费借用') {
       return '免费送';
     }
     if (xu_type === '物物交换') {
       return '可交换';
     }
-    if (xu_type === '低价转让') {
-      return '低价转让';
-    }
-    return xu_type || '可交换';
+    return '面议';
   }
 
   /**
-   * 想要人数文案（0 显示新发布）
-   * @param {object} xu_item 物品对象
-   * @returns {string}
+   * 是否为免费类交易
+   * @param {string} xu_type 交易方式
+   * @returns {boolean}
    */
-  function xu_wantText(xu_item) {
-    var xu_count = Number(xu_item && xu_item.favoriteCount) || 0;
-    return xu_count > 0 ? xu_count + ' 人想要' : '新发布';
+  function xu_isFree(xu_type) {
+    return xu_type === '赠送' || xu_type === '免费借用';
   }
 
-  /* ==================== 画布背景动画（主题推荐区） ==================== */
+  /* ==================== 标签栏 ==================== */
+  /**
+   * 按当前状态重绘标签选中态
+   */
+  function xu_renderTabs() {
+    var xu_box = xu_document.getElementById('xu_feed_tabs');
+    if (!xu_box) {
+      return;
+    }
+    var xu_buttons = xu_box.querySelectorAll('.xu_feed-tag');
+    Array.prototype.forEach.call(xu_buttons, function (xu_btn) {
+      var xu_on = xu_btn.getAttribute('data-xu-tag') === xu_state.tab;
+      xu_btn.classList.toggle('xu_feed-tag--active', xu_on);
+      xu_btn.setAttribute('aria-selected', xu_on ? 'true' : 'false');
+    });
+  }
+
+  /**
+   * 绑定标签点击
+   */
+  function xu_bindTabs() {
+    var xu_box = xu_document.getElementById('xu_feed_tabs');
+    if (!xu_box) {
+      return;
+    }
+    xu_box.addEventListener('click', function (xu_event) {
+      var xu_btn = xu_event.target.closest('.xu_feed-tag');
+      if (!xu_btn) {
+        return;
+      }
+      var xu_tag = xu_btn.getAttribute('data-xu-tag') || 'guess';
+      xu_state.tab = xu_validTabs.indexOf(xu_tag) > -1 ? xu_tag : 'guess';
+      xu_renderTabs();
+      xu_renderGoods();
+      xu_saveFilter();
+    });
+  }
+
+  /* ==================== 左侧分类 ==================== */
+  /**
+   * 渲染左侧 6 行分类（图标 + 主分类/子分类）
+   */
+  function xu_renderCategories() {
+    var xu_box = xu_document.getElementById('xu_cate_list');
+    if (!xu_box) {
+      return;
+    }
+    if (!xu_categories.length) {
+      xu_box.innerHTML = '<div class="xu_cate-tip">分类加载中…</div>';
+      return;
+    }
+    xu_box.innerHTML = xu_categories.map(function (xu_category) {
+      var xu_name = String(xu_category.name || '').trim();
+      var xu_icon = xu_categoryIconMap[xu_name] || 'inventory_2';
+      var xu_subs = xu_categorySubMap[xu_name] || ['好物', '互助'];
+      var xu_active = Number(xu_category.id) === xu_state.catId ? ' xu_cate-item--active' : '';
+      return '' +
+        '<div class="xu_cate-item' + xu_active + '" role="listitem" tabindex="0" data-xu-cat-id="' + xu_escape(xu_category.id) + '">' +
+          '<span class="xu_cate-ico"><i class="xu_icon" aria-hidden="true">' + xu_icon + '</i></span>' +
+          '<span class="xu_cate-name">' + xu_escape(xu_name) +
+            '<span class="xu_cate-sep">/</span>' + xu_escape(xu_subs.join(' ')) +
+          '</span>' +
+        '</div>';
+    }).join('');
+  }
+
+  /**
+   * 切换分类（再次点击同一分类 = 取消）
+   * @param {number} xu_id 分类 ID
+   */
+  function xu_toggleCategory(xu_id) {
+    if (!xu_id) {
+      return;
+    }
+    xu_state.catId = xu_state.catId === xu_id ? null : xu_id;
+    xu_state.theme = '';
+    xu_renderCategories();
+    xu_renderThemes();
+    xu_renderGoods();
+    xu_saveFilter();
+  }
+
+  /**
+   * 绑定分类点击与键盘操作
+   */
+  function xu_bindCategories() {
+    var xu_box = xu_document.getElementById('xu_cate_list');
+    if (!xu_box) {
+      return;
+    }
+    xu_box.addEventListener('click', function (xu_event) {
+      var xu_itemNode = xu_event.target.closest('.xu_cate-item');
+      if (!xu_itemNode) {
+        return;
+      }
+      xu_toggleCategory(Number(xu_itemNode.getAttribute('data-xu-cat-id')));
+    });
+    xu_box.addEventListener('keydown', function (xu_event) {
+      if (xu_event.key !== 'Enter' && xu_event.key !== ' ') {
+        return;
+      }
+      var xu_itemNode = xu_event.target.closest('.xu_cate-item');
+      if (!xu_itemNode) {
+        return;
+      }
+      xu_event.preventDefault();
+      xu_toggleCategory(Number(xu_itemNode.getAttribute('data-xu-cat-id')));
+    });
+  }
+
+  /**
+   * 加载分类数据
+   */
+  function xu_loadCategories() {
+    xu_window.xu_api('/api/categories').then(function (xu_list) {
+      xu_categories = Array.isArray(xu_list) ? xu_list.slice(0, 6) : [];
+      console.log('[xu_index] 分类加载完成：', xu_categories);
+      xu_renderCategories();
+    }).catch(function (xu_error) {
+      console.error('[xu_index] 分类加载失败：', xu_error);
+      var xu_box = xu_document.getElementById('xu_cate_list');
+      if (xu_box) {
+        xu_box.innerHTML = '<div class="xu_cate-tip">分类加载失败</div>';
+      }
+    });
+  }
+
+  /* ==================== 主题推荐卡 ==================== */
+  /**
+   * 按当前状态重绘主题卡选中态
+   */
+  function xu_renderThemes() {
+    var xu_cards = xu_document.querySelectorAll('.xu_theme-card');
+    Array.prototype.forEach.call(xu_cards, function (xu_card) {
+      var xu_on = xu_card.getAttribute('data-xu-theme') === xu_state.theme;
+      xu_card.classList.toggle('xu_theme-card--active', xu_on);
+      xu_card.setAttribute('aria-pressed', xu_on ? 'true' : 'false');
+    });
+  }
+
+  /**
+   * 用真实物品填充主题卡的两张 mini 商品图与交易方式
+   */
+  function xu_renderThemeMinis() {
+    var xu_group = xu_document.getElementById('xu_theme_group');
+    if (!xu_group) {
+      return;
+    }
+    var xu_cards = xu_group.querySelectorAll('.xu_theme-card');
+    Array.prototype.forEach.call(xu_cards, function (xu_card) {
+      var xu_key = xu_card.getAttribute('data-xu-theme');
+      var xu_filter = xu_themeFilter[xu_key];
+      if (!xu_filter) {
+        return;
+      }
+      var xu_picks = xu_items.filter(function (xu_item) {
+        if (xu_filter.catName && xu_itemCategory(xu_item) !== xu_filter.catName) {
+          return false;
+        }
+        if (xu_filter.ways && xu_filter.ways.indexOf(xu_item.exchangeType) === -1) {
+          return false;
+        }
+        return true;
+      }).slice(0, 2);
+
+      var xu_minis = xu_card.querySelectorAll('.xu_mini-goods');
+      Array.prototype.forEach.call(xu_minis, function (xu_mini, xu_index) {
+        var xu_img = xu_mini.querySelector('.xu_mini-img');
+        var xu_price = xu_mini.querySelector('.xu_mini-price');
+        var xu_pick = xu_picks[xu_index];
+        if (xu_pick) {
+          if (xu_img) {
+            xu_img.setAttribute('src', xu_itemImage(xu_pick));
+            xu_img.setAttribute('alt', xu_pick.title || '');
+          }
+          if (xu_price) {
+            xu_price.textContent = xu_tradeLabel(xu_pick.exchangeType);
+          }
+        }
+      });
+    });
+  }
+
+  /**
+   * 切换主题卡筛选（再次点击取消）
+   * @param {string} xu_key 主题键
+   */
+  function xu_toggleTheme(xu_key) {
+    if (!xu_themeFilter[xu_key]) {
+      return;
+    }
+    xu_state.theme = xu_state.theme === xu_key ? '' : xu_key;
+    xu_state.catId = null;
+    xu_renderCategories();
+    xu_renderThemes();
+    xu_renderGoods();
+    xu_saveFilter();
+  }
+
+  /**
+   * 绑定主题卡点击与键盘操作
+   */
+  function xu_bindThemes() {
+    var xu_group = xu_document.getElementById('xu_theme_group');
+    if (!xu_group) {
+      return;
+    }
+    xu_group.addEventListener('click', function (xu_event) {
+      var xu_card = xu_event.target.closest('.xu_theme-card');
+      if (!xu_card) {
+        return;
+      }
+      xu_toggleTheme(xu_card.getAttribute('data-xu-theme'));
+    });
+    xu_group.addEventListener('keydown', function (xu_event) {
+      if (xu_event.key !== 'Enter' && xu_event.key !== ' ') {
+        return;
+      }
+      var xu_card = xu_event.target.closest('.xu_theme-card');
+      if (!xu_card) {
+        return;
+      }
+      xu_event.preventDefault();
+      xu_toggleTheme(xu_card.getAttribute('data-xu-theme'));
+    });
+  }
+
+  /* ==================== 商品过滤与渲染 ==================== */
+  /**
+   * 标签过滤
+   * @param {object} xu_item 物品
+   * @param {string} xu_tab 标签键
+   * @returns {boolean}
+   */
+  function xu_matchTab(xu_item, xu_tab) {
+    if (xu_tab === 'free') {
+      return xu_isFree(xu_item.exchangeType);
+    }
+    if (xu_tab === 'swap') {
+      return xu_item.exchangeType === '物物交换';
+    }
+    if (xu_tab === 'cheap') {
+      return xu_item.exchangeType === '低价转让';
+    }
+    if (xu_tab.indexOf('cat:') === 0) {
+      return xu_itemCategory(xu_item) === xu_tab.slice(4);
+    }
+    return true;
+  }
+
+  /**
+   * 主题卡过滤
+   * @param {object} xu_item 物品
+   * @returns {boolean}
+   */
+  function xu_matchTheme(xu_item) {
+    if (!xu_state.theme) {
+      return true;
+    }
+    var xu_filter = xu_themeFilter[xu_state.theme];
+    if (!xu_filter) {
+      return true;
+    }
+    if (xu_filter.catName && xu_itemCategory(xu_item) !== xu_filter.catName) {
+      return false;
+    }
+    if (xu_filter.ways && xu_filter.ways.indexOf(xu_item.exchangeType) === -1) {
+      return false;
+    }
+    return true;
+  }
+
+  /**
+   * 按分类 + 主题 + 标签 + 关键词过滤并排序
+   * @returns {object[]}
+   */
+  function xu_filterItems() {
+    var xu_list = xu_items.filter(function (xu_item) {
+      if (xu_state.catId && Number(xu_item.categoryId) !== xu_state.catId) {
+        return false;
+      }
+      if (!xu_matchTheme(xu_item)) {
+        return false;
+      }
+      if (!xu_matchTab(xu_item, xu_state.tab)) {
+        return false;
+      }
+      if (xu_state.kw) {
+        var xu_text = [
+          xu_item.title,
+          xu_item.description,
+          xu_item.location,
+          xu_itemCategory(xu_item),
+          (xu_item.tags || []).join(' ')
+        ].join(' ').toLowerCase();
+        if (xu_text.indexOf(xu_state.kw.toLowerCase()) === -1) {
+          return false;
+        }
+      }
+      return true;
+    });
+
+    if (xu_state.tab === 'near') {
+      xu_list.sort(function (xu_a, xu_b) {
+        return (Number(xu_a.distanceKm) || 0) - (Number(xu_b.distanceKm) || 0);
+      });
+    } else if (xu_state.tab === 'new') {
+      xu_list.sort(function (xu_a, xu_b) {
+        return new Date(xu_b.createdAt).getTime() - new Date(xu_a.createdAt).getTime();
+      });
+    }
+    return xu_list;
+  }
+
+  /**
+   * 生成单个商品卡
+   * @param {object} xu_item 物品
+   * @returns {string}
+   */
+  function xu_cardHtml(xu_item) {
+    var xu_condition = xu_escape(xu_item.conditionLevel || '');
+    var xu_category = xu_escape(xu_itemCategory(xu_item));
+    var xu_condHtml = xu_condition && xu_category
+      ? xu_condition + '<span class="xu_goods-sep">|</span>' + xu_category
+      : (xu_condition || xu_category);
+
+    var xu_priceHtml;
+    if (xu_isFree(xu_item.exchangeType)) {
+      xu_priceHtml = '<span class="xu_goods-price"><span class="xu_goods-unit">¥</span>0</span>' +
+        '<span class="xu_goods-tag">免费送</span>';
+    } else if (xu_item.exchangeType === '物物交换') {
+      xu_priceHtml = '<span class="xu_goods-price xu_goods-price--text">可交换</span>';
+    } else {
+      xu_priceHtml = '<span class="xu_goods-price xu_goods-price--text">面议</span>';
+    }
+
+    var xu_wantCount = Number(xu_item.favoriteCount) || 0;
+    var xu_wantText = xu_wantCount > 0 ? xu_wantCount + ' 人想要' : '新发布';
+
+    return '' +
+      '<a class="xu_goods-card" href="detail.html?id=' + encodeURIComponent(xu_item.id) + '" aria-label="' + xu_escape(xu_item.title) + '">' +
+        '<img class="xu_goods-img" src="' + xu_escape(xu_itemImage(xu_item)) + '" alt="' + xu_escape(xu_item.title) + '" loading="lazy">' +
+        '<span class="xu_goods-info">' +
+          '<span class="xu_goods-title">' + xu_escape(xu_item.title) + '</span>' +
+          '<span class="xu_goods-cond">' + xu_condHtml + '</span>' +
+          '<span class="xu_goods-price-row">' +
+            xu_priceHtml +
+            '<span class="xu_goods-want">' + xu_escape(xu_wantText) + '</span>' +
+          '</span>' +
+          '<span class="xu_goods-seller">' +
+            '<span class="xu_goods-seller-name">' + xu_escape(xu_item.ownerNickname || '校园同学') + '</span>' +
+            '<span class="xu_goods-credit">校园认证</span>' +
+          '</span>' +
+          '<span class="xu_goods-place"><i class="xu_icon" aria-hidden="true">place</i><span>' + xu_escape(xu_item.location || '校内') + '</span></span>' +
+        '</span>' +
+      '</a>';
+  }
+
+  /**
+   * 渲染商品信息流
+   */
+  function xu_renderGoods() {
+    var xu_grid = xu_document.getElementById('xu_goods_grid');
+    var xu_empty = xu_document.getElementById('xu_goods_empty');
+    if (!xu_grid || !xu_empty) {
+      return;
+    }
+
+    var xu_list = xu_filterItems();
+    if (!xu_list.length) {
+      xu_grid.innerHTML = '';
+      xu_empty.textContent = xu_items.length
+        ? '没有找到相关宝贝，换个分类或标签试试吧'
+        : '暂时没有闲置物品，去发布第一条吧';
+      xu_empty.classList.remove('xu_hide');
+      return;
+    }
+
+    xu_empty.classList.add('xu_hide');
+    xu_grid.innerHTML = xu_list.map(xu_cardHtml).join('');
+    console.log('[xu_index] 信息流渲染完成：' + xu_list.length + ' 件', xu_state);
+  }
+
+  /**
+   * 加载商品数据（含 favoriteCount）
+   */
+  function xu_loadItems() {
+    xu_window.xu_api('/api/items?page=1&size=40').then(function (xu_data) {
+      xu_items = xu_data && Array.isArray(xu_data.list) ? xu_data.list : [];
+      console.log('[xu_index] 物品加载完成：', xu_items);
+      xu_renderGoods();
+      xu_renderThemeMinis();
+    }).catch(function (xu_error) {
+      console.error('[xu_index] 物品加载失败：', xu_error);
+      var xu_grid = xu_document.getElementById('xu_goods_grid');
+      var xu_empty = xu_document.getElementById('xu_goods_empty');
+      if (xu_grid) {
+        xu_grid.innerHTML = '';
+      }
+      if (xu_empty) {
+        xu_empty.textContent = '物品加载失败，请稍后重试（' + (xu_error.message || '网络异常') + '）';
+        xu_empty.classList.remove('xu_hide');
+      }
+    });
+  }
+
+  /**
+   * 图片加载失败时回退到本地占位图
+   * @param {HTMLElement} xu_box 容器
+   */
+  function xu_bindImageFallback(xu_box) {
+    if (!xu_box) {
+      return;
+    }
+    xu_box.addEventListener('error', function (xu_event) {
+      var xu_img = xu_event.target;
+      if (xu_img && xu_img.tagName === 'IMG' && xu_img.getAttribute('src') !== xu_fallbackImage) {
+        xu_img.setAttribute('src', xu_fallbackImage);
+      }
+    }, true);
+  }
+
+  /* ==================== 最近筛选（localStorage） ==================== */
+  /**
+   * 保存最近筛选
+   */
+  function xu_saveFilter() {
+    try {
+      xu_window.localStorage.setItem(xu_filterKey, JSON.stringify({
+        catId: xu_state.catId,
+        theme: xu_state.theme,
+        tab: xu_state.tab
+      }));
+    } catch (xu_error) {
+      console.error('[xu_index] 保存最近筛选失败：', xu_error);
+    }
+  }
+
+  /**
+   * 恢复最近筛选
+   */
+  function xu_restoreFilter() {
+    try {
+      var xu_raw = xu_window.localStorage.getItem(xu_filterKey);
+      if (!xu_raw) {
+        return;
+      }
+      var xu_saved = JSON.parse(xu_raw);
+      if (!xu_saved || typeof xu_saved !== 'object') {
+        return;
+      }
+      if (xu_saved.theme && xu_themeFilter[xu_saved.theme]) {
+        xu_state.theme = xu_saved.theme;
+      }
+      if (xu_saved.catId && Number(xu_saved.catId) > 0) {
+        xu_state.catId = Number(xu_saved.catId);
+      }
+      if (xu_saved.tab && xu_validTabs.indexOf(xu_saved.tab) > -1) {
+        xu_state.tab = xu_saved.tab;
+      }
+      if (xu_state.theme) {
+        xu_state.catId = null;
+      }
+      console.log('[xu_index] 已恢复最近筛选：', xu_state);
+    } catch (xu_error) {
+      console.error('[xu_index] 恢复最近筛选失败：', xu_error);
+    }
+  }
+
+  /* ==================== Banner canvas 粒子动画 ==================== */
   function xu_initCanvas() {
+    var xu_canvas = xu_document.getElementById('xu_banner_canvas');
+    var xu_banner = xu_document.getElementById('xu_big_banner');
     if (!xu_canvas || !xu_banner || !xu_canvas.getContext) {
       return;
     }
 
     var xu_ctx = xu_canvas.getContext('2d');
-    var xu_reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var xu_reducedMotion = xu_window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var xu_colors = [
       'rgba(255, 230, 15, ',
       'rgba(255, 255, 255, ',
-      'rgba(255, 80, 0, '
+      'rgba(255, 255, 255, '
     ];
     var xu_width = 0;
     var xu_height = 0;
@@ -97,7 +597,7 @@
     var xu_mouse = { x: -9999, y: -9999, active: false };
 
     /**
-     * 生成区间随机数
+     * 区间随机数
      * @param {number} xu_min 最小值
      * @param {number} xu_max 最大值
      * @returns {number}
@@ -107,7 +607,7 @@
     }
 
     /**
-     * 创建一个背景粒子
+     * 创建粒子
      * @returns {object}
      */
     function xu_createParticle() {
@@ -122,10 +622,10 @@
     }
 
     /**
-     * 按画布尺寸重建粒子集合
+     * 按画布尺寸重建粒子
      */
     function xu_buildParticles() {
-      var xu_count = Math.min(90, Math.max(24, Math.floor((xu_width * xu_height) / 12000)));
+      var xu_count = Math.min(60, Math.max(18, Math.floor((xu_width * xu_height) / 12000)));
       var xu_i;
       xu_particles = [];
       for (xu_i = 0; xu_i < xu_count; xu_i += 1) {
@@ -134,10 +634,10 @@
     }
 
     /**
-     * 绘制一帧：连线 + 粒子
+     * 绘制一帧（连线 + 粒子）
      */
     function xu_drawFrame() {
-      var xu_linkDistance = 108;
+      var xu_linkDistance = 104;
       var xu_i;
       var xu_j;
 
@@ -151,8 +651,8 @@
           var xu_dy = xu_p.y - xu_q.y;
           var xu_distance = Math.sqrt(xu_dx * xu_dx + xu_dy * xu_dy);
           if (xu_distance < xu_linkDistance) {
-            var xu_alpha = (1 - xu_distance / xu_linkDistance) * 0.2;
-            xu_ctx.strokeStyle = 'rgba(255, 230, 15, ' + xu_alpha.toFixed(3) + ')';
+            var xu_alpha = (1 - xu_distance / xu_linkDistance) * 0.22;
+            xu_ctx.strokeStyle = 'rgba(255, 255, 255, ' + xu_alpha.toFixed(3) + ')';
             xu_ctx.lineWidth = 1;
             xu_ctx.beginPath();
             xu_ctx.moveTo(xu_p.x, xu_p.y);
@@ -172,7 +672,7 @@
     }
 
     /**
-     * 更新粒子位置并绘制，随后请求下一帧
+     * 更新粒子位置并请求下一帧
      */
     function xu_step() {
       var xu_i;
@@ -196,8 +696,8 @@
           var xu_dx = xu_p.x - xu_mouse.x;
           var xu_dy = xu_p.y - xu_mouse.y;
           var xu_distance = Math.sqrt(xu_dx * xu_dx + xu_dy * xu_dy);
-          if (xu_distance < 100 && xu_distance > 0.1) {
-            var xu_force = ((100 - xu_distance) / 100) * 0.5;
+          if (xu_distance < 96 && xu_distance > 0.1) {
+            var xu_force = ((96 - xu_distance) / 96) * 0.5;
             xu_p.x += (xu_dx / xu_distance) * xu_force;
             xu_p.y += (xu_dy / xu_distance) * xu_force;
           }
@@ -205,14 +705,14 @@
       }
 
       xu_drawFrame();
-      window.requestAnimationFrame(xu_step);
+      xu_window.requestAnimationFrame(xu_step);
     }
 
     /**
-     * 同步画布尺寸与设备像素比（以主题推荐区尺寸为准）
+     * 同步画布尺寸与像素比
      */
     function xu_resizeCanvas() {
-      xu_dpr = Math.min(window.devicePixelRatio || 1, 2);
+      xu_dpr = Math.min(xu_window.devicePixelRatio || 1, 2);
       xu_width = xu_banner.clientWidth;
       xu_height = xu_banner.clientHeight;
       if (!xu_width || !xu_height) {
@@ -240,459 +740,49 @@
       xu_mouse.y = -9999;
     });
 
-    xu_banner.addEventListener('mouseenter', function () {
-      xu_resizeCanvas();
-    });
-
-    window.addEventListener('resize', xu_resizeCanvas);
+    xu_window.addEventListener('resize', xu_resizeCanvas);
     xu_resizeCanvas();
 
     if (!xu_reducedMotion) {
-      window.requestAnimationFrame(xu_step);
+      xu_window.requestAnimationFrame(xu_step);
     }
   }
 
-  /* ==================== 主题推荐轮播 ==================== */
-  function xu_initThemeCarousel() {
-    var xu_track = document.getElementById('xu_theme_track');
-    var xu_dotsBox = document.getElementById('xu_theme_dots');
-    var xu_prev = document.getElementById('xu_theme_prev');
-    var xu_next = document.getElementById('xu_theme_next');
-    if (!xu_track || !xu_dotsBox) {
-      return;
-    }
-
-    var xu_pages = xu_track.querySelectorAll('.xu_theme-page');
-    var xu_total = xu_pages.length;
-    var xu_index = 0;
-    var xu_timer = 0;
-    var xu_autoDelay = 5200;
-
-    if (xu_total < 2) {
-      if (xu_prev) {
-        xu_prev.classList.add('xu_hide');
-      }
-      if (xu_next) {
-        xu_next.classList.add('xu_hide');
-      }
-      return;
-    }
-
-    /**
-     * 重新绘制指示点
-     */
-    function xu_buildDots() {
-      xu_dotsBox.innerHTML = '';
-      for (var xu_i = 0; xu_i < xu_total; xu_i += 1) {
-        var xu_dotBtn = document.createElement('button');
-        xu_dotBtn.type = 'button';
-        xu_dotBtn.className = 'xu_theme-dot';
-        xu_dotBtn.setAttribute('role', 'tab');
-        xu_dotBtn.setAttribute('aria-label', '第 ' + (xu_i + 1) + ' 组主题');
-        xu_dotBtn.setAttribute('data-xu-index', String(xu_i));
-        xu_dotBtn.addEventListener('click', function (xu_event) {
-          xu_goTo(Number(xu_event.currentTarget.getAttribute('data-xu-index')), true);
-        });
-        xu_dotsBox.appendChild(xu_dotBtn);
-      }
-    }
-
-    /**
-     * 切换到指定主题组
-     * @param {number} xu_target 目标下标
-     * @param {boolean} xu_manual 是否手动切换
-     */
-    function xu_goTo(xu_target, xu_manual) {
-      xu_index = (xu_target + xu_total) % xu_total;
-      xu_track.style.transform = 'translateX(' + (-xu_index * 100) + '%)';
-      var xu_dots = xu_dotsBox.querySelectorAll('.xu_theme-dot');
-      Array.prototype.forEach.call(xu_dots, function (xu_dot, xu_dotIndex) {
-        xu_dot.classList.toggle('xu_theme-dot--active', xu_dotIndex === xu_index);
-        xu_dot.setAttribute('aria-selected', xu_dotIndex === xu_index ? 'true' : 'false');
-      });
-      if (xu_manual) {
-        xu_startAuto();
-      }
-    }
-
-    /**
-     * 启动自动播放
-     */
-    function xu_startAuto() {
-      xu_stopAuto();
-      xu_timer = window.setInterval(function () {
-        xu_goTo(xu_index + 1, false);
-      }, xu_autoDelay);
-    }
-
-    /**
-     * 停止自动播放
-     */
-    function xu_stopAuto() {
-      if (xu_timer) {
-        window.clearInterval(xu_timer);
-        xu_timer = 0;
-      }
-    }
-
-    if (xu_prev) {
-      xu_prev.addEventListener('click', function () {
-        xu_goTo(xu_index - 1, true);
-      });
-    }
-    if (xu_next) {
-      xu_next.addEventListener('click', function () {
-        xu_goTo(xu_index + 1, true);
-      });
-    }
-
-    if (xu_banner) {
-      xu_banner.addEventListener('mouseenter', xu_stopAuto);
-      xu_banner.addEventListener('mouseleave', xu_startAuto);
-    }
-
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) {
-        xu_stopAuto();
-      } else {
-        xu_startAuto();
-      }
-    });
-
-    xu_buildDots();
-    xu_goTo(0, false);
-    xu_startAuto();
-    console.log('[xu_index] 主题推荐轮播初始化完成，共 ' + xu_total + ' 组');
-  }
-
-  /* ==================== 分类 ==================== */
-  function xu_loadCategories() {
-    var xu_grid = document.getElementById('xu_cat_grid');
-    var xu_status = document.getElementById('xu_cat_status');
-    if (!xu_grid || !xu_status) {
-      return;
-    }
-
-    var xu_skeleton = '';
-    for (var xu_i = 0; xu_i < 6; xu_i += 1) {
-      xu_skeleton += '<div class="xu_cat-skeleton"></div>';
-    }
-    xu_grid.innerHTML = xu_skeleton;
-    xu_status.classList.add('xu_hide');
-
-    window.xu_api('/api/categories').then(function (xu_list) {
-      var xu_categories = Array.isArray(xu_list) ? xu_list.slice(0, 6) : [];
-      if (!xu_categories.length) {
-        xu_grid.innerHTML = '';
-        xu_status.textContent = '暂无分类数据';
-        xu_status.className = 'xu_status xu_status--info';
-        return;
-      }
-
-      xu_grid.innerHTML = xu_categories.map(function (xu_category) {
-        var xu_iconName = xu_categoryIconMap[xu_category.name] || 'inventory_2';
-        var xu_subTags = xu_categorySubMap[xu_category.name] || ['全部', '互助'];
-        var xu_href = 'list.html?categoryId=' + encodeURIComponent(xu_category.id);
-        return '' +
-          '<div class="xu_cat-item">' +
-            '<a class="xu_cat-main" href="' + xu_href + '">' +
-              '<span class="xu_cat-icon"><i class="xu_icon xu_icon--lg" aria-hidden="true">' + xu_iconName + '</i></span>' +
-              '<span>' +
-                '<span class="xu_cat-name">' + xu_escape(xu_category.name) + '</span>' +
-                '<span class="xu_cat-count">' + xu_escape(xu_category.itemCount) + ' 件在售</span>' +
-              '</span>' +
-            '</a>' +
-            '<div class="xu_cat-sub">' +
-              xu_subTags.map(function (xu_tag) {
-                return '<a href="' + xu_href + '&keyword=' + encodeURIComponent(xu_tag) + '">' + xu_escape(xu_tag) + '</a>';
-              }).join('') +
-            '</div>' +
-          '</div>';
-      }).join('');
-
-      console.log('[xu_index] 分类加载完成：', xu_categories);
-    }).catch(function (xu_error) {
-      console.error('[xu_index] 分类加载失败：', xu_error);
-      xu_grid.innerHTML = '';
-      xu_status.textContent = '分类加载失败，请稍后重试（' + (xu_error.message || '网络异常') + '）';
-      xu_status.className = 'xu_status xu_status--error';
-    });
-  }
-
-  /* ==================== 猜你喜欢 ==================== */
-  /**
-   * 生成猜你喜欢商品卡
-   * @param {object} xu_item 物品对象
-   * @returns {string}
-   */
-  function xu_cardHtml(xu_item) {
-    return '' +
-      '<a class="xu_item-card" href="detail.html?id=' + encodeURIComponent(xu_item.id) + '">' +
-        '<span class="xu_item-cover">' +
-          '<img src="' + xu_escape(xu_itemImage(xu_item)) + '" alt="' + xu_escape(xu_item.title) + '" loading="lazy" data-xu-fallback="1">' +
-          '<span class="xu_item-cover-tag">' + xu_escape(xu_item.conditionLevel || '成色未知') + '</span>' +
-        '</span>' +
-        '<span class="xu_item-body">' +
-          '<span class="xu_item-title">' + xu_escape(xu_item.title) + '</span>' +
-          '<span class="xu_item-price">' + xu_escape(xu_exchangeLabel(xu_item.exchangeType)) + '</span>' +
-          '<span class="xu_item-sub">' +
-            '<span class="xu_item-cond">' + xu_escape(xu_item.conditionLevel || '') + '</span>' +
-            '<span class="xu_item-wants">' + xu_escape(xu_wantText(xu_item)) + '</span>' +
-          '</span>' +
-          '<span class="xu_item-meta">' +
-            '<span class="xu_item-seller">' + xu_escape(xu_item.ownerNickname || '校园同学') + '</span>' +
-            '<span class="xu_item-place"><i class="xu_icon" aria-hidden="true">place</i>' + xu_escape(xu_item.location || '校内') + '</span>' +
-          '</span>' +
-        '</span>' +
-      '</a>';
-  }
-
-  /**
-   * 按当前标签构造接口地址
-   * @returns {string}
-   */
-  function xu_likeUrl() {
-    if (xu_likeTab === 'free') {
-      return '/api/items?page=1&size=40';
-    }
-    if (xu_likeTab === 'swap') {
-      return '/api/items?page=1&size=20&exchangeType=' + encodeURIComponent('物物交换');
-    }
-    if (xu_likeTab === 'cheap') {
-      return '/api/items?page=1&size=20&exchangeType=' + encodeURIComponent('低价转让');
-    }
-    if (xu_likeTab.indexOf('cat-') === 0) {
-      return '/api/items?page=1&size=20&categoryId=' + encodeURIComponent(xu_likeTab.slice(4));
-    }
-    return '/api/items?page=1&size=20';
-  }
-
-  function xu_loadRecommend() {
-    var xu_grid = document.getElementById('xu_recommend_grid');
-    var xu_status = document.getElementById('xu_recommend_status');
-    if (!xu_grid || !xu_status) {
-      return;
-    }
-
-    xu_status.classList.remove('xu_hide');
-    xu_status.className = 'xu_status xu_status--info';
-    xu_status.textContent = '正在加载推荐物品…';
-
-    window.xu_api(xu_likeUrl()).then(function (xu_data) {
-      var xu_list = xu_data && Array.isArray(xu_data.list) ? xu_data.list : [];
-      if (xu_likeTab === 'free') {
-        xu_list = xu_list.filter(function (xu_item) {
-          return xu_item.exchangeType === '赠送' || xu_item.exchangeType === '免费借用';
-        }).slice(0, 20);
-      }
-      if (!xu_list.length) {
-        xu_grid.innerHTML = '';
-        xu_status.textContent = '这个分类暂时没有物品，去列表页看看吧。';
-        xu_status.className = 'xu_status xu_status--info';
-        return;
-      }
-
-      xu_status.classList.add('xu_hide');
-      xu_grid.innerHTML = xu_list.map(xu_cardHtml).join('');
-      xu_bindImageFallback(xu_grid);
-      console.log('[xu_index] 猜你喜欢加载完成（' + xu_likeTab + '）：', xu_list);
-    }).catch(function (xu_error) {
-      console.error('[xu_index] 推荐物品加载失败：', xu_error);
-      xu_grid.innerHTML = '';
-      xu_status.className = 'xu_status xu_status--error';
-      xu_status.textContent = '推荐物品加载失败：' + (xu_error.message || '网络异常');
-    });
-  }
-
-  /**
-   * 绑定猜你喜欢标签切换
-   */
-  function xu_bindLikeTabs() {
-    var xu_tabs = document.getElementById('xu_like_tabs');
-    if (!xu_tabs) {
-      return;
-    }
-    xu_tabs.addEventListener('click', function (xu_event) {
-      var xu_tab = xu_event.target.closest('.xu_like-tab');
-      if (!xu_tab) {
-        return;
-      }
-      xu_likeTab = xu_tab.getAttribute('data-xu-tab') || 'all';
-      Array.prototype.forEach.call(xu_tabs.querySelectorAll('.xu_like-tab'), function (xu_node) {
-        xu_node.classList.toggle('xu_like-tab--active', xu_node === xu_tab);
-      });
-      xu_loadRecommend();
-    });
-  }
-
-  /**
-   * 图片加载失败时替换为本地占位图
-   * @param {HTMLElement} xu_container 容器
-   */
-  function xu_bindImageFallback(xu_container) {
-    var xu_images = xu_container.querySelectorAll('img[data-xu-fallback]');
-    Array.prototype.forEach.call(xu_images, function (xu_img) {
-      xu_img.addEventListener('error', function () {
-        if (xu_img.getAttribute('src') !== xu_fallbackImage) {
-          xu_img.setAttribute('src', xu_fallbackImage);
-        }
-      });
-    });
-  }
-
-  /* ==================== 本地存储 ==================== */
-  /**
-   * 读取本地数组
-   * @param {string} xu_key 存储键
-   * @returns {Array}
-   */
-  function xu_readStore(xu_key) {
+  /* ==================== 右侧悬浮工具栏 ==================== */
+  function xu_bindFloatTool() {
+    var xu_msg = xu_document.getElementById('xu_float_msg');
+    var xu_token = '';
     try {
-      var xu_raw = window.localStorage.getItem(xu_key);
-      var xu_parsed = xu_raw ? JSON.parse(xu_raw) : [];
-      return Array.isArray(xu_parsed) ? xu_parsed : [];
+      xu_token = xu_window.localStorage.getItem(xu_tokenKey) || '';
     } catch (xu_error) {
-      console.error('[xu_index] 读取本地记录失败：' + xu_key, xu_error);
-      return [];
+      console.error('[xu_index] 读取登录状态失败：', xu_error);
     }
-  }
-
-  /**
-   * 清空本地记录
-   * @param {string} xu_key 存储键
-   */
-  function xu_clearStore(xu_key) {
-    try {
-      window.localStorage.removeItem(xu_key);
-    } catch (xu_error) {
-      console.error('[xu_index] 清空本地记录失败：' + xu_key, xu_error);
-    }
-  }
-
-  /**
-   * 渲染最近浏览记录
-   */
-  function xu_renderRecentItems() {
-    var xu_listNode = document.getElementById('xu_recent_items_list');
-    var xu_empty = document.getElementById('xu_recent_items_empty');
-    if (!xu_listNode || !xu_empty) {
-      return;
+    if (xu_msg) {
+      xu_msg.setAttribute('href', xu_token ? 'profile.html' : 'login.html');
     }
 
-    var xu_records = xu_readStore(xu_recentItemsKey).filter(function (xu_record) {
-      return xu_record && xu_record.id;
-    }).slice(0, 6);
-    if (!xu_records.length) {
-      xu_listNode.innerHTML = '';
-      xu_empty.classList.remove('xu_hide');
-      return;
-    }
-
-    xu_empty.classList.add('xu_hide');
-    xu_listNode.innerHTML = xu_records.map(function (xu_record) {
-      return '' +
-        '<li>' +
-          '<a class="xu_recent-item" href="detail.html?id=' + encodeURIComponent(xu_record.id) + '">' +
-            '<img class="xu_recent-thumb" src="' + xu_escape(xu_record.imagePath || xu_fallbackImage) + '" alt="' + xu_escape(xu_record.title) + '" loading="lazy" data-xu-fallback="1">' +
-            '<span class="xu_recent-info">' +
-              '<span class="xu_recent-title">' + xu_escape(xu_record.title) + '</span>' +
-              '<span class="xu_recent-meta">' +
-                '<span>' + xu_escape(xu_record.conditionLevel || '') + '</span>' +
-                '<span>' + (xu_record.distanceKm !== undefined ? xu_escape(xu_record.distanceKm) + 'km' : '') + '</span>' +
-              '</span>' +
-            '</span>' +
-            '<i class="xu_icon xu_recent-arrow" aria-hidden="true">chevron_right</i>' +
-          '</a>' +
-        '</li>';
-    }).join('');
-
-    xu_bindImageFallback(xu_listNode);
-  }
-
-  /**
-   * 渲染最近匹配记录
-   */
-  function xu_renderRecentMatches() {
-    var xu_listNode = document.getElementById('xu_recent_matches_list');
-    var xu_empty = document.getElementById('xu_recent_matches_empty');
-    if (!xu_listNode || !xu_empty) {
-      return;
-    }
-
-    var xu_records = xu_readStore(xu_recentMatchesKey).slice(0, 6);
-    if (!xu_records.length) {
-      xu_listNode.innerHTML = '';
-      xu_empty.classList.remove('xu_hide');
-      return;
-    }
-
-    xu_empty.classList.add('xu_hide');
-    xu_listNode.innerHTML = xu_records.map(function (xu_record) {
-      var xu_title = xu_record.title || xu_record.resultItemTitle || '匹配记录';
-      var xu_image = xu_record.imagePath || xu_record.resultItemImagePath || xu_fallbackImage;
-      var xu_linkId = xu_record.resultItemId || xu_record.itemId || (xu_record.title ? xu_record.id : '');
-      var xu_meta = xu_record.matchScore !== undefined
-        ? '匹配度 ' + xu_record.matchScore
-        : (xu_record.conditionLevel || '');
-      var xu_inner = '' +
-        '<img class="xu_recent-thumb" src="' + xu_escape(xu_image) + '" alt="' + xu_escape(xu_title) + '" loading="lazy" data-xu-fallback="1">' +
-        '<span class="xu_recent-info">' +
-          '<span class="xu_recent-title">' + xu_escape(xu_title) + '</span>' +
-          '<span class="xu_recent-meta"><span>' + xu_escape(xu_meta) + '</span></span>' +
-        '</span>' +
-        (xu_linkId ? '<i class="xu_icon xu_recent-arrow" aria-hidden="true">chevron_right</i>' : '');
-
-      if (xu_linkId) {
-        return '<li><a class="xu_recent-item" href="detail.html?id=' + encodeURIComponent(xu_linkId) + '">' + xu_inner + '</a></li>';
-      }
-      return '<li><div class="xu_recent-item">' + xu_inner + '</div></li>';
-    }).join('');
-
-    xu_bindImageFallback(xu_listNode);
-  }
-
-  /**
-   * 绑定清空按钮
-   */
-  function xu_bindClearButtons() {
-    var xu_itemsClear = document.getElementById('xu_recent_items_clear');
-    var xu_matchesClear = document.getElementById('xu_recent_matches_clear');
-
-    if (xu_itemsClear) {
-      xu_itemsClear.addEventListener('click', function () {
-        xu_clearStore(xu_recentItemsKey);
-        xu_renderRecentItems();
-        if (window.xu_toast) {
-          window.xu_toast('已清空最近浏览', 'success');
-        }
-      });
-    }
-
-    if (xu_matchesClear) {
-      xu_matchesClear.addEventListener('click', function () {
-        xu_clearStore(xu_recentMatchesKey);
-        xu_renderRecentMatches();
-        if (window.xu_toast) {
-          window.xu_toast('已清空最近匹配', 'success');
-        }
+    var xu_top = xu_document.getElementById('xu_float_top');
+    if (xu_top) {
+      xu_top.addEventListener('click', function () {
+        xu_window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     }
   }
 
   /* ==================== 初始化 ==================== */
+  xu_restoreFilter();
+  xu_renderCategories();
+  xu_renderTabs();
+  xu_renderThemes();
+  xu_bindCategories();
+  xu_bindTabs();
+  xu_bindThemes();
+  xu_bindFloatTool();
+  xu_bindImageFallback(xu_document.getElementById('xu_goods_grid'));
+  xu_bindImageFallback(xu_document.getElementById('xu_theme_group'));
   xu_initCanvas();
-  xu_initThemeCarousel();
   xu_loadCategories();
-  xu_bindLikeTabs();
-  xu_loadRecommend();
-  xu_renderRecentItems();
-  xu_renderRecentMatches();
-  xu_bindClearButtons();
-
-  window.addEventListener('pageshow', function () {
-    xu_renderRecentItems();
-    xu_renderRecentMatches();
-  });
+  xu_loadItems();
 
   console.log('[xu_index] 首页初始化完成');
-})();
+})(window, document);

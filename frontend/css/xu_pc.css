@@ -137,16 +137,16 @@ body.xu_pc_has-nav {
   gap: 8px;
   height: 44px;
   padding: 0 4px 0 14px;
-  border: 2px solid var(--xu_white);
-  border-radius: 999px;
+  border: 2px solid var(--xu_black);
+  border-radius: 22px;
   background: var(--xu_white);
-  box-shadow: 0 2px 8px rgba(20, 20, 24, 0.06);
+  box-shadow: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .xu_pc_nav-search:focus-within {
-  border-color: var(--xu_orange);
-  box-shadow: 0 0 0 3px rgba(255, 80, 0, 0.16);
+  border-color: var(--xu_black);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55);
 }
 
 .xu_pc_nav-search .xu_icon {
@@ -177,11 +177,11 @@ body.xu_pc_has-nav {
 
 .xu_pc_nav-search-btn {
   flex: none;
-  min-width: 74px;
+  min-width: 86px;
   height: 36px;
   padding: 0 18px;
   border: none;
-  border-radius: 999px;
+  border-radius: 20px;
   background: var(--xu_yellow);
   color: var(--xu_black);
   font-size: 14px;
@@ -202,25 +202,25 @@ body.xu_pc_has-nav {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 3px 10px;
-  margin-top: 6px;
-  padding-left: 14px;
-  font-size: 12px;
-  color: rgba(26, 26, 26, 0.62);
+  gap: 3px 14px;
+  margin-top: 8px;
+  padding-left: 4px;
+  font-size: 12.5px;
+  color: rgba(26, 26, 26, 0.72);
 }
 
 .xu_pc_nav-hot-label {
   font-weight: 700;
-  color: rgba(26, 26, 26, 0.46);
+  color: rgba(26, 26, 26, 0.5);
 }
 
 .xu_pc_nav-hot-link {
-  color: rgba(26, 26, 26, 0.68);
+  color: rgba(26, 26, 26, 0.76);
   transition: color 0.2s ease;
 }
 
 .xu_pc_nav-hot-link:hover {
-  color: var(--xu_orange);
+  color: var(--xu_black);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
