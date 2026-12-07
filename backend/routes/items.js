@@ -23,7 +23,8 @@ const xu_imagePaths = [
 const xu_conditionLevels = ['全新', '几乎全新', '轻微使用', '明显使用', '有磨损'];
 const xu_exchangeTypes = ['赠送','物物交换','低价转让','免费借用'];
 
-const xu_itemSelect = 'SELECT i.*, c.name AS category_name, u.nickname AS owner_nickname, u.phone AS owner_phone, u.avatar AS owner_avatar ' +
+const xu_itemSelect = 'SELECT i.*, c.name AS category_name, u.nickname AS owner_nickname, u.phone AS owner_phone, u.avatar AS owner_avatar, ' +
+  '(SELECT COUNT(*) FROM xu_favorite f WHERE f.item_id = i.id) AS favorite_count ' +
   'FROM xu_item i LEFT JOIN xu_category c ON i.category_id = c.id LEFT JOIN xu_user u ON i.owner_id = u.id ';
 
 /**
@@ -124,7 +125,7 @@ async function xu_fetchItemDetail(xu_id, xu_userId) {
   const xu_item = xu_mapItem(xu_rows[0]);
 
   const xu_recommendRows = await xu_query(
-    xu_itemSelect + ' WHERE i.category_id = ? AND i.id <> ? ORDER BY ABS(i.distance_km - ?) ASC, i.created_at DESC LIMIT 4',
+    xu_itemSelect + ' WHERE i.category_id = ? AND i.id <> ? ORDER BY ABS(i.distance_km - ?) ASC, i.created_at DESC LIMIT 5',
     [xu_rows[0].category_id, xu_id, xu_rows[0].distance_km]
   );
   xu_item.recommendations = xu_recommendRows.map(xu_mapItem);

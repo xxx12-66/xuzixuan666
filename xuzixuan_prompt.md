@@ -69,3 +69,9 @@
 提示词全文：
 
 > 完成 Task 10 文档部分：新增接口文档 xu_interface.md，更新 README（PC 端定位、页面清单、运行步骤、测试账号、文档链接），补足提示词记录，更新 .gitignore，并检查文档中不得出现 API Key。
+
+## 2026-12-07 16:41 | DeepSeek-V4.1-Flash
+
+提示词全文：
+
+> 在 d:\VSCode\24001011020-徐梓轩 按闲鱼官网（https://www.goofish.com/）的 PC 布局与视觉，重构「校园物品互助平台」前台（项目类别就是“模仿”）。先读：AGENTS.md、README.md、frontend/index.html、list.html、search.html、detail.html、frontend/js/xu_pc_nav.js、frontend/css/xu_pc.css、frontend/css/xu_index.css、xu_list.css、xu_detail.css、frontend/js/xu_index.js、xu_list.js、xu_search.js、xu_detail.js、backend/routes/items.js、backend/utils/mapper.js、backend/sql/schema.sql。所有 CSS 类名、JS 变量/函数继续用 xu_ 前缀；修改/新建文件保留头部注释「姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash」；禁止 CDN/框架；数据与错误输出控制台。要求：A 顶部黄色闲鱼式头部（Logo+模仿、520px 圆角搜索框、热搜词、登录/我的/管理端、发布按钮、第二行导航、当前页高亮、保留登录态与页脚注入）；B 首页公告条 → 分类面板（6 类+子标签）→ 4 张主题推荐卡（2×2，含缩略图与交易方式）→ 猜你喜欢标签切换 + 5 列商品卡 ≥1200px → 最近浏览/匹配；保留 1 处 canvas 与轮播/切换效果；项目信息放页脚或侧栏；分类来自 /api/categories、商品来自 /api/items；C 列表/搜索页统一闲鱼式 5 列商品卡（主图、两行标题、橙色交易方式、成色、卖家、N 人想要、地点），列表保留左侧筛选，搜索页保留大搜索框/热搜/历史；D 详情页左侧大图 46% + 标签，右侧橙色交易位、标题、成色/距离/地点/时间、想要人数、发布者卡片（校园认证）、黑色「我想要」+ 黄色「联系 TA」沿用收藏与联系方式逻辑、安全提示条、相关推荐 5 列；E 后端 items.js 列表/详情/搜索 SQL 增加收藏数子查询并在 mapper 输出 favoriteCount，前端 0 时显示“新发布”，xu_interface.md 补充 favoriteCount；F 主色 #ffe60f、强调橙 #ff5000、5 列（1024–1199 为 4 列）、hover 上浮 + 阴影、按钮 44px、1280px 无横向滚动、保留 6 个 JS 效果与 ≥3 处动画；G node --check、8097 端口启动服务、Invoke-RestMethod 验证 favoriteCount、Invoke-WebRequest 验证 index/list/search/detail?id=1 均 200、检查非 vendor 前端无 CDN、测试后停止进程，不改后台与登录/注册/发布/我的/关于业务逻辑，不提交 git，报告改动文件、布局要点、favoriteCount 实测值与验证结果。

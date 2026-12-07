@@ -53,6 +53,7 @@ function xu_mapItem(xu_row) {
     ownerPhone: xu_row.owner_phone || '',
     status: xu_row.status,
     imagePath: xu_row.image_path,
+    favoriteCount: xu_row.favorite_count !== undefined ? Number(xu_row.favorite_count) || 0 : 0,
     createdAt: xu_row.created_at
   };
   if (xu_row.favorited !== undefined && xu_row.favorited !== null) {

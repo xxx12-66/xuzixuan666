@@ -21,8 +21,37 @@
   var xu_favIcon = document.getElementById('xu_detail_fav_icon');
   var xu_favText = document.getElementById('xu_detail_fav_text');
   var xu_favTopIcon = document.getElementById('xu_detail_fav_top_icon');
+  var xu_contactBtn = document.getElementById('xu_detail_contact_btn');
   var xu_recommendNode = document.getElementById('xu_detail_recommend');
   var xu_recommendStatus = document.getElementById('xu_detail_recommend_status');
+
+  /**
+   * 交易方式转闲鱼式文案
+   * @param {string} xu_type 交易方式
+   * @returns {string}
+   */
+  function xu_exchangeLabel(xu_type) {
+    if (xu_type === '赠送' || xu_type === '免费借用') {
+      return '免费送';
+    }
+    if (xu_type === '物物交换') {
+      return '可交换';
+    }
+    if (xu_type === '低价转让') {
+      return '低价转让';
+    }
+    return xu_type || '可交换';
+  }
+
+  /**
+   * 想要人数文案（0 显示新发布）
+   * @param {object} xu_data 物品对象
+   * @returns {string}
+   */
+  function xu_wantText(xu_data) {
+    var xu_count = Number(xu_data && xu_data.favoriteCount) || 0;
+    return xu_count > 0 ? xu_count + ' 人想要' : '新发布';
+  }
 
   /**
    * HTML 转义
@@ -101,7 +130,7 @@
    */
   function xu_renderFavState(xu_favorited) {
     var xu_iconName = xu_favorited ? 'favorite' : 'favorite_border';
-    var xu_label = xu_favorited ? '已收藏' : '收藏物品';
+    var xu_label = xu_favorited ? '已想要' : '我想要';
     if (xu_favIcon) {
       xu_favIcon.textContent = xu_iconName;
     }
@@ -149,14 +178,23 @@
    * @returns {string}
    */
   function xu_recCardHtml(xu_rec) {
+    var xu_wants = Number(xu_rec.favoriteCount) || 0;
     return '' +
       '<a class="xu_rec-card" href="detail.html?id=' + encodeURIComponent(xu_rec.id) + '">' +
-        '<span class="xu_rec-cover"><img src="' + xu_escape(xu_rec.imagePath || xu_fallbackImage) + '" alt="' + xu_escape(xu_rec.title) + '" loading="lazy" data-xu-fallback="1"></span>' +
-        '<span class="xu_rec-body">' +
-          '<span class="xu_rec-title">' + xu_escape(xu_rec.title) + '</span>' +
-          '<span class="xu_rec-meta">' +
-            '<span>' + xu_escape(xu_rec.conditionLevel || '') + '</span>' +
-            '<span>' + xu_escape(xu_rec.distanceKm) + 'km</span>' +
+        '<span class="xu_item-cover">' +
+          '<img src="' + xu_escape(xu_rec.imagePath || xu_fallbackImage) + '" alt="' + xu_escape(xu_rec.title) + '" loading="lazy" data-xu-fallback="1">' +
+          '<span class="xu_item-cover-tag">' + xu_escape(xu_rec.conditionLevel || '') + '</span>' +
+        '</span>' +
+        '<span class="xu_item-body">' +
+          '<span class="xu_item-title">' + xu_escape(xu_rec.title) + '</span>' +
+          '<span class="xu_item-price">' + xu_escape(xu_exchangeLabel(xu_rec.exchangeType)) + '</span>' +
+          '<span class="xu_item-sub">' +
+            '<span class="xu_item-cond">' + xu_escape(xu_rec.conditionLevel || '') + '</span>' +
+            '<span class="xu_item-wants">' + (xu_wants > 0 ? xu_wants + ' 人想要' : '新发布') + '</span>' +
+          '</span>' +
+          '<span class="xu_item-meta">' +
+            '<span class="xu_item-seller">' + xu_escape(xu_rec.ownerNickname || '校园同学') + '</span>' +
+            '<span class="xu_item-place"><i class="xu_icon" aria-hidden="true">place</i>' + xu_escape(xu_rec.location || '校内') + '</span>' +
           '</span>' +
         '</span>' +
       '</a>';
@@ -172,7 +210,7 @@
     }
     var xu_items = Array.isArray(xu_list) ? xu_list.filter(function (xu_rec) {
       return xu_rec && String(xu_rec.id) !== String(xu_itemId);
-    }).slice(0, 4) : [];
+    }).slice(0, 5) : [];
 
     if (!xu_items.length) {
       xu_recommendNode.innerHTML = '';
@@ -234,6 +272,19 @@
     var xu_condition = document.getElementById('xu_detail_condition');
     if (xu_condition) {
       xu_condition.textContent = xu_data.conditionLevel || '成色未知';
+    }
+
+    var xu_price = document.getElementById('xu_detail_price');
+    if (xu_price) {
+      xu_price.textContent = xu_exchangeLabel(xu_data.exchangeType);
+    }
+    var xu_priceNote = document.getElementById('xu_detail_price_note');
+    if (xu_priceNote) {
+      xu_priceNote.textContent = '交易方式 · ' + (xu_data.exchangeType || '赠送');
+    }
+    var xu_wants = document.getElementById('xu_detail_wants');
+    if (xu_wants) {
+      xu_wants.textContent = xu_wantText(xu_data);
     }
 
     var xu_title = document.getElementById('xu_detail_title');
@@ -407,10 +458,24 @@
 
     window.xu_api('/api/user/favorites/' + xu_item.id, { method: xu_method }).then(function (xu_data) {
       xu_favPending = false;
+      var xu_wasFavorited = xu_item.favorited === true;
       xu_item.favorited = xu_data && xu_data.favorited !== undefined ? xu_data.favorited === true : xu_nextFavorited;
+      if (xu_item.favoriteCount !== undefined) {
+        var xu_delta = 0;
+        if (xu_item.favorited && !xu_wasFavorited) {
+          xu_delta = 1;
+        } else if (!xu_item.favorited && xu_wasFavorited) {
+          xu_delta = -1;
+        }
+        xu_item.favoriteCount = Math.max(0, Number(xu_item.favoriteCount) + xu_delta);
+        var xu_wantsNode = document.getElementById('xu_detail_wants');
+        if (xu_wantsNode) {
+          xu_wantsNode.textContent = xu_wantText(xu_item);
+        }
+      }
       xu_renderFavState(xu_item.favorited);
       if (window.xu_toast) {
-        window.xu_toast(xu_item.favorited ? '已加入收藏' : '已取消收藏', 'success');
+        window.xu_toast(xu_item.favorited ? '已标记想要' : '已取消想要', 'success');
       }
       console.log('[xu_detail] 收藏状态更新：', xu_data);
     }).catch(function (xu_error) {
@@ -421,6 +486,32 @@
         window.xu_toast('操作失败：' + (xu_error.message || '网络异常'), 'error');
       }
     });
+  }
+
+  /**
+   * 点击「联系 TA」：未登录跳登录，已登录展示联系方式
+   */
+  function xu_contactOwner() {
+    if (!window.xu_getToken || !window.xu_getToken()) {
+      if (window.xu_toast) {
+        window.xu_toast('请先登录后查看联系方式', 'error');
+      }
+      window.setTimeout(function () {
+        window.location.href = 'login.html?redirect=' + encodeURIComponent(window.location.pathname + window.location.search);
+      }, 700);
+      return;
+    }
+    var xu_contact = document.getElementById('xu_detail_contact');
+    if (xu_item && xu_item.ownerPhone) {
+      if (xu_contact) {
+        xu_contact.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      if (window.xu_toast) {
+        window.xu_toast('已展示发布者联系方式', 'success');
+      }
+    } else if (window.xu_toast) {
+      window.xu_toast('发布者暂未填写联系方式', 'error');
+    }
   }
 
   /**
@@ -455,6 +546,9 @@
   }
   if (xu_favTopBtn) {
     xu_favTopBtn.addEventListener('click', xu_toggleFavorite);
+  }
+  if (xu_contactBtn) {
+    xu_contactBtn.addEventListener('click', xu_contactOwner);
   }
 
   if (window.xu_initBottomNav) {

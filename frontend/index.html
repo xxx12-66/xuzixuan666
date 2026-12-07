@@ -12,115 +12,165 @@
   <link rel="stylesheet" href="css/xu_pc.css">
 </head>
 <body>
-  <canvas id="xu_canvas" class="xu_canvas" aria-hidden="true"></canvas>
-
   <div class="xu_app xu_app--canvas">
-    <header class="xu_topbar">
-      <div class="xu_topbar-brand">
-        <span class="xu_topbar-logo" aria-hidden="true">
-          <i class="xu_icon xu_icon--md">storefront</i>
-        </span>
-        <div>
-          <h1 class="xu_topbar-title">校园物品互助平台</h1>
-          <p class="xu_topbar-sub">Campus Mutual Help</p>
-        </div>
-      </div>
-      <span class="xu_topbar-spacer"></span>
-      <a class="xu_topbar-btn" href="search.html" aria-label="搜索物品">
-        <i class="xu_icon">search</i>
-      </a>
-    </header>
-
     <main class="xu_page">
-      <section class="xu_pc_hero" aria-label="推荐与平台说明">
-        <div class="xu_pc_hero-main">
-          <section class="xu_banner" id="xu_banner" aria-label="推荐轮播" aria-roledescription="carousel">
-            <div class="xu_banner-track" id="xu_banner_track">
-              <article class="xu_banner-slide xu_banner-slide--1">
-                <span class="xu_banner-badge">校园互助</span>
-                <h2 class="xu_banner-title">让闲置流动起来</h2>
-                <p class="xu_banner-text">教材、数码、生活好物，物尽其用不浪费</p>
-              </article>
-              <article class="xu_banner-slide xu_banner-slide--2">
-                <span class="xu_banner-badge">毕业季</span>
-                <h2 class="xu_banner-title">学长学姐好物流转</h2>
-                <p class="xu_banner-text">低价转让 · 物物交换 · 免费借用</p>
-              </article>
-              <article class="xu_banner-slide xu_banner-slide--3">
-                <span class="xu_banner-badge">智能匹配</span>
-                <h2 class="xu_banner-title">算法 + AI 找到它</h2>
-                <p class="xu_banner-text">填写需求特征，候选物品按匹配度排序</p>
-              </article>
-            </div>
-            <button class="xu_banner-arrow xu_banner-arrow--prev" id="xu_banner_prev" type="button" aria-label="上一张">
-              <i class="xu_icon">chevron_left</i>
-            </button>
-            <button class="xu_banner-arrow xu_banner-arrow--next" id="xu_banner_next" type="button" aria-label="下一张">
-              <i class="xu_icon">chevron_right</i>
-            </button>
-            <div class="xu_banner-dots" id="xu_banner_dots" role="tablist" aria-label="轮播指示点"></div>
-          </section>
-        </div>
+      <!-- 公告条 -->
+      <div class="xu_index_notice" role="note">
+        <i class="xu_icon xu_icon--sm xu_index_notice-icon" aria-hidden="true">campaign</i>
+        <span class="xu_index_notice-text">网页版发闲置功能又升级啦！发布教材、数码、生活好物，最快 1 分钟挂出。</span>
+        <a class="xu_index_notice-link" href="publish.html">去发布</a>
+      </div>
 
-        <aside class="xu_pc_hero-side" aria-label="平台说明与发布入口">
-          <section class="xu_hero">
-            <span class="xu_hero-label">
-              <i class="xu_icon xu_icon--sm">verified</i>
-              项目类别 · 模仿
-            </span>
-            <h2 class="xu_hero-title">校园物品互助平台</h2>
-            <p class="xu_hero-topic">校园互助平台网站的模仿与制作</p>
-            <div class="xu_hero-meta">
-              <span>PC 端</span>
-              <span>原生 HTML / CSS / JS</span>
-              <span>Node.js + MySQL</span>
-            </div>
-            <a class="xu_hero-cta" href="publish.html">
-              <i class="xu_icon xu_icon--sm" aria-hidden="true">add_circle</i>
-              去发布闲置
-            </a>
-          </section>
-
-          <section class="xu_info-grid" aria-label="学生信息">
-            <div class="xu_info-item">
-              <span class="xu_info-label">姓名</span>
-              <strong class="xu_info-value">徐梓轩</strong>
-            </div>
-            <div class="xu_info-item">
-              <span class="xu_info-label">学号</span>
-              <strong class="xu_info-value">24001011020</strong>
-            </div>
-            <div class="xu_info-item">
-              <span class="xu_info-label">项目名称</span>
-              <strong class="xu_info-value">校园物品互助平台</strong>
-            </div>
-            <div class="xu_info-item">
-              <span class="xu_info-label">技术栈</span>
-              <strong class="xu_info-value">原生前端 + Express</strong>
-            </div>
-          </section>
-
-          <a class="xu_search-entry" href="search.html" aria-label="搜索校园闲置">
-            <i class="xu_icon xu_icon--sm">search</i>
-            <span>搜一搜：教材、耳机、单车、台灯…</span>
-            <i class="xu_icon xu_icon--sm xu_search-entry-go">qr_code_scanner</i>
-          </a>
-        </aside>
-      </section>
-
-      <section class="xu_section" aria-label="分类入口">
-        <div class="xu_section-head">
-          <h2 class="xu_section-title">分类逛逛</h2>
-          <a class="xu_section-more" href="list.html">全部分类<i class="xu_icon xu_icon--sm">chevron_right</i></a>
+      <!-- 分类面板 -->
+      <section class="xu_index_panel" aria-label="分类入口">
+        <div class="xu_index_panel-head">
+          <h2 class="xu_index_panel-title">分类逛逛</h2>
+          <a class="xu_index_panel-more" href="list.html">全部分类<i class="xu_icon xu_icon--sm" aria-hidden="true">chevron_right</i></a>
         </div>
         <div class="xu_cat-grid" id="xu_cat_grid"></div>
         <div class="xu_status xu_status--error xu_hide" id="xu_cat_status" role="status"></div>
       </section>
 
+      <!-- 主题推荐：canvas 背景 + 轮播切换 -->
+      <section class="xu_index_banner" id="xu_index_banner" aria-label="主题推荐">
+        <canvas id="xu_canvas" class="xu_canvas" aria-hidden="true"></canvas>
+        <div class="xu_index_banner-head">
+          <div>
+            <h2 class="xu_index_banner-title">主题推荐</h2>
+            <p class="xu_index_banner-sub">教材低价淘 · 宿舍好物 · 数码装备 · 免费互助</p>
+          </div>
+          <div class="xu_theme-ctrl">
+            <button class="xu_theme-arrow" id="xu_theme_prev" type="button" aria-label="上一组主题">
+              <i class="xu_icon xu_icon--sm" aria-hidden="true">chevron_left</i>
+            </button>
+            <div class="xu_theme-dots" id="xu_theme_dots" role="tablist" aria-label="主题切换"></div>
+            <button class="xu_theme-arrow" id="xu_theme_next" type="button" aria-label="下一组主题">
+              <i class="xu_icon xu_icon--sm" aria-hidden="true">chevron_right</i>
+            </button>
+          </div>
+        </div>
+        <div class="xu_theme-viewport">
+          <div class="xu_theme-track" id="xu_theme_track">
+            <div class="xu_theme-page">
+              <a class="xu_theme-card" href="list.html?categoryId=2&amp;keyword=教材">
+                <span class="xu_theme-info">
+                  <span class="xu_theme-badge">教材低价淘</span>
+                  <span class="xu_theme-title">教材低价淘</span>
+                  <span class="xu_theme-sub">教材 / 考研资料，学长学姐笔记齐全</span>
+                  <span class="xu_theme-way">低价转让 · 免费送</span>
+                </span>
+                <span class="xu_theme-thumbs">
+                  <img src="images/item-book.svg" alt="教材" loading="lazy">
+                  <img src="images/item-other.svg" alt="资料" loading="lazy">
+                </span>
+              </a>
+              <a class="xu_theme-card" href="list.html?categoryId=4">
+                <span class="xu_theme-info">
+                  <span class="xu_theme-badge">宿舍好物</span>
+                  <span class="xu_theme-title">宿舍好物</span>
+                  <span class="xu_theme-sub">台灯 / 收纳 / 电煮锅，搬寝不浪费</span>
+                  <span class="xu_theme-way">免费借用 · 低价转让</span>
+                </span>
+                <span class="xu_theme-thumbs">
+                  <img src="images/item-life.svg" alt="宿舍好物" loading="lazy">
+                  <img src="images/item-other.svg" alt="生活小物" loading="lazy">
+                </span>
+              </a>
+              <a class="xu_theme-card" href="list.html?categoryId=1">
+                <span class="xu_theme-info">
+                  <span class="xu_theme-badge">数码装备</span>
+                  <span class="xu_theme-title">数码装备</span>
+                  <span class="xu_theme-sub">键盘 / 耳机 / 显示器，当面验货</span>
+                  <span class="xu_theme-way">低价转让 · 可交换</span>
+                </span>
+                <span class="xu_theme-thumbs">
+                  <img src="images/item-digital.svg" alt="数码装备" loading="lazy">
+                  <img src="images/item-life.svg" alt="数码配件" loading="lazy">
+                </span>
+              </a>
+              <a class="xu_theme-card" href="list.html?keyword=赠送">
+                <span class="xu_theme-info">
+                  <span class="xu_theme-badge">免费互助</span>
+                  <span class="xu_theme-title">免费互助</span>
+                  <span class="xu_theme-sub">赠送 / 借用，举手之劳帮同学</span>
+                  <span class="xu_theme-way">免费送 · 免费借用</span>
+                </span>
+                <span class="xu_theme-thumbs">
+                  <img src="images/item-clothes.svg" alt="免费互助" loading="lazy">
+                  <img src="images/item-sport.svg" alt="运动好物" loading="lazy">
+                </span>
+              </a>
+            </div>
+
+            <div class="xu_theme-page">
+              <a class="xu_theme-card" href="list.html?categoryId=3">
+                <span class="xu_theme-info">
+                  <span class="xu_theme-badge">毕业季</span>
+                  <span class="xu_theme-title">毕业季好物</span>
+                  <span class="xu_theme-sub">学士服 / 正装 / 冬装，拍照面试都能用</span>
+                  <span class="xu_theme-way">免费借用 · 低价转让</span>
+                </span>
+                <span class="xu_theme-thumbs">
+                  <img src="images/item-clothes.svg" alt="毕业季好物" loading="lazy">
+                  <img src="images/item-other.svg" alt="生活好物" loading="lazy">
+                </span>
+              </a>
+              <a class="xu_theme-card" href="list.html?categoryId=2">
+                <span class="xu_theme-info">
+                  <span class="xu_theme-badge">书籍流转</span>
+                  <span class="xu_theme-title">书籍流转</span>
+                  <span class="xu_theme-sub">小说 / 教材 / 真题，读完继续传下去</span>
+                  <span class="xu_theme-way">可交换 · 免费送</span>
+                </span>
+                <span class="xu_theme-thumbs">
+                  <img src="images/item-book.svg" alt="书籍" loading="lazy">
+                  <img src="images/item-other.svg" alt="资料" loading="lazy">
+                </span>
+              </a>
+              <a class="xu_theme-card" href="list.html?categoryId=5">
+                <span class="xu_theme-info">
+                  <span class="xu_theme-badge">运动装备</span>
+                  <span class="xu_theme-title">运动装备</span>
+                  <span class="xu_theme-sub">球拍 / 篮球 / 瑜伽垫，约球更方便</span>
+                  <span class="xu_theme-way">免费借用 · 可交换</span>
+                </span>
+                <span class="xu_theme-thumbs">
+                  <img src="images/item-sport.svg" alt="运动装备" loading="lazy">
+                  <img src="images/item-other.svg" alt="运动小物" loading="lazy">
+                </span>
+              </a>
+              <a class="xu_theme-card" href="list.html?categoryId=4&amp;keyword=台灯">
+                <span class="xu_theme-info">
+                  <span class="xu_theme-badge">生活小物</span>
+                  <span class="xu_theme-title">生活小物</span>
+                  <span class="xu_theme-sub">台灯 / 雨伞 / 收纳，宿舍必备</span>
+                  <span class="xu_theme-way">低价转让 · 免费借用</span>
+                </span>
+                <span class="xu_theme-thumbs">
+                  <img src="images/item-life.svg" alt="生活小物" loading="lazy">
+                  <img src="images/item-clothes.svg" alt="衣物" loading="lazy">
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 猜你喜欢 -->
       <section class="xu_section" aria-label="猜你喜欢">
         <div class="xu_section-head">
           <h2 class="xu_section-title">猜你喜欢</h2>
-          <a class="xu_section-more" href="list.html">更多闲置<i class="xu_icon xu_icon--sm">chevron_right</i></a>
+          <a class="xu_section-more" href="list.html">更多闲置<i class="xu_icon xu_icon--sm" aria-hidden="true">chevron_right</i></a>
+        </div>
+        <div class="xu_like-tabs" id="xu_like_tabs" role="tablist" aria-label="猜你喜欢筛选">
+          <button class="xu_like-tab xu_like-tab--active" type="button" data-xu-tab="all">全部</button>
+          <button class="xu_like-tab" type="button" data-xu-tab="free">免费送</button>
+          <button class="xu_like-tab" type="button" data-xu-tab="swap">可交换</button>
+          <button class="xu_like-tab" type="button" data-xu-tab="cheap">低价转让</button>
+          <button class="xu_like-tab" type="button" data-xu-tab="cat-1">数码</button>
+          <button class="xu_like-tab" type="button" data-xu-tab="cat-2">书籍</button>
+          <button class="xu_like-tab" type="button" data-xu-tab="cat-4">生活用品</button>
+          <button class="xu_like-tab" type="button" data-xu-tab="cat-5">运动户外</button>
         </div>
         <div class="xu_item-grid" id="xu_recommend_grid"></div>
         <div class="xu_status xu_status--info" id="xu_recommend_status" role="status">正在加载推荐物品…</div>
@@ -146,138 +196,32 @@
         </section>
       </div>
 
-      <section class="xu_section">
-        <div class="xu_section-head">
-          <h2 class="xu_section-title">页面导航</h2>
-          <span id="xu_page_count" class="xu_count">共 11 个页面</span>
+      <!-- 项目信息与页面入口 -->
+      <footer class="xu_index_footer">
+        <div class="xu_index_footer-brand">
+          <span class="xu_index_footer-name">校园物品互助平台</span>
+          <span class="xu_index_footer-topic">校园互助平台网站的模仿与制作 · 项目类别：模仿</span>
         </div>
-
-        <nav class="xu_nav" aria-label="页面导航">
-          <a class="xu_card" href="index.html">
-            <span class="xu_card-icon"><i class="xu_icon">home</i></span>
-            <span class="xu_card-text">
-              <span class="xu_card-title"><span class="xu_card-index">01</span>首页</span>
-              <span class="xu_card-desc">轮播推荐与全部页面入口</span>
-            </span>
-            <i class="xu_icon xu_card-arrow" aria-hidden="true">chevron_right</i>
-          </a>
-
-          <a class="xu_card" href="list.html">
-            <span class="xu_card-icon"><i class="xu_icon">view_list</i></span>
-            <span class="xu_card-text">
-              <span class="xu_card-title"><span class="xu_card-index">02</span>闲置列表</span>
-              <span class="xu_card-desc">按分类、成色与交易方式浏览</span>
-            </span>
-            <i class="xu_icon xu_card-arrow" aria-hidden="true">chevron_right</i>
-          </a>
-
-          <a class="xu_card" href="search.html">
-            <span class="xu_card-icon"><i class="xu_icon">search</i></span>
-            <span class="xu_card-text">
-              <span class="xu_card-title"><span class="xu_card-index">03</span>搜索物品</span>
-              <span class="xu_card-desc">关键词快速查找校园闲置</span>
-            </span>
-            <i class="xu_icon xu_card-arrow" aria-hidden="true">chevron_right</i>
-          </a>
-
-          <a class="xu_card" href="detail.html">
-            <span class="xu_card-icon"><i class="xu_icon">description</i></span>
-            <span class="xu_card-text">
-              <span class="xu_card-title"><span class="xu_card-index">04</span>物品详情</span>
-              <span class="xu_card-desc">查看物品信息与发布者</span>
-            </span>
-            <i class="xu_icon xu_card-arrow" aria-hidden="true">chevron_right</i>
-          </a>
-
-          <a class="xu_card" href="publish.html">
-            <span class="xu_card-icon"><i class="xu_icon">add_circle</i></span>
-            <span class="xu_card-text">
-              <span class="xu_card-title"><span class="xu_card-index">05</span>发布闲置</span>
-              <span class="xu_card-desc">发布物品或互助需求</span>
-            </span>
-            <i class="xu_icon xu_card-arrow" aria-hidden="true">chevron_right</i>
-          </a>
-
-          <a class="xu_card" href="match.html">
-            <span class="xu_card-icon"><i class="xu_icon">auto_awesome</i></span>
-            <span class="xu_card-text">
-              <span class="xu_card-title"><span class="xu_card-index">06</span>智能匹配</span>
-              <span class="xu_card-desc">算法候选与 AI 互助参谋</span>
-            </span>
-            <i class="xu_icon xu_card-arrow" aria-hidden="true">chevron_right</i>
-          </a>
-
-          <a class="xu_card" href="login.html">
-            <span class="xu_card-icon"><i class="xu_icon">login</i></span>
-            <span class="xu_card-text">
-              <span class="xu_card-title"><span class="xu_card-index">07</span>登录</span>
-              <span class="xu_card-desc">登录后发布、收藏与匹配</span>
-            </span>
-            <i class="xu_icon xu_card-arrow" aria-hidden="true">chevron_right</i>
-          </a>
-
-          <a class="xu_card" href="register.html">
-            <span class="xu_card-icon"><i class="xu_icon">person_add</i></span>
-            <span class="xu_card-text">
-              <span class="xu_card-title"><span class="xu_card-index">08</span>注册</span>
-              <span class="xu_card-desc">创建校园互助账号</span>
-            </span>
-            <i class="xu_icon xu_card-arrow" aria-hidden="true">chevron_right</i>
-          </a>
-
-          <a class="xu_card" href="profile.html">
-            <span class="xu_card-icon"><i class="xu_icon">person</i></span>
-            <span class="xu_card-text">
-              <span class="xu_card-title"><span class="xu_card-index">09</span>我的</span>
-              <span class="xu_card-desc">我的发布、匹配与收藏</span>
-            </span>
-            <i class="xu_icon xu_card-arrow" aria-hidden="true">chevron_right</i>
-          </a>
-
-          <a class="xu_card" href="about.html">
-            <span class="xu_card-icon"><i class="xu_icon">info</i></span>
-            <span class="xu_card-text">
-              <span class="xu_card-title"><span class="xu_card-index">10</span>关于与公约</span>
-              <span class="xu_card-desc">平台说明与安全互助公约</span>
-            </span>
-            <i class="xu_icon xu_card-arrow" aria-hidden="true">chevron_right</i>
-          </a>
-
-          <a class="xu_card" href="database.html">
-            <span class="xu_card-icon"><i class="xu_icon">storage</i></span>
-            <span class="xu_card-text">
-              <span class="xu_card-title"><span class="xu_card-index">11</span>数据库连接</span>
-              <span class="xu_card-desc">测试 MySQL 数据库连接</span>
-            </span>
-            <i class="xu_icon xu_card-arrow" aria-hidden="true">chevron_right</i>
-          </a>
+        <div class="xu_index_footer-info">
+          <span><em>姓名</em>徐梓轩</span>
+          <span><em>学号</em>24001011020</span>
+          <span><em>技术栈</em>原生 HTML / CSS / JS</span>
+          <span><em>服务端</em>Node.js + MySQL</span>
+        </div>
+        <nav class="xu_index_footer-links" aria-label="页面入口">
+          <a href="index.html">首页</a>
+          <a href="list.html">闲置列表</a>
+          <a href="search.html">搜索</a>
+          <a href="publish.html">发布闲置</a>
+          <a href="match.html">智能匹配</a>
+          <a href="login.html">登录</a>
+          <a href="register.html">注册</a>
+          <a href="profile.html">我的</a>
+          <a href="about.html">关于与公约</a>
+          <a href="database.html">数据库连接</a>
         </nav>
-      </section>
-
-      <footer class="xu_footer">
-        <span>徐梓轩 · 24001011020</span>
-        <span>校园物品互助平台 · 2026</span>
       </footer>
     </main>
-
-    <nav class="xu_tabbar" aria-label="底部导航">
-      <a class="xu_tabbar-item xu_tabbar-item--active" data-xu-nav="index" href="index.html">
-        <i class="xu_icon" aria-hidden="true">home</i>
-        <span>首页</span>
-      </a>
-      <a class="xu_tabbar-item" data-xu-nav="list" href="list.html">
-        <i class="xu_icon" aria-hidden="true">view_list</i>
-        <span>列表</span>
-      </a>
-      <a class="xu_tabbar-item" data-xu-nav="match" href="match.html">
-        <i class="xu_icon" aria-hidden="true">auto_awesome</i>
-        <span>匹配</span>
-      </a>
-      <a class="xu_tabbar-item" data-xu-nav="profile" href="profile.html">
-        <i class="xu_icon" aria-hidden="true">person</i>
-        <span>我的</span>
-      </a>
-    </nav>
   </div>
 
   <script src="js/xu_common.js"></script>

@@ -5,6 +5,7 @@
 
   var xu_tokenKey = 'xu_token';
   var xu_userKey = 'xu_user';
+  var xu_hotWords = ['教材', '耳机', '单车', '台灯', '键盘', '篮球'];
 
   /**
    * HTML 转义
@@ -55,11 +56,8 @@
     if (xu_file === '' || xu_file === 'index.html') {
       return 'index';
     }
-    if (xu_file.indexOf('list') > -1 || xu_file.indexOf('detail') > -1) {
+    if (xu_file.indexOf('list') > -1 || xu_file.indexOf('detail') > -1 || xu_file.indexOf('search') > -1) {
       return 'list';
-    }
-    if (xu_file.indexOf('search') > -1) {
-      return 'search';
     }
     if (xu_file.indexOf('match') > -1) {
       return 'match';
@@ -109,6 +107,16 @@
   }
 
   /**
+   * 生成热搜词 HTML
+   * @returns {string}
+   */
+  function xu_pcHotHtml() {
+    return '<span class="xu_pc_nav-hot-label">热搜</span>' + xu_hotWords.map(function (xu_word) {
+      return '<a class="xu_pc_nav-hot-link" href="search.html?kw=' + encodeURIComponent(xu_word) + '">' + xu_pcEscape(xu_word) + '</a>';
+    }).join('');
+  }
+
+  /**
    * 生成顶部导航 HTML
    * @param {string} xu_key 当前页面标识
    * @param {object} xu_auth 登录信息
@@ -120,28 +128,38 @@
       { key: 'list', href: 'list.html', label: '闲置列表' },
       { key: 'match', href: 'match.html', label: '智能匹配' },
       { key: 'publish', href: 'publish.html', label: '发布闲置' },
-      { key: 'about', href: 'about.html', label: '关于' }
+      { key: 'about', href: 'about.html', label: '关于' },
+      { key: 'profile', href: 'profile.html', label: '我的' }
     ];
-    var xu_searchActive = xu_key === 'search' ? ' xu_pc_nav-icon--active' : '';
 
     return '' +
       '<div class="xu_pc_nav-inner">' +
-        '<a class="xu_pc_nav-brand" href="index.html" aria-label="校园物品互助平台首页">' +
-          '<span class="xu_pc_nav-logo"><i class="xu_icon xu_icon--md" aria-hidden="true">storefront</i></span>' +
-          '<span class="xu_pc_nav-name">校园物品互助平台<em class="xu_pc_nav-tag">模仿</em></span>' +
-        '</a>' +
+        '<div class="xu_pc_nav-main">' +
+          '<a class="xu_pc_nav-brand" href="index.html" aria-label="校园物品互助平台首页">' +
+            '<span class="xu_pc_nav-logo"><i class="xu_icon xu_icon--md" aria-hidden="true">storefront</i></span>' +
+            '<span class="xu_pc_nav-name">校园物品互助平台<em class="xu_pc_nav-tag">模仿</em></span>' +
+          '</a>' +
+          '<div class="xu_pc_nav-find">' +
+            '<form class="xu_pc_nav-search" id="xu_pc_search_form" action="search.html" method="get" role="search">' +
+              '<i class="xu_icon xu_icon--sm" aria-hidden="true">search</i>' +
+              '<input class="xu_pc_nav-search-input" id="xu_pc_search_input" type="search" name="kw" placeholder="搜教材、耳机、单车…" autocomplete="off" enterkeyhint="search">' +
+              '<button class="xu_pc_nav-search-btn" type="submit">搜索</button>' +
+            '</form>' +
+            '<div class="xu_pc_nav-hot">' + xu_pcHotHtml() + '</div>' +
+          '</div>' +
+          '<div class="xu_pc_nav-right">' +
+            '<a class="xu_pc_nav-publish" href="publish.html">' +
+              '<i class="xu_icon xu_icon--sm" aria-hidden="true">add_circle</i>发布闲置' +
+            '</a>' +
+            xu_pcUserHtml(xu_auth) +
+          '</div>' +
+        '</div>' +
         '<nav class="xu_pc_nav-links" aria-label="主导航">' +
           xu_links.map(function (xu_link) {
             var xu_active = xu_link.key === xu_key ? ' xu_pc_nav-link--active' : '';
             return '<a class="xu_pc_nav-link' + xu_active + '" data-xu-pc-nav="' + xu_link.key + '" href="' + xu_link.href + '">' + xu_link.label + '</a>';
           }).join('') +
         '</nav>' +
-        '<div class="xu_pc_nav-right">' +
-          '<a class="xu_pc_nav-icon' + xu_searchActive + '" href="search.html" aria-label="搜索物品">' +
-            '<i class="xu_icon" aria-hidden="true">search</i>' +
-          '</a>' +
-          xu_pcUserHtml(xu_auth) +
-        '</div>' +
       '</div>';
   }
 
@@ -153,6 +171,7 @@
     var xu_links = [
       { href: 'index.html', label: '首页' },
       { href: 'list.html', label: '列表' },
+      { href: 'search.html', label: '搜索' },
       { href: 'match.html', label: '匹配' },
       { href: 'publish.html', label: '发布' },
       { href: 'about.html', label: '关于' },
@@ -168,6 +187,67 @@
         '</nav>' +
         '<span class="xu_pc_footer-meta">徐梓轩 24001011020 · 2026 高级网页设计I</span>' +
       '</div>';
+  }
+
+  /**
+   * 绑定顶部搜索框（回车或点击按钮跳转搜索页）
+   */
+  function xu_pcBindSearch() {
+    var xu_form = xu_document.getElementById('xu_pc_search_form');
+    var xu_input = xu_document.getElementById('xu_pc_search_input');
+    if (!xu_form || !xu_input) {
+      return;
+    }
+    xu_form.addEventListener('submit', function (xu_event) {
+      xu_event.preventDefault();
+      var xu_keyword = String(xu_input.value || '').trim();
+      if (!xu_keyword) {
+        if (xu_window.xu_toast) {
+          xu_window.xu_toast('请输入搜索关键词', 'error');
+        }
+        xu_input.focus();
+        return;
+      }
+      xu_window.location.href = 'search.html?kw=' + encodeURIComponent(xu_keyword);
+    });
+  }
+
+  /**
+   * 注入右侧快捷入口（发布 / 客服 / 回顶）
+   */
+  function xu_pcMountDock() {
+    if (xu_document.querySelector('.xu_pc_dock')) {
+      return;
+    }
+    var xu_dock = xu_document.createElement('div');
+    xu_dock.className = 'xu_pc_dock';
+    xu_dock.setAttribute('aria-label', '快捷入口');
+    xu_dock.innerHTML = '' +
+      '<a class="xu_pc_dock-item" href="publish.html">' +
+        '<i class="xu_icon xu_icon--sm" aria-hidden="true">add_circle</i><span>发布</span>' +
+      '</a>' +
+      '<button class="xu_pc_dock-item" id="xu_pc_dock_service" type="button">' +
+        '<i class="xu_icon xu_icon--sm" aria-hidden="true">support_agent</i><span>客服</span>' +
+      '</button>' +
+      '<button class="xu_pc_dock-item" id="xu_pc_dock_top" type="button">' +
+        '<i class="xu_icon xu_icon--sm" aria-hidden="true">vertical_align_top</i><span>回顶</span>' +
+      '</button>';
+    xu_document.body.appendChild(xu_dock);
+
+    var xu_service = xu_document.getElementById('xu_pc_dock_service');
+    if (xu_service) {
+      xu_service.addEventListener('click', function () {
+        if (xu_window.xu_toast) {
+          xu_window.xu_toast('客服提示：请在“关于”页查看安全互助公约', 'info');
+        }
+      });
+    }
+    var xu_top = xu_document.getElementById('xu_pc_dock_top');
+    if (xu_top) {
+      xu_top.addEventListener('click', function () {
+        xu_window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
   }
 
   /**
@@ -203,14 +283,18 @@
     xu_document.body.classList.add('xu_pc_has-nav', 'xu_pc_page-' + xu_key);
 
     /**
-     * 同步 body 顶部内边距，避免固定导航遮挡内容
+     * 同步 body 顶部内边距与固定导航高度变量
      */
     function xu_pcSyncOffset() {
-      xu_document.body.style.paddingTop = xu_nav.offsetHeight + 'px';
+      var xu_height = xu_nav.offsetHeight;
+      xu_document.body.style.paddingTop = xu_height + 'px';
+      xu_document.documentElement.style.setProperty('--xu_pc_nav_h', xu_height + 'px');
     }
 
     xu_pcSyncOffset();
     xu_window.addEventListener('resize', xu_pcSyncOffset);
+    xu_pcBindSearch();
+    xu_pcMountDock();
     console.log('[xu_pc_nav] 顶部导航已注入，当前页：' + xu_key);
     xu_pcMountFooter();
   }

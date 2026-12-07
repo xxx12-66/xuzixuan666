@@ -90,6 +90,7 @@
 | imagePath | string | 图片路径 |
 | createdAt | string | 创建时间 |
 | favorited | boolean | 当前用户是否已收藏（登录后返回） |
+| favoriteCount | number | 该物品被收藏（想要）的人数，前端展示为「N 人想要」 |
 
 ## 一、鉴权
 
@@ -253,7 +254,8 @@ GET /api/items?page=1&size=2&categoryId=1&exchangeType=低价转让
         "status": "available",
         "imagePath": "/images/item-digital.svg",
         "createdAt": "2026-12-07T08:30:00.000Z",
-        "favorited": false
+        "favorited": false,
+        "favoriteCount": 3
       },
       {
         "id": 2,
@@ -275,7 +277,8 @@ GET /api/items?page=1&size=2&categoryId=1&exchangeType=低价转让
         "status": "available",
         "imagePath": "/images/item-digital.svg",
         "createdAt": "2026-12-07T04:30:00.000Z",
-        "favorited": false
+        "favorited": false,
+        "favoriteCount": 1
       }
     ],
     "page": 1,
@@ -332,7 +335,8 @@ GET /api/items/search?kw=键盘&page=1&size=10
         "status": "available",
         "imagePath": "/images/item-digital.svg",
         "createdAt": "2026-12-07T08:30:00.000Z",
-        "favorited": false
+        "favorited": false,
+        "favoriteCount": 3
       }
     ],
     "page": 1,
@@ -385,6 +389,7 @@ GET /api/items/1
     "imagePath": "/images/item-digital.svg",
     "createdAt": "2026-12-07T08:30:00.000Z",
     "favorited": false,
+    "favoriteCount": 3,
     "recommendations": [
       {
         "id": 2,

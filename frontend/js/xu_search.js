@@ -9,7 +9,7 @@
   var xu_state = {
     kw: '',
     page: 1,
-    size: 12,
+    size: 20,
     total: 0
   };
   var xu_loading = false;
@@ -55,6 +55,34 @@
   }
 
   /**
+   * 交易方式转闲鱼式文案
+   * @param {string} xu_type 交易方式
+   * @returns {string}
+   */
+  function xu_exchangeLabel(xu_type) {
+    if (xu_type === '赠送' || xu_type === '免费借用') {
+      return '免费送';
+    }
+    if (xu_type === '物物交换') {
+      return '可交换';
+    }
+    if (xu_type === '低价转让') {
+      return '低价转让';
+    }
+    return xu_type || '可交换';
+  }
+
+  /**
+   * 想要人数文案（0 显示新发布）
+   * @param {object} xu_item 物品对象
+   * @returns {string}
+   */
+  function xu_wantText(xu_item) {
+    var xu_count = Number(xu_item && xu_item.favoriteCount) || 0;
+    return xu_count > 0 ? xu_count + ' 人想要' : '新发布';
+  }
+
+  /**
    * 生成物品卡片
    * @param {object} xu_item 物品对象
    * @returns {string}
@@ -63,21 +91,21 @@
     var xu_image = xu_item.imagePath || xu_fallbackImage;
     return '' +
       '<a class="xu_list-card" href="detail.html?id=' + encodeURIComponent(xu_item.id) + '">' +
-        '<span class="xu_list-cover">' +
+        '<span class="xu_item-cover">' +
           '<img src="' + xu_escape(xu_image) + '" alt="' + xu_escape(xu_item.title) + '" loading="lazy" data-xu-fallback="1">' +
+          '<span class="xu_item-cover-tag">' + xu_escape(xu_item.conditionLevel || '成色未知') + '</span>' +
         '</span>' +
-        '<span class="xu_list-body">' +
-          '<span class="xu_list-item-title">' + xu_escape(xu_item.title) + '</span>' +
-          '<span class="xu_list-tags">' +
-            '<span class="xu_tag xu_tag--primary">' + xu_escape(xu_item.conditionLevel) + '</span>' +
-            '<span class="xu_tag">' + xu_escape(xu_item.exchangeType) + '</span>' +
-            '<span class="xu_tag xu_tag--outline">' + xu_escape(xu_item.categoryName) + '</span>' +
+        '<span class="xu_item-body">' +
+          '<span class="xu_item-title">' + xu_escape(xu_item.title) + '</span>' +
+          '<span class="xu_item-price">' + xu_escape(xu_exchangeLabel(xu_item.exchangeType)) + '</span>' +
+          '<span class="xu_item-sub">' +
+            '<span class="xu_item-cond">' + xu_escape(xu_item.conditionLevel || '') + '</span>' +
+            '<span class="xu_item-wants">' + xu_escape(xu_wantText(xu_item)) + '</span>' +
           '</span>' +
-          '<span class="xu_list-meta">' +
-            '<span><i class="xu_icon xu_icon--sm" aria-hidden="true">place</i>' + xu_escape(xu_item.location || '校内') + '</span>' +
-            '<span><i class="xu_icon xu_icon--sm" aria-hidden="true">near_me</i>' + xu_escape(xu_item.distanceKm) + 'km</span>' +
+          '<span class="xu_item-meta">' +
+            '<span class="xu_item-seller">' + xu_escape(xu_item.ownerNickname || '校园同学') + '</span>' +
+            '<span class="xu_item-place"><i class="xu_icon" aria-hidden="true">place</i>' + xu_escape(xu_item.location || '校内') + '</span>' +
           '</span>' +
-          '<span class="xu_list-time">' + xu_escape(xu_timeText(xu_item.createdAt)) + '</span>' +
         '</span>' +
       '</a>';
   }
