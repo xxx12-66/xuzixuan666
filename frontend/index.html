@@ -1,158 +1,869 @@
 <!DOCTYPE html>
-<!-- 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash -->
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffe600">
-  <meta name="description" content="校园物品互助平台 - 校园互助平台网站的模仿与制作 - 徐梓轩 24001011020">
-  <title>校园物品互助平台 | 首页 | 徐梓轩</title>
-  <link rel="stylesheet" href="css/xu_common.css">
-  <link rel="stylesheet" href="css/xu_index.css">
-  <link rel="stylesheet" href="css/xu_pc.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffe600">
+    <meta name="description" content="校园物品互助平台 - 校园互助平台网站的模仿与制作 - 徐梓轩 24001011020">
+    <title>校园物品互助平台 | 首页 | 徐梓轩</title>
+    <style>
+        /* ========== 全局样式重置 ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        ul, li { list-style: none; }
+        a { text-decoration: none; color: #333; }
+        body { background: #f6f6f6; min-width: 1200px; }
+
+        /* ========== 动画关键帧 ========== */
+        @keyframes xu_fade-up {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes xu_breathe {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50%      { opacity: .86; transform: scale(1.04); }
+        }
+
+        /* ========== 图片占位框 ========== */
+        .xu_ph {
+            background: #f2f3f5;
+            border: 1px dashed #ccc;
+            border-radius: 8px;
+            color: #b0b0b0;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* ========== 1. 顶部黄色头部 ========== */
+        .xu_header { background: #ffe600; padding: 18px 0 12px; }
+        .xu_header-inner {
+            width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: flex-start;
+            gap: 28px;
+        }
+        .xu_logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            line-height: 46px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .xu_logo img {
+            height: 46px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+        .xu_brand-text {
+            font-size: 19px;
+            font-weight: 800;
+            color: #111;
+            letter-spacing: .5px;
+            white-space: nowrap;
+        }
+        .xu_brand-tag {
+            font-size: 11px;
+            font-weight: 700;
+            color: #ffe600;
+            background: #111;
+            border-radius: 6px;
+            padding: 2px 6px;
+            line-height: 1.5;
+            align-self: center;
+        }
+        .xu_search-wrap { flex: 1; min-width: 0; }
+        .xu_search-box {
+            display: flex;
+            height: 44px;
+            background: #fff;
+            border: 2px solid #111;
+            border-radius: 22px;
+            padding: 0 4px;
+            align-items: center;
+            transition: box-shadow .25s;
+        }
+        .xu_search-box:focus-within { box-shadow: 0 4px 14px rgba(0, 0, 0, .15); }
+        .xu_search-ico { width: 18px; height: 18px; margin-left: 18px; object-fit: contain; flex-shrink: 0; }
+        .xu_search-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 0 12px 0 8px;
+            font-size: 14px;
+            background: transparent;
+        }
+        .xu_search-btn {
+            width: 86px;
+            height: 36px;
+            background: #ffe600;
+            border: none;
+            border-radius: 20px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background .2s;
+        }
+        .xu_search-btn:hover { background: #ffd900; }
+        .xu_search-btn img { width: 14px; height: 14px; vertical-align: -2px; margin-right: 3px; }
+        .xu_hot-word {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 20px;
+            font-size: 12.5px;
+            padding-left: 4px;
+            align-items: center;
+        }
+        .xu_hot-word a { color: #333; transition: color .2s; }
+        .xu_hot-word a:hover { color: #111; text-decoration: underline; }
+        .xu_tosearch {
+            margin-left: auto;
+            font-size: 12.5px;
+            color: #8a6d00;
+            font-weight: 700;
+            padding: 2px 10px;
+            border: 1px solid rgba(0, 0, 0, .15);
+            border-radius: 12px;
+            transition: background .2s, color .2s;
+        }
+        .xu_tosearch:hover { background: #fff3b0; color: #111; text-decoration: none; }
+        .xu_header-right { display: flex; gap: 14px; line-height: 44px; align-items: center; flex-shrink: 0; }
+        .xu_hr-nick {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: #111;
+            max-width: 120px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .xu_hr-link { font-size: 14.5px; color: #111; font-weight: 500; transition: color .2s; }
+        .xu_hr-link:hover { color: #b35f00; }
+        .xu_hr-link--primary {
+            background: #fff;
+            border-radius: 16px;
+            padding: 0 14px;
+            line-height: 30px;
+            font-weight: 700;
+        }
+        .xu_hr-link--dark {
+            background: #111;
+            color: #ffe600;
+            border-radius: 16px;
+            padding: 0 14px;
+            line-height: 30px;
+            font-weight: 700;
+        }
+
+        /* ========== 2. 全站导航行 ========== */
+        .xu_site-nav {
+            background: #fff;
+            border-top: 1px solid rgba(0, 0, 0, .06);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .04);
+        }
+        .xu_site-nav-inner {
+            width: 1200px;
+            margin: 0 auto;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .xu_site-nav-link {
+            font-size: 14px;
+            color: #333;
+            padding: 6px 14px;
+            border-radius: 16px;
+            transition: background .2s, color .2s;
+        }
+        .xu_site-nav-link:hover { background: #fff7cc; color: #111; }
+        .xu_site-nav-link--active { background: #ffe600; color: #111; font-weight: 700; }
+
+        /* ========== 白色圆角大面板 ========== */
+        .xu_panel {
+            width: 1200px;
+            margin: 16px auto;
+            background: #fff;
+            border-radius: 18px;
+            padding: 22px;
+            animation: xu_fade-up .5s ease both;
+        }
+        .xu_feed-panel { animation-delay: .1s; }
+
+        /* ========== 3. 左侧垂直分类菜单栏 ========== */
+        .xu_top-panel { display: flex; gap: 18px; align-items: flex-start; }
+        .xu_left-cate {
+            width: 268px;
+            flex-shrink: 0;
+            background: #f7f8fa;
+            border-radius: 16px;
+            padding: 8px 18px;
+            height: 360px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .xu_cate-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex: 1;
+            padding: 0 10px;
+            font-size: 16.5px;
+            line-height: 1.4;
+            border-radius: 10px;
+            cursor: pointer;
+            color: #111;
+            transition: background .2s;
+        }
+        .xu_cate-name { white-space: nowrap; font-weight: 500; }
+        .xu_cate-sep { color: #666; margin: 0 11px; font-weight: 400; }
+        .xu_cate-item:hover { background: #fff9d6; }
+        .xu_cate-item.xu_is-active { background: #ffe600; font-weight: 700; }
+        .xu_cate-ico { width: 24px; height: 24px; object-fit: contain; flex-shrink: 0; }
+
+        /* ========== 4. 运营 Banner + 彩色推荐卡片组 ========== */
+        .xu_main { flex: 1; min-width: 0; }
+        .xu_banner-row { display: flex; gap: 14px; }
+        .xu_big-banner {
+            width: 300px;
+            height: 360px;
+            border-radius: 16px;
+            overflow: hidden;
+            flex-shrink: 0;
+            cursor: pointer;
+            background: #ff7722;
+        }
+        .xu_big-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            animation: xu_breathe 3.6s ease-in-out infinite;
+        }
+
+        .xu_right-card-group {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 14px;
+        }
+        .xu_theme-card {
+            border-radius: 16px;
+            padding: 12px;
+            display: flex;
+            gap: 10px;
+            cursor: pointer;
+            transition: transform .2s, box-shadow .2s;
+        }
+        .xu_theme-card:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0, 0, 0, .08); }
+        .xu_theme-left {
+            width: 92px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .xu_theme-head { display: flex; align-items: center; gap: 6px; }
+        .xu_theme-head h4 { font-size: 16px; color: #111; white-space: nowrap; }
+        .xu_theme-head .xu_arr {
+            display: inline-flex;
+            width: 17px;
+            height: 17px;
+            background: #222;
+            color: #fff;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            flex-shrink: 0;
+        }
+        .xu_theme-sub { font-size: 12px; color: #555; margin-top: 4px; }
+        .xu_theme-illus {
+            width: 84px;
+            height: 84px;
+            background: rgba(255, 255, 255, .5);
+            border-color: rgba(0, 0, 0, .12);
+            color: #999;
+        }
+        img.xu_theme-illus { object-fit: cover; border-radius: 8px; }
+        .xu_theme-inner {
+            flex: 1;
+            min-width: 0;
+            background: rgba(255, 255, 255, .45);
+            border-radius: 14px;
+            padding: 10px;
+            display: flex;
+            gap: 10px;
+        }
+        .xu_mini-goods { flex: 1; min-width: 0; text-align: center; }
+        .xu_mini-goods .xu_ph, .xu_mini-goods img {
+            width: 100%;
+            height: 95px;
+            border-radius: 10px;
+            background: #fff;
+            border-color: #ececec;
+        }
+        .xu_mini-goods img { object-fit: cover; display: block; }
+        .xu_mini-goods p { color: #ff4400; font-weight: 800; margin-top: 6px; font-size: 15px; }
+        .xu_card-yellow { background: #fff064; }
+        .xu_card-blue   { background: #c2e9ff; }
+        .xu_card-green  { background: #c9f7d9; }
+        .xu_card-pink   { background: #ffd3ec; }
+
+        /* ========== 5. 横向标签筛选栏 ========== */
+        .xu_tag-bar {
+            display: flex;
+            gap: 9px;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            margin-bottom: 18px;
+            padding-bottom: 2px;
+        }
+        .xu_tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 17px;
+            border-radius: 21px;
+            background: #fff;
+            border: 1px solid #ececec;
+            font-size: 14px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            cursor: pointer;
+            color: #333;
+            transition: border-color .2s, background .2s, color .2s;
+        }
+        .xu_tag:hover { border-color: #ffe600; }
+        .xu_tag.xu_is-active { background: #ffe600; border-color: #ffe600; font-weight: 700; color: #111; }
+        .xu_tag-logo {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        /* ========== 6. 商品卡片信息流：一行 5 张 ========== */
+        .xu_goods-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+        .xu_goods-card {
+            display: block;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: transform .2s;
+        }
+        .xu_goods-card:hover { transform: translateY(-3px); }
+        .xu_goods-card .xu_ph, .xu_goods-card img {
+            width: 100%;
+            height: 168px;
+            border-radius: 12px;
+        }
+        .xu_goods-card img { object-fit: cover; display: block; }
+        .xu_goods-info { padding: 9px 2px 12px; }
+        .xu_goods-title {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #333;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 40px;
+        }
+        .xu_fp {
+            display: inline-block;
+            color: #ff4400;
+            font-size: 12.5px;
+            line-height: 18px;
+            margin-right: 5px;
+            font-weight: 700;
+            vertical-align: middle;
+        }
+        .xu_goods-cond { margin-top: 4px; font-size: 12px; color: #999; }
+        .xu_goods-cond i { font-style: normal; color: #ddd; margin: 0 7px; }
+        .xu_price-row { display: flex; align-items: baseline; gap: 7px; margin-top: 6px; }
+        .xu_price { color: #f40; font-weight: 800; font-size: 20px; }
+        .xu_price .xu_unit { font-size: 13px; font-weight: 700; }
+        .xu_orig { font-size: 12px; color: #aaa; text-decoration: line-through; }
+        .xu_want { font-size: 12px; color: #999; margin-left: auto; }
+        .xu_svc {
+            display: inline-block;
+            margin-top: 6px;
+            font-size: 11px;
+            color: #ff6600;
+            border: 1px solid rgba(255, 102, 0, .45);
+            border-radius: 4px;
+            padding: 0 5px;
+            line-height: 18px;
+        }
+        .xu_disc {
+            display: inline-block;
+            margin-top: 6px;
+            font-size: 11px;
+            color: #ff4400;
+            background: #fff1ea;
+            border-radius: 4px;
+            padding: 0 5px;
+            line-height: 18px;
+        }
+        .xu_seller-row { display: flex; align-items: center; gap: 5px; margin-top: 8px; }
+        .xu_zan { font-size: 11px; color: #ff9500; font-weight: 700; }
+        .xu_sname { font-size: 12px; color: #999; }
+        .xu_credit { font-size: 11.5px; color: #999; margin-left: 8px; }
+        .xu_empty-tip {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 0;
+            color: #999;
+            font-size: 14px;
+            background: #fafafa;
+            border-radius: 12px;
+        }
+
+        /* ========== 7. 右侧悬浮工具栏 ========== */
+        .xu_float-tool {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #fff;
+            border-radius: 26px;
+            box-shadow: 0 2px 14px rgba(0, 0, 0, .1);
+            padding: 12px 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            z-index: 99;
+        }
+        .xu_tool-btn {
+            display: block;
+            width: 68px;
+            padding: 9px 0 7px;
+            text-align: center;
+            font-size: 12px;
+            color: #444;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: background .2s;
+        }
+        .xu_tool-btn:hover { background: #fffbe0; }
+        .xu_tool-btn img.xu_ico {
+            width: 22px;
+            height: 22px;
+            display: block;
+            margin: 0 auto 3px;
+            object-fit: contain;
+        }
+
+        /* ========== 8. 页脚 ========== */
+        .xu_footer { text-align: center; padding: 20px 0 30px; color: #999; font-size: 12.5px; }
+        .xu_footer-copy { color: #666; font-size: 13px; font-weight: 600; }
+        .xu_footer-note { margin-top: 6px; }
+        .xu_footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+        .xu_footer-links a { color: #8a8a8a; transition: color .2s; }
+        .xu_footer-links a:hover { color: #111; text-decoration: underline; }
+    </style>
 </head>
 <body>
-  <div class="xu_app xu_app--canvas">
-    <main class="xu_page xu_page--home">
-      <!-- ========== 面板一：左侧分类 + Banner + 2×2 主题推荐 ========== -->
-      <section class="xu_panel xu_panel--top" aria-label="分类与主题推荐">
-        <div class="xu_left-cate" id="xu_cate_list" role="list" aria-label="商品分类"></div>
-
-        <div class="xu_top-main">
-          <div class="xu_banner-row">
-            <div class="xu_big-banner" id="xu_big_banner" aria-label="校园闲置好物">
-              <canvas id="xu_banner_canvas" class="xu_banner-canvas" aria-hidden="true"></canvas>
-              <div class="xu_banner-copy">
-                <span class="xu_banner-badge">校园闲置</span>
-                <h2 class="xu_banner-title">校园闲置好物</h2>
-                <p class="xu_banner-sub">教材 · 数码 · 宿舍 · 免费互助</p>
-              </div>
+    <!-- ========== 1. 顶部头部：Logo（模仿对象标识）+ 搜索 + 热词 + 登录信息 ========== -->
+    <header class="xu_header">
+        <div class="xu_header-inner">
+            <div class="xu_logo" id="xu_logo">
+                <img src="/images/img/20.png" alt="闲鱼（模仿对象）标识">
+                <span class="xu_brand-text">校园物品互助平台</span>
+                <span class="xu_brand-tag">模仿</span>
             </div>
-
-            <div class="xu_theme-group" id="xu_theme_group" aria-label="主题推荐">
-              <div class="xu_theme-card xu_theme-card--yellow" data-xu-theme="free" role="button" tabindex="0" aria-label="筛选免费互助">
-                <span class="xu_theme-left">
-                  <span class="xu_theme-text">
-                    <span class="xu_theme-head"><span class="xu_theme-name">免费互助</span><span class="xu_theme-arr">➜</span></span>
-                    <span class="xu_theme-sub">举手之劳帮同学</span>
-                    <span class="xu_theme-way">免费送 · 免费借用</span>
-                  </span>
-                  <span class="xu_theme-illus"><i class="xu_icon xu_icon--xl" aria-hidden="true">volunteer_activism</i></span>
-                </span>
-                <span class="xu_theme-inner">
-                  <span class="xu_mini-goods"><img class="xu_mini-img" src="/images/item-clothes.svg" alt="" loading="lazy"><span class="xu_mini-price">免费送</span></span>
-                  <span class="xu_mini-goods"><img class="xu_mini-img" src="/images/item-other.svg" alt="" loading="lazy"><span class="xu_mini-price">免费借用</span></span>
-                </span>
-              </div>
-
-              <div class="xu_theme-card xu_theme-card--blue" data-xu-theme="digital" role="button" tabindex="0" aria-label="筛选数码好物">
-                <span class="xu_theme-left">
-                  <span class="xu_theme-text">
-                    <span class="xu_theme-head"><span class="xu_theme-name">数码好物</span><span class="xu_theme-arr">➜</span></span>
-                    <span class="xu_theme-sub">热门装备省心入</span>
-                    <span class="xu_theme-way">低价转让 · 可交换</span>
-                  </span>
-                  <span class="xu_theme-illus"><i class="xu_icon xu_icon--xl" aria-hidden="true">devices</i></span>
-                </span>
-                <span class="xu_theme-inner">
-                  <span class="xu_mini-goods"><img class="xu_mini-img" src="/images/item-digital.svg" alt="" loading="lazy"><span class="xu_mini-price">面议</span></span>
-                  <span class="xu_mini-goods"><img class="xu_mini-img" src="/images/item-digital.svg" alt="" loading="lazy"><span class="xu_mini-price">可交换</span></span>
-                </span>
-              </div>
-
-              <div class="xu_theme-card xu_theme-card--green" data-xu-theme="book" role="button" tabindex="0" aria-label="筛选教材低价淘">
-                <span class="xu_theme-left">
-                  <span class="xu_theme-text">
-                    <span class="xu_theme-head"><span class="xu_theme-name">教材低价淘</span><span class="xu_theme-arr">➜</span></span>
-                    <span class="xu_theme-sub">学长笔记半价收</span>
-                    <span class="xu_theme-way">低价转让 · 可交换</span>
-                  </span>
-                  <span class="xu_theme-illus"><i class="xu_icon xu_icon--xl" aria-hidden="true">menu_book</i></span>
-                </span>
-                <span class="xu_theme-inner">
-                  <span class="xu_mini-goods"><img class="xu_mini-img" src="/images/item-book.svg" alt="" loading="lazy"><span class="xu_mini-price">面议</span></span>
-                  <span class="xu_mini-goods"><img class="xu_mini-img" src="/images/item-book.svg" alt="" loading="lazy"><span class="xu_mini-price">可交换</span></span>
-                </span>
-              </div>
-
-              <div class="xu_theme-card xu_theme-card--pink" data-xu-theme="life" role="button" tabindex="0" aria-label="筛选宿舍生活">
-                <span class="xu_theme-left">
-                  <span class="xu_theme-text">
-                    <span class="xu_theme-head"><span class="xu_theme-name">宿舍生活</span><span class="xu_theme-arr">➜</span></span>
-                    <span class="xu_theme-sub">台灯收纳不浪费</span>
-                    <span class="xu_theme-way">免费借用 · 低价转让</span>
-                  </span>
-                  <span class="xu_theme-illus"><i class="xu_icon xu_icon--xl" aria-hidden="true">chair</i></span>
-                </span>
-                <span class="xu_theme-inner">
-                  <span class="xu_mini-goods"><img class="xu_mini-img" src="/images/item-life.svg" alt="" loading="lazy"><span class="xu_mini-price">免费借用</span></span>
-                  <span class="xu_mini-goods"><img class="xu_mini-img" src="/images/item-life.svg" alt="" loading="lazy"><span class="xu_mini-price">面议</span></span>
-                </span>
-              </div>
+            <div class="xu_search-wrap">
+                <div class="xu_search-box">
+                    <img class="xu_search-ico" src="/images/img/11.png" alt="">
+                    <input class="xu_search-input" id="xu_searchInput" placeholder="教材、耳机、单车…">
+                    <button class="xu_search-btn" id="xu_searchBtn"><img src="/images/img/11.png" alt="">搜索</button>
+                </div>
+                <div class="xu_hot-word" id="xu_hotWord">
+                    <a href="#">笔记本电脑</a>
+                    <a href="#">电动车</a>
+                    <a href="#">电动车挡风被</a>
+                    <a href="#">苹果手机壳</a>
+                    <a href="#">手机支架</a>
+                    <a href="#">苹果17</a>
+                    <a href="#">运动裤</a>
+                    <a href="#">牛仔裤</a>
+                    <a href="#">半身裙</a>
+                    <a href="#">乐福鞋</a>
+                    <a class="xu_tosearch" id="xu_toSearch" href="search.html">去搜索页</a>
+                </div>
             </div>
-          </div>
+            <div class="xu_header-right" id="xu_headerRight">
+                <a class="xu_hr-link" href="login.html">登录</a>
+                <a class="xu_hr-link xu_hr-link--primary" href="register.html">注册</a>
+            </div>
         </div>
-      </section>
+    </header>
 
-      <!-- ========== 面板二：标签栏 + 5 列商品信息流 ========== -->
-      <section class="xu_panel xu_panel--feed" aria-label="猜你喜欢">
-        <div class="xu_feed_tabs" id="xu_feed_tabs" role="tablist" aria-label="物品筛选">
-          <button class="xu_feed-tag xu_feed-tag--active" type="button" role="tab" aria-selected="true" data-xu-tag="guess">猜你喜欢</button>
-          <button class="xu_feed-tag" type="button" role="tab" aria-selected="false" data-xu-tag="free">免费送</button>
-          <button class="xu_feed-tag" type="button" role="tab" aria-selected="false" data-xu-tag="swap">可交换</button>
-          <button class="xu_feed-tag" type="button" role="tab" aria-selected="false" data-xu-tag="cheap">低价转让</button>
-          <button class="xu_feed-tag" type="button" role="tab" aria-selected="false" data-xu-tag="cat:数码">数码</button>
-          <button class="xu_feed-tag" type="button" role="tab" aria-selected="false" data-xu-tag="cat:书籍">书籍</button>
-          <button class="xu_feed-tag" type="button" role="tab" aria-selected="false" data-xu-tag="cat:衣物">衣物</button>
-          <button class="xu_feed-tag" type="button" role="tab" aria-selected="false" data-xu-tag="cat:生活用品">生活用品</button>
-          <button class="xu_feed-tag" type="button" role="tab" aria-selected="false" data-xu-tag="cat:运动户外">运动户外</button>
-          <button class="xu_feed-tag" type="button" role="tab" aria-selected="false" data-xu-tag="cat:其他">其他</button>
-          <button class="xu_feed-tag" type="button" role="tab" aria-selected="false" data-xu-tag="new">新发布</button>
-          <button class="xu_feed-tag" type="button" role="tab" aria-selected="false" data-xu-tag="near">附近</button>
+    <!-- ========== 2. 全站导航行（当前页高亮） ========== -->
+    <nav class="xu_site-nav" aria-label="全站导航">
+        <div class="xu_site-nav-inner">
+            <a class="xu_site-nav-link xu_site-nav-link--active" href="index.html">首页</a>
+            <a class="xu_site-nav-link" href="list.html">闲置列表</a>
+            <a class="xu_site-nav-link" href="match.html">智能匹配</a>
+            <a class="xu_site-nav-link" href="publish.html">发布闲置</a>
+            <a class="xu_site-nav-link" href="about.html">关于</a>
+            <a class="xu_site-nav-link" href="profile.html">我的</a>
+            <a class="xu_site-nav-link" href="admin/index.html">管理端</a>
         </div>
+    </nav>
 
-        <div class="xu_goods-grid" id="xu_goods_grid" aria-live="polite"></div>
-        <div class="xu_goods-empty xu_hide" id="xu_goods_empty" role="status">正在加载闲置物品…</div>
-      </section>
+    <!-- ========== 白色大面板 1：分类 + Banner + 彩卡 ========== -->
+    <div class="xu_panel xu_top-panel">
+        <!-- 3. 左侧分类菜单 -->
+        <div class="xu_left-cate" id="xu_cateList"></div>
 
-      <!-- ========== 右侧固定悬浮工具栏 ========== -->
-      <aside class="xu_float-tool" aria-label="快捷工具栏">
-        <a class="xu_float-btn" href="publish.html">
-          <i class="xu_icon xu_icon--md" aria-hidden="true">add_circle</i><span>发闲置</span>
-        </a>
-        <a class="xu_float-btn" id="xu_float_msg" href="login.html">
-          <i class="xu_icon xu_icon--md" aria-hidden="true">chat_bubble</i><span>消息</span>
-        </a>
-        <a class="xu_float-btn" href="about.html">
-          <i class="xu_icon xu_icon--md" aria-hidden="true">support_agent</i><span>客服</span>
-        </a>
-        <button class="xu_float-btn" id="xu_float_top" type="button">
-          <i class="xu_icon xu_icon--md" aria-hidden="true">vertical_align_top</i><span>回顶</span>
-        </button>
-      </aside>
+        <div class="xu_main">
+            <!-- 4. Banner + 彩色推荐卡片组 -->
+            <div class="xu_banner-row">
+                <div class="xu_big-banner" id="xu_bigBanner">
+                    <img src="/images/img/xianyu.png" alt="校园闲置好物">
+                </div>
+                <div class="xu_right-card-group" id="xu_themeCards"></div>
+            </div>
+        </div>
+    </div>
 
-      <!-- ========== 页脚 ========== -->
-      <footer class="xu_home_footer">
-        <p class="xu_home_footer-copy">© 2026 徐梓轩 · 校园物品互助平台 · 三级项目</p>
-        <p class="xu_home_footer-meta">项目类别：模仿 · 姓名：徐梓轩 · 学号：24001011020 · 大模型：DeepSeek-V4.1-Flash</p>
-        <nav class="xu_home_footer-links" aria-label="全站页面入口">
-          <a href="index.html">首页</a>
-          <a href="list.html">闲置列表</a>
-          <a href="search.html">搜索</a>
-          <a href="publish.html">发布闲置</a>
-          <a href="match.html">智能匹配</a>
-          <a href="login.html">登录</a>
-          <a href="register.html">注册</a>
-          <a href="profile.html">我的</a>
-          <a href="about.html">关于与公约</a>
-          <a href="database.html">数据库连接</a>
+    <!-- ========== 白色大面板 2：标签栏 + 商品信息流 ========== -->
+    <div class="xu_panel xu_feed-panel">
+        <!-- 5. 标签筛选栏 -->
+        <div class="xu_tag-bar" id="xu_tagBar"></div>
+        <!-- 6. 商品信息流 -->
+        <div class="xu_goods-grid" id="xu_goodsGrid"></div>
+    </div>
+
+    <!-- ========== 7. 右侧悬浮工具栏 ========== -->
+    <aside class="xu_float-tool" aria-label="快捷工具栏">
+        <a class="xu_tool-btn" href="publish.html"><img class="xu_ico" src="/images/img/14.png" alt="">发闲置</a>
+        <a class="xu_tool-btn" href="profile.html"><img class="xu_ico" src="/images/img/15.png" alt="">消息</a>
+        <a class="xu_tool-btn" href="about.html"><img class="xu_ico" src="/images/img/16.png" alt="">APP</a>
+        <a class="xu_tool-btn" href="about.html"><img class="xu_ico" src="/images/img/17.png" alt="">反馈</a>
+        <a class="xu_tool-btn" href="about.html"><img class="xu_ico" src="/images/img/18.png" alt="">客服</a>
+    </aside>
+
+    <!-- ========== 8. 页脚 ========== -->
+    <footer class="xu_footer">
+        <p class="xu_footer-copy">徐梓轩 24001011020 · 项目类别：模仿 · 2026 高级网页设计I</p>
+        <p class="xu_footer-note">© 2026 校园物品互助平台 · 界面参考闲鱼首页 · 三级项目</p>
+        <nav class="xu_footer-links" aria-label="页脚页面入口">
+            <a href="index.html">首页</a>
+            <a href="list.html">闲置列表</a>
+            <a href="search.html">搜索</a>
+            <a href="detail.html?id=1">物品详情</a>
+            <a href="publish.html">发布闲置</a>
+            <a href="match.html">智能匹配</a>
+            <a href="profile.html">我的</a>
+            <a href="about.html">关于与公约</a>
+            <a href="database.html">数据库连接</a>
+            <a href="admin/index.html">管理端</a>
         </nav>
-      </footer>
-    </main>
-  </div>
+    </footer>
 
-  <script src="js/xu_common.js"></script>
-  <script src="js/xu_index.js"></script>
-  <script src="js/xu_pc_nav.js"></script>
+<script>
+/* ================= 本地图片说明 =================
+   全部使用本地图片（frontend/images/img 下）：
+     - 分类图标    /images/img/1.png ~ 10.png
+     - 标签栏 Logo /images/img/19.png
+     - 品牌 Logo   /images/img/20.png（闲鱼 Logo，仅作“模仿对象”标识）
+     - 搜索图标    /images/img/11.png
+     - 悬浮工具栏  /images/img/14.png ~ 18.png
+     - 彩卡插画    /images/img/tubiao/1.png ~ 4.png
+     - 彩卡商品    /images/img/goods/1.png ~ 8.png
+     - 商品图      /images/img/goods/9.png ~ 13.png
+============================================= */
+
+// 分类（cats = 该行点击后实际筛选的商品分类）
+var xu_cats = [
+    { key: 'c1',  img: '/images/img/1.png',  name: ['手机', '数码', '电脑'],   cats: ['digital'] },
+    { key: 'c2',  img: '/images/img/2.png',  name: ['服饰', '箱包', '运动'],   cats: ['clothing', 'sports'] },
+    { key: 'c3',  img: '/images/img/3.png',  name: ['技能', '卡券', '潮玩'],   cats: ['skill'] },
+    { key: 'c4',  img: '/images/img/4.png',  name: ['母婴', '美妆', '个护'],   cats: ['beauty'] },
+    { key: 'c5',  img: '/images/img/5.png',  name: ['家具', '家电', '家装'],   cats: ['appliance'] },
+    { key: 'c6',  img: '/images/img/6.png',  name: ['文玩', '珠宝', '礼品'],   cats: ['free'] },
+    { key: 'c7',  img: '/images/img/7.png',  name: ['食品', '宠物', '花卉'],   cats: ['food'] },
+    { key: 'c8',  img: '/images/img/8.png',  name: ['图书', '游戏', '音像'],   cats: ['book', 'textbook', 'stationery'] },
+    { key: 'c9',  img: '/images/img/9.png',  name: ['汽车', '电动车', '租房'], cats: ['bike'] },
+    { key: 'c10', img: '/images/img/10.png', name: ['五金', '设备', '农牧'],   cats: ['hardware'] }
+];
+
+// 标签（筛选栏，第一个为默认全部）
+var xu_tags = ['猜你喜欢', '个人闲置', 'BJD娃娃', '垂钓', '吉他乐器', '台球', '摄影摄像', '钱币收藏', '女装穿搭', '居家好物', '大牌美妆', '机车'];
+
+/* 商品池：free=包邮标  want=人想要数  cond=成色|规格副标题  orig=划线原价
+   service=服务标签  seller=卖家名  zan=赞标
+   img: 本地图片路径，空字符串显示占位框 */
+var xu_goods = [
+    { title: '开店商用 五香老卤调味料 四川卤味卤肉料包卤醇臻猪...', price: 14, want: 32, free: true, service: '描述不符包邮退', seller: '淘**销', credit: '卖家信用极好', cat: 'food', tag: '个人闲置', img: '/images/img/goods/9.png' },
+    { title: '【全新未拆】适用小米 SU7车载香薰替换芯家苛香氛...', price: 24, want: 1, free: true, service: '描述不符包邮退', seller: '米**店', credit: '卖家信用极好', cat: 'digital', tag: '居家好物', img: '/images/img/goods/10.png' },
+    { title: '【低价出售】加厚加强版人字梯家用折叠伸缩升降室内...', price: 88, want: 24, free: true, seller: '梯**店', credit: '卖家信用极好', cat: 'appliance', tag: '个人闲置', img: '/images/img/goods/11.png' },
+    { title: '茶道六君子配件茶勺茶夹茶叶夹三件茶具工夫茶零...', price: 25, want: 22, free: true, service: '描述不符包邮退', seller: '掌**厂', credit: '卖家信用极好', cat: 'free', tag: '居家好物', img: '/images/img/goods/12.png' },
+    { title: '全新正品Luspeed排球网架 便携式设计，高度可调0...', price: 151, want: 18, free: true, service: '描述不符包邮退', seller: '体**店', credit: '卖家信用极好', cat: 'sports', tag: '个人闲置', img: '/images/img/goods/13.png' },
+    { title: '海钓失手绳316不锈钢 船钓失手绳 船竿护竿绳 全新包邮 4mm粗2米长 弹性非常好 绝对结实耐用', price: 35, want: 73, free: true, seller: '新***乐', cat: 'sports', tag: '垂钓', img: '/images/img/goods/13.png' },
+    { title: '全新3T自行车贴纸公路车轮组贴纸碳刀圈贴纸包邮 适用于60mm框高轮组', price: 35, orig: '¥45', free: true, seller: '君***备', cat: 'bike', tag: '机车', img: '/images/img/goods/10.png' },
+    { title: '跆拳道卷垫 格斗卷垫 搏击卷垫 健身房卷垫 柔道卷垫 摔跤卷垫 各种厚度 各种尺寸，欢迎咨询', price: 90, seller: '全***地', credit: '卖家信用极好', cat: 'sports', tag: '台球', img: '/images/img/goods/12.png' },
+    { title: '二保焊焊丝全新没用过的 感兴趣的话点“我想要”和我私聊吧～', price: 160, want: 9, seller: '渔***活', cat: 'hardware', tag: '居家好物', img: '/images/img/goods/9.png' },
+    { title: '1-1337418-0 品牌：TE Connectivity(泰科电子) 射频/同轴连接器，N型同轴，直型法兰安装', price: 135, orig: '¥168', seller: '好***件', credit: '卖家信用极好', cat: 'digital', tag: '摄影摄像', img: '/images/img/goods/10.png' },
+    { title: '打气筒！给孩子打了两回气球，一直闲置！最好自提！感兴趣的话点“我想要”和我私聊吧～', price: 10, want: 8, seller: '手***肢', credit: '卖家信用极好', cat: 'bike', tag: '机车', img: '/images/img/goods/11.png' },
+    { title: '最后5件，中古风桌面摆画新款装饰画电视柜摆件高级客厅卧室床头 30×30黑色铝合框', price: '16.80', want: 27, seller: '家***馆', cat: 'appliance', tag: '居家好物', img: '/images/img/goods/12.png' },
+    { title: '【狂欢价】手动榨汁机摆摊商用挤压器橙汁专用压榨器手压鲜榨神器', price: '123.84', disc: '购入价4.8折', seller: '韩***杨', credit: '卖家信用极好', cat: 'appliance', tag: '居家好物', img: '/images/img/goods/13.png' }
+];
+
+/* 彩色推荐卡片：mini 为固定展示的两个商品位 */
+var xu_themes = [
+    { color: 'xu_card-yellow', title: '衣橱捡漏', sub: '时尚美衣低价淘', cat: 'clothing', illus: '/images/img/tubiao/1.png', mini: [{ img: '/images/img/goods/1.png', price: 270 },   { img: '/images/img/goods/2.png', price: 248 }] },
+    { color: 'xu_card-blue',   title: '手机数码', sub: '热门装备省心入', cat: 'digital',  illus: '/images/img/tubiao/2.png', mini: [{ img: '/images/img/goods/3.png', price: '14.30' }, { img: '/images/img/goods/4.png', price: 3148 }] },
+    { color: 'xu_card-green',  title: '二次元',   sub: '烫门新品随手入', cat: 'free',     illus: '/images/img/tubiao/3.png', mini: [{ img: '/images/img/goods/5.png', price: 700 },    { img: '/images/img/goods/6.png', price: 1 }] },
+    { color: 'xu_card-pink',   title: '省钱卡券', sub: '吃喝玩乐放心购', cat: 'skill',    illus: '/images/img/tubiao/4.png', mini: [{ img: '/images/img/goods/7.png', price: 2 },      { img: '/images/img/goods/8.png', price: '0.01' }] }
+];
+
+/* ================= 状态 ================= */
+var xu_state = { catKey: null, directCat: null, tag: '猜你喜欢', kw: '' };
+
+/* ================= 渲染 ================= */
+
+// 图片或占位框（fb = 加载失败时的本地兜底图）
+function xu_imgOrPh(xu_src, xu_cls, xu_fb) {
+    if (xu_src) {
+        var xu_err = xu_fb ? ' onerror="this.onerror=null;this.src=\'' + xu_fb + '\'"' : '';
+        return '<img src="' + xu_src + '" alt="" class="' + (xu_cls || '') + '" loading="lazy"' + xu_err + '>';
+    }
+    return '<div class="xu_ph ' + (xu_cls || '') + '">图片位置</div>';
+}
+
+// 左侧分类
+function xu_renderCats() {
+    var xu_html = '';
+    xu_cats.forEach(function (xu_c) {
+        xu_html += '<div class="xu_cate-item' + (xu_state.catKey === xu_c.key ? ' xu_is-active' : '') + '" data-xu-key="' + xu_c.key + '">'
+                 +    '<img class="xu_cate-ico" src="' + xu_c.img + '" alt="">'
+                 +    '<span class="xu_cate-name">' + xu_c.name.join('<span class="xu_cate-sep">/</span>') + '</span>'
+                 +  '</div>';
+    });
+    document.getElementById('xu_cateList').innerHTML = xu_html;
+}
+
+// 彩色主题卡片：插画位 + 该分类前 2 个商品预览
+function xu_renderThemes() {
+    var xu_html = '';
+    xu_themes.forEach(function (xu_t) {
+        xu_html += '<div class="xu_theme-card ' + xu_t.color + '" data-xu-cat="' + xu_t.cat + '">'
+                 +    '<div class="xu_theme-left">'
+                 +      '<div>'
+                 +        '<div class="xu_theme-head"><h4>' + xu_t.title + '</h4><span class="xu_arr">➜</span></div>'
+                 +        '<div class="xu_theme-sub">' + xu_t.sub + '</div>'
+                 +      '</div>'
+                 +      xu_imgOrPh(xu_t.illus, 'xu_theme-illus', xu_t.illus)
+                 +    '</div>'
+                 +    '<div class="xu_theme-inner">';
+        xu_t.mini.forEach(function (xu_m) {
+            xu_html += '<div class="xu_mini-goods">' + xu_imgOrPh(xu_m.img, '', xu_m.img) + '<p>¥' + xu_m.price + '</p></div>';
+        });
+        xu_html += '</div></div>';
+    });
+    document.getElementById('xu_themeCards').innerHTML = xu_html;
+}
+
+// 标签栏
+function xu_renderTags() {
+    var xu_html = '';
+    xu_tags.forEach(function (xu_t, xu_i) {
+        xu_html += '<div class="xu_tag' + (xu_state.tag === xu_t ? ' xu_is-active' : '') + '" data-xu-tag="' + xu_t + '">'
+                 +    (xu_i === 0 ? '<img class="xu_tag-logo" src="/images/img/19.png" alt="">' : '')
+                 +    xu_t
+                 +  '</div>';
+    });
+    document.getElementById('xu_tagBar').innerHTML = xu_html;
+}
+
+// 商品卡片：整卡跳转到详情页，id 按商品在池中的索引循环映射到 1~20
+function xu_cardHTML(xu_g) {
+    var xu_index = xu_goods.indexOf(xu_g);
+    var xu_id = (xu_index % 20) + 1;
+    return '<a class="xu_goods-card" href="detail.html?id=' + xu_id + '">'
+         +    xu_imgOrPh(xu_g.img, '', xu_g.img)
+         +    '<div class="xu_goods-info">'
+         +      '<div class="xu_goods-title">' + (xu_g.free ? '<b class="xu_fp">包邮</b>' : '') + xu_g.title + '</div>'
+         +      (xu_g.cond ? '<div class="xu_goods-cond">' + xu_g.cond.split('|').join('<i>|</i>') + '</div>' : '')
+         +      '<div class="xu_price-row">'
+         +        '<span class="xu_price"><span class="xu_unit">¥</span>' + xu_g.price + '</span>'
+         +        (xu_g.orig ? '<span class="xu_orig">' + xu_g.orig + '</span>' : '')
+         +        (xu_g.want ? '<span class="xu_want">' + xu_g.want + '人想要</span>' : '')
+         +      '</div>'
+         +      (xu_g.service ? '<span class="xu_svc">' + xu_g.service + '</span>' : '')
+         +      (xu_g.disc ? '<div><span class="xu_disc">' + xu_g.disc + '</span></div>' : '')
+         +      '<div class="xu_seller-row">' + (xu_g.zan ? '<span class="xu_zan">赞</span>' : '') + '<span class="xu_sname">' + xu_g.seller + '</span>'
+         +        (xu_g.credit ? '<span class="xu_credit">' + xu_g.credit + '</span>' : '') + '</div>'
+         +    '</div>'
+         +  '</a>';
+}
+
+// 分类匹配：左侧分类行按 cats 数组筛选，彩卡直达按单个分类筛选
+function xu_inCat(xu_g) {
+    if (xu_state.directCat) return xu_g.cat === xu_state.directCat;
+    if (xu_state.catKey) {
+        var xu_row = null;
+        for (var xu_i = 0; xu_i < xu_cats.length; xu_i++) {
+            if (xu_cats[xu_i].key === xu_state.catKey) { xu_row = xu_cats[xu_i]; break; }
+        }
+        return xu_row ? xu_row.cats.indexOf(xu_g.cat) !== -1 : true;
+    }
+    return true;
+}
+
+// 核心：按 分类 + 标签 + 关键词 过滤后渲染
+function xu_renderGoods() {
+    var xu_list = xu_goods.filter(function (xu_g) {
+        if (!xu_inCat(xu_g)) return false;
+        if (xu_state.tag !== '猜你喜欢' && xu_g.tag !== xu_state.tag) return false;
+        if (xu_state.kw && xu_g.title.toLowerCase().indexOf(xu_state.kw.toLowerCase()) === -1) return false;
+        return true;
+    });
+    var xu_grid = document.getElementById('xu_goodsGrid');
+    if (xu_list.length === 0) {
+        xu_grid.innerHTML = '<div class="xu_empty-tip">没有找到相关宝贝，换个分类或标签试试吧</div>';
+    } else {
+        xu_grid.innerHTML = xu_list.map(xu_cardHTML).join('');
+    }
+    console.log('[xu_index] 当前筛选：', xu_state, '，命中商品数：', xu_list.length);
+}
+
+function xu_renderAll() {
+    xu_renderCats();
+    xu_renderTags();
+    xu_renderGoods();
+}
+
+/* ================= 头部登录态 ================= */
+
+function xu_escape(xu_value) {
+    return String(xu_value === undefined || xu_value === null ? '' : xu_value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+// 依据 localStorage 的 xu_token / xu_user 渲染右侧入口
+function xu_renderHeaderRight() {
+    var xu_box = document.getElementById('xu_headerRight');
+    var xu_token = '';
+    var xu_user = null;
+    try {
+        xu_token = window.localStorage.getItem('xu_token') || '';
+        var xu_raw = window.localStorage.getItem('xu_user');
+        if (xu_raw) {
+            xu_user = JSON.parse(xu_raw);
+        }
+    } catch (xu_error) {
+        console.error('[xu_index] 读取登录信息失败：', xu_error);
+    }
+
+    if (xu_token) {
+        var xu_nick = (xu_user && (xu_user.nickname || xu_user.username)) || '校园用户';
+        xu_box.innerHTML = ''
+            + '<span class="xu_hr-nick">' + xu_escape(xu_nick) + '</span>'
+            + '<a class="xu_hr-link" href="profile.html">我的</a>'
+            + '<a class="xu_hr-link xu_hr-link--dark" href="admin/index.html">管理端</a>';
+        console.log('[xu_index] 已登录：', xu_user);
+    } else {
+        xu_box.innerHTML = ''
+            + '<a class="xu_hr-link" href="login.html">登录</a>'
+            + '<a class="xu_hr-link xu_hr-link--primary" href="register.html">注册</a>';
+        console.log('[xu_index] 未登录，显示登录/注册入口');
+    }
+}
+
+/* ================= 事件 ================= */
+
+// 分类点击：再次点击同一分类 = 取消筛选
+document.getElementById('xu_cateList').addEventListener('click', function (xu_event) {
+    var xu_item = xu_event.target.closest('.xu_cate-item');
+    if (!xu_item) return;
+    var xu_key = xu_item.dataset.xuKey;
+    if (xu_state.catKey === xu_key) { xu_state.catKey = null; } else { xu_state.catKey = xu_key; xu_state.directCat = null; }
+    xu_renderAll();
+});
+
+// 标签点击切换
+document.getElementById('xu_tagBar').addEventListener('click', function (xu_event) {
+    var xu_tag = xu_event.target.closest('.xu_tag');
+    if (!xu_tag) return;
+    xu_state.tag = xu_tag.dataset.xuTag;
+    xu_renderAll();
+});
+
+// 主题卡片点击 → 按对应分类筛选
+document.getElementById('xu_themeCards').addEventListener('click', function (xu_event) {
+    var xu_card = xu_event.target.closest('.xu_theme-card');
+    if (!xu_card) return;
+    var xu_cat = xu_card.dataset.xuCat;
+    if (xu_state.directCat === xu_cat) { xu_state.directCat = null; } else { xu_state.directCat = xu_cat; xu_state.catKey = null; }
+    xu_renderAll();
+});
+
+// 搜索框 → “去搜索页”链接同步关键词
+function xu_syncSearchHref() {
+    var xu_kw = document.getElementById('xu_searchInput').value.trim();
+    var xu_link = document.getElementById('xu_toSearch');
+    xu_link.setAttribute('href', 'search.html' + (xu_kw ? '?kw=' + encodeURIComponent(xu_kw) : ''));
+}
+
+// 搜索（首页内本地筛选）
+function xu_doSearch() {
+    xu_state.kw = document.getElementById('xu_searchInput').value.trim();
+    xu_renderGoods();
+    xu_syncSearchHref();
+}
+document.getElementById('xu_searchBtn').addEventListener('click', xu_doSearch);
+document.getElementById('xu_searchInput').addEventListener('input', xu_syncSearchHref);
+document.getElementById('xu_searchInput').addEventListener('keydown', function (xu_event) {
+    if (xu_event.key === 'Enter') xu_doSearch();
+});
+
+// 热门词点击 → 填入并搜索
+document.getElementById('xu_hotWord').addEventListener('click', function (xu_event) {
+    if (xu_event.target.classList.contains('xu_tosearch')) return;
+    if (xu_event.target.tagName !== 'A') return;
+    xu_event.preventDefault();
+    document.getElementById('xu_searchInput').value = xu_event.target.textContent;
+    xu_doSearch();
+});
+
+// Banner / Logo → 重置筛选回到顶部
+function xu_resetFilter() {
+    xu_state = { catKey: null, directCat: null, tag: '猜你喜欢', kw: '' };
+    document.getElementById('xu_searchInput').value = '';
+    xu_syncSearchHref();
+    xu_renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.getElementById('xu_bigBanner').addEventListener('click', xu_resetFilter);
+document.getElementById('xu_logo').addEventListener('click', xu_resetFilter);
+
+/* ================= 初始化 ================= */
+xu_renderHeaderRight();
+xu_renderThemes();
+xu_renderAll();
+xu_syncSearchHref();
+</script>
 </body>
 </html>
