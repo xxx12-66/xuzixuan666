@@ -88,3 +88,9 @@
 
 > 在 d:\VSCode\24001011020-徐梓轩 用用户提供的首页代码替换当前首页，并使用 frontend/images/img 下的本地图标。参考代码文件：c:\Users\lenovo\AppData\Roaming\Trae CN\User\workspaceStorage\0df69b71208547ef44fb2d14eef19f0c\long-text\6b0d2ad36b746e728cc1b505\mxfvdhm0-9ndp\_!DOCTYPE....txt（单文件 HTML，内联 CSS + 原生 JS + 静态 goodsData，约 638 行）。请先完整阅读该文件，并查看 frontend/images/img 目录（含 1-20.png、goods/*.png、tubiao/*.png、xianyu.png、ali/*.svg）。再读 AGENTS.md、frontend/index.html、frontend/js/xu_pc_nav.js（了解现有登录态 key：xu_token、xu_user）。任务：以参考代码为基准重写 frontend/index.html（可保留内联样式/脚本），让它成为项目首页，同时满足项目规范：1. 图片路径改为 /images/img/...，逐一确认文件存在；2. 页面 title 改为「校园物品互助平台 | 首页 | 徐梓轩」，保留闲鱼 Logo 作模仿对象标识，Logo 旁增加「校园物品互助平台」与「模仿」小标签；页脚加入「徐梓轩 24001011020 · 项目类别：模仿 · 2026 高级网页设计I」；3. 所有 CSS 类名、JS 变量/函数改为 xu_ 前缀，同步 HTML/CSS/JS 字符串；不引入 CDN；4. 黄色头部下方增加一行全站导航（首页/闲置列表/智能匹配/发布闲置/关于/我的/管理端），当前页高亮；头部右侧按 localStorage 的 xu_token/xu_user 显示登录/注册或昵称/我的/管理端；保留搜索框与热搜本地筛选，并补「去搜索页」入口；5. 「发闲置」跳 publish.html，商品卡片跳 detail.html?id=（按索引循环映射 1-20），分类/主题/标签筛选保留，Logo 点击回顶部并重置；6. 保留 hover/过渡，补淡入上浮与 banner 呼吸动画，至少 3 处动画；7. 文件头注释「姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash」，移除对 xu_pc_nav.js、xu_common.css 等旧首页脚本样式的依赖；8. 启动 8099 端口服务验证 index.html 与全部图片返回 200，确认无 img/ 旧相对路径、无 CDN、无未加 xu_ 前缀的类选择器；不修改其他页面与后端，不提交 git。
 
+## 2026-12-09 17:00 | DeepSeek-V4.1-Flash
+
+提示词全文：
+
+> 把左下角四个图标增加动态效果，鼠标移上去时即可放大
+

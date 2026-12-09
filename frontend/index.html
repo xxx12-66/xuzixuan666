@@ -298,6 +298,13 @@
             background: rgba(255, 255, 255, .5);
             border-color: rgba(0, 0, 0, .12);
             color: #999;
+            transition: transform .28s ease, box-shadow .28s ease;
+            transform-origin: left bottom;
+            will-change: transform;
+        }
+        .xu_theme-illus:hover {
+            transform: scale(1.18);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, .12);
         }
         img.xu_theme-illus { object-fit: cover; border-radius: 8px; }
         .xu_theme-inner {
