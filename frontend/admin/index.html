@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
@@ -32,12 +32,22 @@
         <div id="xu_admin_chart_category" class="xu_admin-chart" role="img" aria-label="分类物品数量饼图"></div>
       </section>
 
-      <section class="xu_admin-card">
-        <div class="xu_admin-card-head">
-          <h2 class="xu_admin-card-title">近 7 天匹配趋势</h2>
-          <span class="xu_admin-card-sub">按天统计</span>
-        </div>
-        <div id="xu_admin_chart_trend" class="xu_admin-chart xu_admin-chart--line" role="img" aria-label="近七天匹配数量折线图"></div>
+      <section class="xu_admin-chart-grid">
+        <section class="xu_admin-card">
+          <div class="xu_admin-card-head">
+            <h2 class="xu_admin-card-title">各分类物品数量</h2>
+            <span class="xu_admin-card-sub">按分类统计</span>
+          </div>
+          <div id="xu_admin_chart_bar" class="xu_admin-chart xu_admin-chart--bar" role="img" aria-label="各分类物品数量柱状图"></div>
+        </section>
+
+        <section class="xu_admin-card">
+          <div class="xu_admin-card-head">
+            <h2 class="xu_admin-card-title">近 7 天匹配趋势</h2>
+            <span class="xu_admin-card-sub">按天统计</span>
+          </div>
+          <div id="xu_admin_chart_trend" class="xu_admin-chart xu_admin-chart--line" role="img" aria-label="近七天匹配数量折线图"></div>
+        </section>
       </section>
 
       <footer class="xu_admin-foot">徐梓轩 · 24001011020 · 校园物品互助平台管理后台</footer>

@@ -229,6 +229,178 @@
   opacity: 1;
 }
 
+/* AI 客服 */
+#xu_about_support {
+  scroll-margin-top: 150px;
+}
+
+.xu_support {
+  padding: 14px;
+}
+
+.xu_support-head {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.xu_support-avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 13px;
+  background: var(--xu_yellow);
+  color: var(--xu_black);
+  box-shadow: 0 5px 12px rgba(245, 196, 0, 0.3);
+}
+
+.xu_support-name {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.xu_support-desc {
+  margin-top: 3px;
+  color: var(--xu_muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.xu_support-log {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 320px;
+  margin-top: 12px;
+  padding: 12px;
+  overflow-y: auto;
+  border: 1px solid var(--xu_line);
+  border-radius: 12px;
+  background: #fafafa;
+  scroll-behavior: smooth;
+}
+
+.xu_support-msg {
+  display: flex;
+  gap: 8px;
+  max-width: 86%;
+}
+
+.xu_support-msg--user {
+  flex-direction: row-reverse;
+  align-self: flex-end;
+}
+
+.xu_support-msg-avatar {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--xu_yellow);
+  color: var(--xu_black);
+}
+
+.xu_support-msg--user .xu_support-msg-avatar {
+  background: var(--xu_black);
+  color: var(--xu_white);
+}
+
+.xu_support-bubble {
+  padding: 9px 12px;
+  border: 1px solid var(--xu_line);
+  border-radius: 12px;
+  background: var(--xu_white);
+  color: #3a3a40;
+  font-size: 12.5px;
+  line-height: 1.75;
+  word-break: break-word;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.xu_support-msg--user .xu_support-bubble {
+  border-color: rgba(245, 196, 0, 0.7);
+  background: var(--xu_yellow);
+  color: var(--xu_black);
+}
+
+.xu_support-bubble--typing {
+  color: var(--xu_muted);
+}
+
+.xu_support-tag {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #fff4cc;
+  color: #7a5d00;
+  font-size: 10.5px;
+}
+
+.xu_support-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.xu_support-chip {
+  padding: 6px 11px;
+  border: 1px solid var(--xu_line);
+  border-radius: 999px;
+  background: var(--xu_white);
+  color: #4a4a50;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.xu_support-chip:hover {
+  border-color: rgba(245, 196, 0, 0.9);
+  background: #fffbe6;
+  color: var(--xu_black);
+}
+
+.xu_support-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.xu_support-input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--xu_line);
+  border-radius: 10px;
+  background: #fafafa;
+  color: var(--xu_text);
+  font-size: 13px;
+}
+
+.xu_support-input:focus {
+  outline: none;
+  border-color: var(--xu_yellow_deep);
+  background: var(--xu_white);
+}
+
+.xu_support-send {
+  height: 40px;
+  padding: 0 18px;
+  flex: none;
+}
+
+.xu_support-tip {
+  margin-top: 8px;
+  color: var(--xu_muted);
+  font-size: 11px;
+}
+
 /* 项目信息 */
 .xu_about_info {
   margin: 0;

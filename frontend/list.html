@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
@@ -68,7 +68,15 @@
 
           <div class="xu_list-head">
             <h2 class="xu_list-title">闲置好物</h2>
-            <span class="xu_list-total" id="xu_list_total">共 0 件</span>
+            <div class="xu_list-tools">
+              <label class="xu_list-sort-label" for="xu_list_sort">排序</label>
+              <select class="xu_select xu_list-sort" id="xu_list_sort">
+                <option value="latest">最新发布</option>
+                <option value="hot">最多浏览</option>
+                <option value="wanted">最多想要</option>
+              </select>
+              <span class="xu_list-total" id="xu_list_total">共 0 件</span>
+            </div>
           </div>
 
           <div class="xu_list" id="xu_list_items"></div>

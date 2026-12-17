@@ -1,4 +1,4 @@
-/* 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash */
+/* 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash */
 
 /* ========== 后台基础 ========== */
 :root {
@@ -1192,6 +1192,28 @@ body {
   }
 
   .xu_admin-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ========== 仪表盘柱状图布局 ========== */
+.xu_admin-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.xu_admin-chart-grid .xu_admin-card {
+  margin-bottom: 0;
+}
+
+.xu_admin-chart--bar {
+  height: 300px;
+}
+
+@media (max-width: 1099px) {
+  .xu_admin-chart-grid {
     grid-template-columns: 1fr;
   }
 }

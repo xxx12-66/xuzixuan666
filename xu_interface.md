@@ -1,4 +1,4 @@
-<!-- 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash -->
 
 # 校园物品互助平台 · 接口文档
 
@@ -18,6 +18,7 @@
 - [四、用户](#四用户)
 - [五、匹配](#五匹配)
 - [六、后台管理](#六后台管理)
+- [七、AI 客服](#七ai-客服)
 - [附录：数据库连接测试](#附录数据库连接测试)
 
 ## 通用约定
@@ -218,6 +219,7 @@
 | exchangeType | string | 否 | 交易方式 |
 | distance | number | 否 | 最大距离（公里） |
 | keyword | string | 否 | 关键词，匹配标题 / 描述 / 标签 / 位置 |
+| sort | string | 否 | 排序：`latest` 最新（默认）、`hot` 最多浏览、`wanted` 最多想要 |
 
 请求示例：
 
@@ -255,7 +257,9 @@ GET /api/items?page=1&size=2&categoryId=1&exchangeType=低价转让
         "imagePath": "/images/item-digital.svg",
         "createdAt": "2026-12-07T08:30:00.000Z",
         "favorited": false,
-        "favoriteCount": 3
+        "favoriteCount": 3,
+        "viewCount": 299,
+        "commentCount": 2
       },
       {
         "id": 2,
@@ -390,6 +394,8 @@ GET /api/items/1
     "createdAt": "2026-12-07T08:30:00.000Z",
     "favorited": false,
     "favoriteCount": 3,
+    "viewCount": 299,
+    "commentCount": 2,
     "recommendations": [
       {
         "id": 2,
@@ -425,6 +431,86 @@ GET /api/items/1
   "code": 404,
   "message": "物品不存在",
   "data": null
+}
+```
+
+### 5.1 物品评论列表
+
+- **方法 / 路径**：`GET /api/items/:id/comments`
+- **是否需登录**：否
+- **是否需管理员**：否
+- **请求 Query**：
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| page | number | 否 | 页码，默认 1 |
+| size | number | 否 | 每页数量，默认 10，最大 100 |
+
+请求示例：
+
+```
+GET /api/items/1/comments?page=1&size=20
+```
+
+成功响应：
+
+```json
+{
+  "code": 0,
+  "message": "操作成功",
+  "data": {
+    "total": 2,
+    "list": [
+      {
+        "id": 2,
+        "itemId": 1,
+        "userId": 3,
+        "content": "我也想要这本，如果前面同学不要了可以联系我。",
+        "userNickname": "张浩然",
+        "userAvatar": "",
+        "createdAt": "2026-12-13T11:42:00.000Z"
+      }
+    ],
+    "page": 1,
+    "size": 20
+  }
+}
+```
+
+### 5.2 发表物品评论
+
+- **方法 / 路径**：`POST /api/items/:id/comments`
+- **是否需登录**：是
+- **是否需管理员**：否
+- **请求 Body**：
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| content | string | 是 | 评论内容，1-200 字 |
+
+请求示例：
+
+```json
+{
+  "content": "请问周末可以在图书馆门口自取吗？"
+}
+```
+
+成功响应：
+
+```json
+{
+  "code": 0,
+  "message": "评论成功",
+  "data": {
+    "id": 21,
+    "itemId": 1,
+    "userId": 2,
+    "content": "请问周末可以在图书馆门口自取吗？",
+    "userNickname": "林小雨",
+    "userAvatar": "",
+    "createdAt": "2026-12-14T08:00:00.000Z"
+  }
 }
 ```
 
@@ -1485,9 +1571,69 @@ GET /api/admin/users?page=1&size=10&kw=linxiaoyu
 }
 ```
 
+## 七、AI 客服
+
+### 29. AI 客服对话
+
+- **方法 / 路径**：`POST /api/support/chat`
+- **是否需登录**：否
+- **是否需管理员**：否
+- **说明**：关于页（`frontend/about.html#xu_about_support`）的 AI 客服「小互」使用。后端代理 SiliconFlow（模型 `deepseek-ai/DeepSeek-V4-Flash`），API Key 仅存于 `backend/.env`；超时 30 秒。未配置密钥或调用失败时，后端按关键词回退到本地常见问题知识库，并返回 `available: false`。
+- **请求 Body**：
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| question | string | 是 | 用户问题，1~200 字 |
+| history | array | 否 | 最近对话，元素为 `{ role: 'user' \| 'assistant', content }`，服务端只取最近 6 条 |
+
+请求示例：
+
+```json
+{
+  "question": "怎么发布闲置物品？",
+  "history": []
+}
+```
+
+成功响应（AI 可用）：
+
+```json
+{
+  "code": 0,
+  "message": "AI 客服已回复",
+  "data": {
+    "answer": "点击顶部导航「发布闲置」，填写标题、描述、分类、成色、距离、地点、可用时间和标签，再选择交易方式（赠送 / 低价转让 / 物物交换 / 免费借用）即可发布。",
+    "available": true
+  }
+}
+```
+
+AI 不可用时的降级响应（本地知识库）：
+
+```json
+{
+  "code": 0,
+  "message": "AI 客服暂时不可用，已给出常见问题解答",
+  "data": {
+    "answer": "登录后打开「发布闲置」页，填写标题、描述、分类、成色、交易方式、距离、地点与可用时间，再选一张示意图提交即可。",
+    "available": false
+  }
+}
+```
+
+失败响应：
+
+```json
+{
+  "code": 400,
+  "message": "问题不要超过 200 字",
+  "data": null
+}
+```
+
 ## 附录：数据库连接测试
 
-### 29. 测试 MySQL 连接
+### 30. 测试 MySQL 连接
 
 - **方法 / 路径**：`POST /api/xu_test_connection`
 - **是否需登录**：否

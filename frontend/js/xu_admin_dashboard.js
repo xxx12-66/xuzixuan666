@@ -1,4 +1,4 @@
-// 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+// 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash
 
 (function () {
   'use strict';
@@ -16,8 +16,10 @@
   var xu_statsNode = document.getElementById('xu_admin_stats');
   var xu_updateTimeNode = document.getElementById('xu_admin_update_time');
   var xu_categoryNode = document.getElementById('xu_admin_chart_category');
+  var xu_barNode = document.getElementById('xu_admin_chart_bar');
   var xu_trendNode = document.getElementById('xu_admin_chart_trend');
   var xu_categoryChart = null;
+  var xu_barChart = null;
   var xu_trendChart = null;
 
   var xu_chartColors = ['#ffe60f', '#1a1a1a', '#f5a400', '#12b76a', '#5b8def', '#b07cff'];
@@ -81,6 +83,84 @@
           labelLine: { show: false },
           emphasis: { scaleSize: 6 },
           data: xu_data
+        }
+      ]
+    });
+  }
+
+  /**
+   * 渲染各分类物品数量柱状图
+   * @param {Array} xu_distribution 分类分布
+   */
+  function xu_renderBarChart(xu_distribution) {
+    if (!xu_barNode || !window.echarts) {
+      return;
+    }
+    if (!xu_barChart) {
+      xu_barChart = window.echarts.init(xu_barNode);
+    }
+    var xu_rows = xu_distribution || [];
+    var xu_names = xu_rows.map(function (xu_row) {
+      return xu_row.name;
+    });
+    var xu_values = xu_rows.map(function (xu_row) {
+      return Number(xu_row.value) || 0;
+    });
+
+    xu_barChart.setOption({
+      grid: { top: 32, right: 14, bottom: 56, left: 38 },
+      tooltip: {
+        trigger: 'axis',
+        confine: true,
+        axisPointer: { type: 'shadow' },
+        formatter: '{b}<br/>物品 {c} 件'
+      },
+      xAxis: {
+        type: 'category',
+        data: xu_names,
+        axisTick: { show: false },
+        axisLine: { lineStyle: { color: '#e6e6ea' } },
+        axisLabel: {
+          interval: 0,
+          rotate: 28,
+          fontSize: 11,
+          color: '#8a8a92'
+        }
+      },
+      yAxis: {
+        type: 'value',
+        minInterval: 1,
+        axisLabel: { fontSize: 11, color: '#8a8a92' },
+        splitLine: { lineStyle: { color: '#f0f0f3' } }
+      },
+      series: [
+        {
+          name: '物品数量',
+          type: 'bar',
+          data: xu_values,
+          barMaxWidth: 30,
+          itemStyle: {
+            borderRadius: [6, 6, 0, 0],
+            color: new window.echarts.graphic.LinearGradient(0, 0, 0, 1, [
+              { offset: 0, color: '#12b76a' },
+              { offset: 1, color: '#5be3a5' }
+            ])
+          },
+          label: {
+            show: true,
+            position: 'top',
+            fontSize: 11,
+            fontWeight: 600,
+            color: '#1a1a1a'
+          },
+          emphasis: {
+            itemStyle: {
+              color: new window.echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                { offset: 0, color: '#0e9f5b' },
+                { offset: 1, color: '#34d399' }
+              ])
+            }
+          }
         }
       ]
     });
@@ -159,6 +239,7 @@
         console.log('[xu_admin_dashboard] 统计数据：', xu_data);
         xu_renderStats(xu_data || {});
         xu_renderCategoryChart((xu_data && xu_data.categoryDistribution) || []);
+        xu_renderBarChart((xu_data && xu_data.categoryDistribution) || []);
         xu_renderTrendChart((xu_data && xu_data.last7DaysMatches) || []);
         window.xu_admin_setStatus(xu_statusNode, 'success', '');
         if (xu_updateTimeNode) {
@@ -186,6 +267,9 @@
   window.addEventListener('resize', window.xu_admin_debounce(function () {
     if (xu_categoryChart) {
       xu_categoryChart.resize();
+    }
+    if (xu_barChart) {
+      xu_barChart.resize();
     }
     if (xu_trendChart) {
       xu_trendChart.resize();

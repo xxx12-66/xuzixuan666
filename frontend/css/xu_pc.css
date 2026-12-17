@@ -1,4 +1,4 @@
-/* 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash */
+/* 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash */
 
 /* ============================================================
    PC 端统一布局（桌面 1280-1440 优先）
@@ -1001,8 +1001,7 @@ body.xu_pc_has-nav {
 .xu_detail-left {
   grid-column: 1;
   grid-row: 1;
-  position: sticky;
-  top: calc(var(--xu_pc_nav_h) + 18px);
+  position: static;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -1711,6 +1710,24 @@ body.xu_pc_has-nav {
 
 .xu_about_info-row dd {
   font-size: 13px;
+}
+
+.xu_support-log {
+  max-height: 360px;
+  padding: 14px;
+}
+
+.xu_support-bubble {
+  font-size: 13px;
+}
+
+.xu_support-input {
+  height: 42px;
+  font-size: 13.5px;
+}
+
+.xu_support-send {
+  height: 42px;
 }
 
 /* ============================================================

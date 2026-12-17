@@ -1,4 +1,4 @@
-// 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+// 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash
 
 (function () {
   'use strict';
@@ -7,6 +7,8 @@
   var xu_defaultAvatar = 'images/avatar-default.svg';
   var xu_recentKey = 'xu_recent_items';
   var xu_recentMax = 6;
+  var xu_compareKey = 'xu_compare_items';
+  var xu_compareMax = 3;
   var xu_itemId = 0;
   var xu_item = null;
   var xu_favPending = false;
@@ -22,8 +24,21 @@
   var xu_favText = document.getElementById('xu_detail_fav_text');
   var xu_favTopIcon = document.getElementById('xu_detail_fav_top_icon');
   var xu_contactBtn = document.getElementById('xu_detail_contact_btn');
+  var xu_compareBtn = document.getElementById('xu_detail_compare_btn');
+  var xu_compareText = document.getElementById('xu_detail_compare_text');
   var xu_recommendNode = document.getElementById('xu_detail_recommend');
   var xu_recommendStatus = document.getElementById('xu_detail_recommend_status');
+  var xu_commentList = document.getElementById('xu_detail_comment_list');
+  var xu_commentEmpty = document.getElementById('xu_detail_comment_empty');
+  var xu_commentStatus = document.getElementById('xu_detail_comment_status');
+  var xu_commentCount = document.getElementById('xu_detail_comment_count');
+  var xu_commentLogin = document.getElementById('xu_detail_comment_login');
+  var xu_commentLoginLink = document.getElementById('xu_detail_comment_login_link');
+  var xu_commentForm = document.getElementById('xu_detail_comment_form');
+  var xu_commentInput = document.getElementById('xu_detail_comment_input');
+  var xu_commentTip = document.getElementById('xu_detail_comment_tip');
+  var xu_commentSubmit = document.getElementById('xu_detail_comment_submit');
+  var xu_commentTotal = 0;
 
   /**
    * 交易方式转闲鱼式文案
@@ -54,6 +69,97 @@
   }
 
   /**
+   * 读取对比清单
+   * @returns {Array}
+   */
+  function xu_compareRead() {
+    try {
+      var xu_raw = window.localStorage.getItem(xu_compareKey);
+      var xu_list = xu_raw ? JSON.parse(xu_raw) : [];
+      return Array.isArray(xu_list) ? xu_list.slice(0, xu_compareMax) : [];
+    } catch (xu_error) {
+      console.error('[xu_detail] 读取对比清单失败：', xu_error);
+      return [];
+    }
+  }
+
+  /**
+   * 保存对比清单
+   * @param {Array} xu_list 对比清单
+   */
+  function xu_compareWrite(xu_list) {
+    try {
+      window.localStorage.setItem(xu_compareKey, JSON.stringify(xu_list.slice(0, xu_compareMax)));
+    } catch (xu_error) {
+      console.error('[xu_detail] 保存对比清单失败：', xu_error);
+    }
+  }
+
+  /**
+   * 更新“加入对比”按钮状态
+   */
+  function xu_compareUpdateButton() {
+    if (!xu_compareBtn) {
+      return;
+    }
+    var xu_selected = xu_compareRead().some(function (xu_row) {
+      return String(xu_row.id) === String(xu_itemId);
+    });
+    xu_compareBtn.disabled = !xu_item || xu_selected;
+    if (xu_compareText) {
+      xu_compareText.textContent = xu_selected ? '已加入对比' : '加入对比';
+    }
+  }
+
+  /**
+   * 把当前物品加入对比清单
+   */
+  function xu_compareAdd() {
+    if (!xu_item) {
+      return;
+    }
+    var xu_list = xu_compareRead();
+    var xu_exists = xu_list.some(function (xu_row) {
+      return String(xu_row.id) === String(xu_item.id);
+    });
+    if (xu_exists) {
+      if (window.xu_toast) {
+        window.xu_toast('该物品已在对比清单中', 'info');
+      }
+      return;
+    }
+    if (xu_list.length >= xu_compareMax) {
+      if (window.xu_toast) {
+        window.xu_toast('最多同时对比 ' + xu_compareMax + ' 件物品', 'error');
+      }
+      return;
+    }
+
+    xu_list.push({
+      id: xu_item.id,
+      title: xu_item.title,
+      imagePath: xu_item.imagePath,
+      categoryName: xu_item.categoryName,
+      conditionLevel: xu_item.conditionLevel,
+      exchangeType: xu_item.exchangeType,
+      distanceKm: xu_item.distanceKm,
+      location: xu_item.location,
+      availableTime: xu_item.availableTime,
+      tags: xu_item.tags,
+      viewCount: xu_item.viewCount,
+      favoriteCount: xu_item.favoriteCount,
+      ownerNickname: xu_item.ownerNickname,
+      status: xu_item.status
+    });
+    xu_compareWrite(xu_list);
+    xu_compareUpdateButton();
+    if (window.xu_toast) {
+      window.xu_toast('已加入对比，可前往对比页查看', 'success');
+    }
+    console.log('[xu_detail] 已加入对比：', xu_item.id, '当前 ' + xu_list.length + ' 件');
+  }
+
+  /**
    * HTML 转义
    * @param {*} xu_value 原始值
    * @returns {string}
@@ -77,6 +183,179 @@
       return window.xu_formatTime(xu_value);
     }
     return xu_value ? String(xu_value) : '';
+  }
+
+  /**
+   * 生成单条评论 HTML
+   * @param {object} xu_comment 评论数据
+   * @returns {string}
+   */
+  function xu_commentHtml(xu_comment) {
+    var xu_name = xu_comment.userNickname || '校园同学';
+    var xu_avatar = xu_comment.userAvatar || xu_defaultAvatar;
+    var xu_time = xu_timeText(xu_comment.createdAt) || '刚刚';
+    return '' +
+      '<article class="xu_detail-comment">' +
+        '<img class="xu_detail-comment-avatar" src="' + xu_escape(xu_avatar) + '" alt="' + xu_escape(xu_name) + '的头像" loading="lazy" data-xu-fallback="1" data-xu-avatar="1">' +
+        '<div class="xu_detail-comment-body">' +
+          '<div class="xu_detail-comment-head">' +
+            '<span class="xu_detail-comment-name">' + xu_escape(xu_name) + '</span>' +
+            '<time class="xu_detail-comment-time">' + xu_escape(xu_time) + '</time>' +
+          '</div>' +
+          '<p class="xu_detail-comment-text">' + xu_escape(xu_comment.content) + '</p>' +
+        '</div>' +
+      '</article>';
+  }
+
+  /**
+   * 更新评论数量显示
+   * @param {number} xu_total 评论总数
+   */
+  function xu_updateCommentCount(xu_total) {
+    xu_commentTotal = Math.max(0, Number(xu_total) || 0);
+    if (xu_commentCount) {
+      xu_commentCount.textContent = String(xu_commentTotal);
+    }
+    if (xu_item) {
+      xu_item.commentCount = xu_commentTotal;
+    }
+  }
+
+  /**
+   * 渲染评论列表
+   * @param {Array} xu_list 评论列表
+   * @param {number} xu_total 评论总数
+   */
+  function xu_renderComments(xu_list, xu_total) {
+    var xu_comments = Array.isArray(xu_list) ? xu_list : [];
+    xu_updateCommentCount(xu_total !== undefined ? xu_total : xu_comments.length);
+
+    if (!xu_commentList) {
+      return;
+    }
+    if (!xu_comments.length) {
+      xu_commentList.innerHTML = '';
+      if (xu_commentEmpty) {
+        xu_commentEmpty.classList.remove('xu_hide');
+      }
+      return;
+    }
+
+    if (xu_commentEmpty) {
+      xu_commentEmpty.classList.add('xu_hide');
+    }
+    xu_commentList.innerHTML = xu_comments.map(xu_commentHtml).join('');
+    xu_bindImageFallback(xu_commentList);
+  }
+
+  /**
+   * 加载评论列表
+   */
+  function xu_loadComments() {
+    if (!xu_itemId) {
+      return;
+    }
+    if (xu_commentStatus) {
+      xu_commentStatus.textContent = '正在加载评论…';
+      xu_commentStatus.className = 'xu_status xu_status--info';
+    }
+
+    window.xu_api('/api/items/' + xu_itemId + '/comments?page=1&size=20').then(function (xu_data) {
+      xu_renderComments(xu_data && xu_data.list, xu_data && xu_data.total);
+      if (xu_commentStatus) {
+        xu_commentStatus.classList.add('xu_hide');
+      }
+      console.log('[xu_detail] 评论加载完成：', xu_data);
+    }).catch(function (xu_error) {
+      console.error('[xu_detail] 评论加载失败：', xu_error);
+      if (xu_commentStatus) {
+        xu_commentStatus.textContent = '评论加载失败：' + (xu_error.message || '网络异常');
+        xu_commentStatus.className = 'xu_status xu_status--error';
+      }
+    });
+  }
+
+  /**
+   * 初始化评论输入区与登录状态
+   */
+  function xu_initCommentForm() {
+    if (xu_commentLoginLink) {
+      xu_commentLoginLink.href = 'login.html?redirect=' + encodeURIComponent(window.location.pathname + window.location.search);
+    }
+
+    var xu_logged = !!(window.xu_getToken && window.xu_getToken());
+    if (xu_commentLogin) {
+      xu_commentLogin.classList.toggle('xu_hide', xu_logged);
+    }
+    if (xu_commentForm) {
+      xu_commentForm.classList.toggle('xu_hide', !xu_logged);
+    }
+    if (!xu_commentForm || !xu_commentInput || !xu_commentSubmit) {
+      return;
+    }
+
+    xu_commentInput.addEventListener('input', function () {
+      if (xu_commentTip) {
+        xu_commentTip.textContent = xu_commentInput.value.length + '/200';
+      }
+    });
+
+    xu_commentForm.addEventListener('submit', function (xu_event) {
+      xu_event.preventDefault();
+      var xu_content = String(xu_commentInput.value || '').trim();
+      if (!xu_content) {
+        if (window.xu_toast) {
+          window.xu_toast('请输入评论内容', 'error');
+        }
+        xu_commentInput.focus();
+        return;
+      }
+      if (xu_content.length > 200) {
+        if (window.xu_toast) {
+          window.xu_toast('评论内容不能超过 200 字', 'error');
+        }
+        return;
+      }
+
+      xu_commentSubmit.disabled = true;
+      xu_commentSubmit.textContent = '发表中…';
+      window.xu_api('/api/items/' + xu_itemId + '/comments', {
+        method: 'POST',
+        body: { content: xu_content }
+      }).then(function (xu_comment) {
+        if (!xu_comment) {
+          throw new Error('评论返回数据为空');
+        }
+        xu_commentSubmit.disabled = false;
+        xu_commentSubmit.textContent = '发表评论';
+        xu_commentInput.value = '';
+        if (xu_commentTip) {
+          xu_commentTip.textContent = '0/200';
+        }
+        if (xu_commentList) {
+          xu_commentList.insertAdjacentHTML('afterbegin', xu_commentHtml(xu_comment));
+          xu_bindImageFallback(xu_commentList);
+        }
+        if (xu_commentEmpty) {
+          xu_commentEmpty.classList.add('xu_hide');
+        }
+        if (xu_commentStatus) {
+          xu_commentStatus.classList.add('xu_hide');
+        }
+        xu_updateCommentCount(xu_commentTotal + 1);
+        if (window.xu_toast) {
+          window.xu_toast('评论发表成功', 'success');
+        }
+        console.log('[xu_detail] 评论发表成功：', xu_comment);
+      }).catch(function (xu_error) {
+        xu_commentSubmit.disabled = false;
+        xu_commentSubmit.textContent = '发表评论';
+        console.error('[xu_detail] 评论发表失败：', xu_error);
+        if (window.xu_toast) {
+          window.xu_toast('评论失败：' + (xu_error.message || '网络异常'), 'error');
+        }
+      });
+    });
   }
 
   /**
@@ -286,6 +565,12 @@
     if (xu_wants) {
       xu_wants.textContent = xu_wantText(xu_data);
     }
+    var xu_views = document.getElementById('xu_detail_views');
+    if (xu_views) {
+      xu_views.textContent = (Number(xu_data.viewCount) || 0) + ' 次浏览';
+    }
+    xu_updateCommentCount(xu_data.commentCount);
+    xu_compareUpdateButton();
 
     var xu_title = document.getElementById('xu_detail_title');
     if (xu_title) {
@@ -404,6 +689,7 @@
     });
 
     console.log('[xu_detail] 详情加载完成：', xu_data);
+    xu_loadComments();
   }
 
   /**
@@ -532,6 +818,10 @@
 
   /* ---------- 初始化 ---------- */
   xu_initBack();
+  xu_initCommentForm();
+  if (xu_compareBtn) {
+    xu_compareBtn.addEventListener('click', xu_compareAdd);
+  }
 
   xu_itemId = parseInt(window.xu_query ? window.xu_query('id') : '', 10);
   if (!Number.isFinite(xu_itemId) || xu_itemId < 1) {

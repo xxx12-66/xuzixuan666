@@ -1,4 +1,4 @@
-/* 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash */
+/* 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash */
 
 /* ========== 登录 / 注册页 ========== */
 .xu_auth_main {
@@ -161,4 +161,54 @@
 
 .xu_auth_hint--error {
   color: var(--xu_red);
+}
+
+/* ========== 登录验证码 ========== */
+.xu_captcha-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.xu_captcha-row .xu_input {
+  flex: 1;
+  min-width: 0;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.xu_captcha-canvas {
+  flex: 0 0 auto;
+  width: 104px;
+  height: 44px;
+  border: 1px solid var(--xu_line);
+  border-radius: 10px;
+  background: var(--xu_white);
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.xu_captcha-canvas:hover,
+.xu_captcha-canvas:focus-visible {
+  border-color: var(--xu_yellow_deep);
+  box-shadow: 0 0 0 3px rgba(255, 230, 15, 0.22);
+  outline: none;
+}
+
+.xu_captcha-refresh {
+  align-self: flex-end;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #8a6d00;
+  font-size: 12px;
+  line-height: 1.6;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.xu_captcha-refresh:hover {
+  color: var(--xu_black);
 }

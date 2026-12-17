@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
@@ -73,6 +73,17 @@
             <input id="xu_login_password" name="password" class="xu_input" type="password"
                    autocomplete="current-password" placeholder="请输入密码（至少 6 位）" maxlength="64" required>
           </label>
+
+          <div class="xu_field">
+            <label class="xu_field-label" for="xu_login_captcha">验证码</label>
+            <div class="xu_captcha-row">
+              <input id="xu_login_captcha" name="captcha" class="xu_input" type="text"
+                     autocomplete="off" inputmode="text" placeholder="请输入验证码" maxlength="4" required>
+              <canvas id="xu_login_captcha_canvas" class="xu_captcha-canvas" width="104" height="44"
+                      role="img" tabindex="0" aria-label="验证码图片，点击刷新" title="点击刷新验证码"></canvas>
+            </div>
+            <button id="xu_login_captcha_refresh" class="xu_captcha-refresh" type="button">看不清？换一张</button>
+          </div>
 
           <p id="xu_login_error" class="xu_auth_alert" role="alert" aria-live="assertive" hidden></p>
 

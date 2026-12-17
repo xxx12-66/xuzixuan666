@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
@@ -60,6 +60,9 @@
           <div class="xu_detail-wants-box">
             <i class="xu_icon xu_icon--sm" aria-hidden="true">favorite</i>
             <span id="xu_detail_wants">新发布</span>
+            <span class="xu_detail-wants-sep" aria-hidden="true">·</span>
+            <i class="xu_icon xu_icon--sm" aria-hidden="true">visibility</i>
+            <span id="xu_detail_views">0 次浏览</span>
           </div>
 
           <div class="xu_detail-tags" id="xu_detail_tags"></div>
@@ -106,6 +109,14 @@
                 <i class="xu_icon xu_icon--sm" aria-hidden="true">chat</i>联系 TA
               </button>
             </div>
+
+            <div class="xu_detail-extra-actions">
+              <button class="xu_detail-compare-btn" id="xu_detail_compare_btn" type="button" disabled>
+                <i class="xu_icon xu_icon--sm" aria-hidden="true">compare_arrows</i>
+                <span id="xu_detail_compare_text">加入对比</span>
+              </button>
+              <a class="xu_detail-compare-link" href="compare.html">查看对比页</a>
+            </div>
           </section>
 
           <div class="xu_detail-safe">
@@ -117,6 +128,34 @@
         <section class="xu_detail-desc-block" aria-label="物品描述">
           <h2 class="xu_detail-block-title">物品描述</h2>
           <p class="xu_detail-desc" id="xu_detail_desc">暂无描述</p>
+        </section>
+
+        <section class="xu_detail_section xu_detail-comments" aria-label="物品评论">
+          <div class="xu_section-head">
+            <h2 class="xu_section-title">
+              留言评论
+              <span class="xu_detail-comment-count" id="xu_detail_comment_count">0</span>
+            </h2>
+          </div>
+
+          <div class="xu_detail-comment-login" id="xu_detail_comment_login">
+            <i class="xu_icon xu_icon--sm" aria-hidden="true">lock</i>
+            <span>登录后可以留言，和同学确认物品细节。</span>
+            <a class="xu_detail-contact-link" id="xu_detail_comment_login_link" href="login.html">去登录</a>
+          </div>
+
+          <form class="xu_detail-comment-form xu_hide" id="xu_detail_comment_form">
+            <textarea class="xu_textarea" id="xu_detail_comment_input" maxlength="200" rows="3"
+                      placeholder="问问成色、取货时间，或留下你的互助意向…"></textarea>
+            <div class="xu_detail-comment-actions">
+              <span class="xu_detail-comment-tip" id="xu_detail_comment_tip">0/200</span>
+              <button class="xu_btn xu_btn--primary" id="xu_detail_comment_submit" type="submit">发表评论</button>
+            </div>
+          </form>
+
+          <div class="xu_detail-comment-list" id="xu_detail_comment_list"></div>
+          <div class="xu_detail-comment-empty xu_hide" id="xu_detail_comment_empty">还没有评论，来问第一个问题吧。</div>
+          <div class="xu_status xu_status--info" id="xu_detail_comment_status" role="status">正在加载评论…</div>
         </section>
 
         <section class="xu_detail_section" aria-label="相关推荐">

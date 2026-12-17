@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash -->
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -489,15 +489,15 @@
     <header class="xu_header">
         <div class="xu_header-inner">
             <div class="xu_logo" id="xu_logo">
-                <img src="/images/img/20.png" alt="闲鱼（模仿对象）标识">
+                <img src="images/img/20.png" alt="闲鱼（模仿对象）标识">
                 <span class="xu_brand-text">校园物品互助平台</span>
                 <span class="xu_brand-tag">模仿</span>
             </div>
             <div class="xu_search-wrap">
                 <div class="xu_search-box">
-                    <img class="xu_search-ico" src="/images/img/11.png" alt="">
+                    <img class="xu_search-ico" src="images/img/11.png" alt="">
                     <input class="xu_search-input" id="xu_searchInput" placeholder="教材、耳机、单车…">
-                    <button class="xu_search-btn" id="xu_searchBtn"><img src="/images/img/11.png" alt="">搜索</button>
+                    <button class="xu_search-btn" id="xu_searchBtn"><img src="images/img/11.png" alt="">搜索</button>
                 </div>
                 <div class="xu_hot-word" id="xu_hotWord">
                     <a href="#">笔记本电脑</a>
@@ -525,6 +525,8 @@
         <div class="xu_site-nav-inner">
             <a class="xu_site-nav-link xu_site-nav-link--active" href="index.html">首页</a>
             <a class="xu_site-nav-link" href="list.html">闲置列表</a>
+            <a class="xu_site-nav-link" href="history.html">浏览历史</a>
+            <a class="xu_site-nav-link" href="compare.html">物品对比</a>
             <a class="xu_site-nav-link" href="match.html">智能匹配</a>
             <a class="xu_site-nav-link" href="publish.html">发布闲置</a>
             <a class="xu_site-nav-link" href="about.html">关于</a>
@@ -542,7 +544,7 @@
             <!-- 4. Banner + 彩色推荐卡片组 -->
             <div class="xu_banner-row">
                 <div class="xu_big-banner" id="xu_bigBanner">
-                    <img src="/images/img/xianyu.png" alt="校园闲置好物">
+                    <img src="images/img/xianyu.png" alt="校园闲置好物">
                 </div>
                 <div class="xu_right-card-group" id="xu_themeCards"></div>
             </div>
@@ -559,11 +561,11 @@
 
     <!-- ========== 7. 右侧悬浮工具栏 ========== -->
     <aside class="xu_float-tool" aria-label="快捷工具栏">
-        <a class="xu_tool-btn" href="publish.html"><img class="xu_ico" src="/images/img/14.png" alt="">发闲置</a>
-        <a class="xu_tool-btn" href="profile.html"><img class="xu_ico" src="/images/img/15.png" alt="">消息</a>
-        <a class="xu_tool-btn" href="about.html"><img class="xu_ico" src="/images/img/16.png" alt="">APP</a>
-        <a class="xu_tool-btn" href="about.html"><img class="xu_ico" src="/images/img/17.png" alt="">反馈</a>
-        <a class="xu_tool-btn" href="about.html"><img class="xu_ico" src="/images/img/18.png" alt="">客服</a>
+        <a class="xu_tool-btn" href="publish.html"><img class="xu_ico" src="images/img/14.png" alt="">发闲置</a>
+        <a class="xu_tool-btn" href="profile.html"><img class="xu_ico" src="images/img/15.png" alt="">消息</a>
+        <a class="xu_tool-btn" href="about.html"><img class="xu_ico" src="images/img/16.png" alt="">APP</a>
+        <a class="xu_tool-btn" href="about.html"><img class="xu_ico" src="images/img/17.png" alt="">反馈</a>
+        <a class="xu_tool-btn" href="about.html#xu_about_support"><img class="xu_ico" src="images/img/18.png" alt="">客服</a>
     </aside>
 
     <!-- ========== 8. 页脚 ========== -->
@@ -573,6 +575,8 @@
         <nav class="xu_footer-links" aria-label="页脚页面入口">
             <a href="index.html">首页</a>
             <a href="list.html">闲置列表</a>
+            <a href="history.html">浏览历史</a>
+            <a href="compare.html">物品对比</a>
             <a href="search.html">搜索</a>
             <a href="detail.html?id=1">物品详情</a>
             <a href="publish.html">发布闲置</a>
@@ -599,16 +603,16 @@
 
 // 分类（cats = 该行点击后实际筛选的商品分类）
 var xu_cats = [
-    { key: 'c1',  img: '/images/img/1.png',  name: ['手机', '数码', '电脑'],   cats: ['digital'] },
-    { key: 'c2',  img: '/images/img/2.png',  name: ['服饰', '箱包', '运动'],   cats: ['clothing', 'sports'] },
-    { key: 'c3',  img: '/images/img/3.png',  name: ['技能', '卡券', '潮玩'],   cats: ['skill'] },
-    { key: 'c4',  img: '/images/img/4.png',  name: ['母婴', '美妆', '个护'],   cats: ['beauty'] },
-    { key: 'c5',  img: '/images/img/5.png',  name: ['家具', '家电', '家装'],   cats: ['appliance'] },
-    { key: 'c6',  img: '/images/img/6.png',  name: ['文玩', '珠宝', '礼品'],   cats: ['free'] },
-    { key: 'c7',  img: '/images/img/7.png',  name: ['食品', '宠物', '花卉'],   cats: ['food'] },
-    { key: 'c8',  img: '/images/img/8.png',  name: ['图书', '游戏', '音像'],   cats: ['book', 'textbook', 'stationery'] },
-    { key: 'c9',  img: '/images/img/9.png',  name: ['汽车', '电动车', '租房'], cats: ['bike'] },
-    { key: 'c10', img: '/images/img/10.png', name: ['五金', '设备', '农牧'],   cats: ['hardware'] }
+    { key: 'c1',  img: 'images/img/1.png',  name: ['手机', '数码', '电脑'],   cats: ['digital'] },
+    { key: 'c2',  img: 'images/img/2.png',  name: ['服饰', '箱包', '运动'],   cats: ['clothing', 'sports'] },
+    { key: 'c3',  img: 'images/img/3.png',  name: ['技能', '卡券', '潮玩'],   cats: ['skill'] },
+    { key: 'c4',  img: 'images/img/4.png',  name: ['母婴', '美妆', '个护'],   cats: ['beauty'] },
+    { key: 'c5',  img: 'images/img/5.png',  name: ['家具', '家电', '家装'],   cats: ['appliance'] },
+    { key: 'c6',  img: 'images/img/6.png',  name: ['文玩', '珠宝', '礼品'],   cats: ['free'] },
+    { key: 'c7',  img: 'images/img/7.png',  name: ['食品', '宠物', '花卉'],   cats: ['food'] },
+    { key: 'c8',  img: 'images/img/8.png',  name: ['图书', '游戏', '音像'],   cats: ['book', 'textbook', 'stationery'] },
+    { key: 'c9',  img: 'images/img/9.png',  name: ['汽车', '电动车', '租房'], cats: ['bike'] },
+    { key: 'c10', img: 'images/img/10.png', name: ['五金', '设备', '农牧'],   cats: ['hardware'] }
 ];
 
 // 标签（筛选栏，第一个为默认全部）
@@ -618,27 +622,27 @@ var xu_tags = ['猜你喜欢', '个人闲置', 'BJD娃娃', '垂钓', '吉他乐
    service=服务标签  seller=卖家名  zan=赞标
    img: 本地图片路径，空字符串显示占位框 */
 var xu_goods = [
-    { title: '开店商用 五香老卤调味料 四川卤味卤肉料包卤醇臻猪...', price: 14, want: 32, free: true, service: '描述不符包邮退', seller: '淘**销', credit: '卖家信用极好', cat: 'food', tag: '个人闲置', img: '/images/img/goods/9.png' },
-    { title: '【全新未拆】适用小米 SU7车载香薰替换芯家苛香氛...', price: 24, want: 1, free: true, service: '描述不符包邮退', seller: '米**店', credit: '卖家信用极好', cat: 'digital', tag: '居家好物', img: '/images/img/goods/10.png' },
-    { title: '【低价出售】加厚加强版人字梯家用折叠伸缩升降室内...', price: 88, want: 24, free: true, seller: '梯**店', credit: '卖家信用极好', cat: 'appliance', tag: '个人闲置', img: '/images/img/goods/11.png' },
-    { title: '茶道六君子配件茶勺茶夹茶叶夹三件茶具工夫茶零...', price: 25, want: 22, free: true, service: '描述不符包邮退', seller: '掌**厂', credit: '卖家信用极好', cat: 'free', tag: '居家好物', img: '/images/img/goods/12.png' },
-    { title: '全新正品Luspeed排球网架 便携式设计，高度可调0...', price: 151, want: 18, free: true, service: '描述不符包邮退', seller: '体**店', credit: '卖家信用极好', cat: 'sports', tag: '个人闲置', img: '/images/img/goods/13.png' },
-    { title: '海钓失手绳316不锈钢 船钓失手绳 船竿护竿绳 全新包邮 4mm粗2米长 弹性非常好 绝对结实耐用', price: 35, want: 73, free: true, seller: '新***乐', cat: 'sports', tag: '垂钓', img: '/images/img/goods/13.png' },
-    { title: '全新3T自行车贴纸公路车轮组贴纸碳刀圈贴纸包邮 适用于60mm框高轮组', price: 35, orig: '¥45', free: true, seller: '君***备', cat: 'bike', tag: '机车', img: '/images/img/goods/10.png' },
-    { title: '跆拳道卷垫 格斗卷垫 搏击卷垫 健身房卷垫 柔道卷垫 摔跤卷垫 各种厚度 各种尺寸，欢迎咨询', price: 90, seller: '全***地', credit: '卖家信用极好', cat: 'sports', tag: '台球', img: '/images/img/goods/12.png' },
-    { title: '二保焊焊丝全新没用过的 感兴趣的话点“我想要”和我私聊吧～', price: 160, want: 9, seller: '渔***活', cat: 'hardware', tag: '居家好物', img: '/images/img/goods/9.png' },
-    { title: '1-1337418-0 品牌：TE Connectivity(泰科电子) 射频/同轴连接器，N型同轴，直型法兰安装', price: 135, orig: '¥168', seller: '好***件', credit: '卖家信用极好', cat: 'digital', tag: '摄影摄像', img: '/images/img/goods/10.png' },
-    { title: '打气筒！给孩子打了两回气球，一直闲置！最好自提！感兴趣的话点“我想要”和我私聊吧～', price: 10, want: 8, seller: '手***肢', credit: '卖家信用极好', cat: 'bike', tag: '机车', img: '/images/img/goods/11.png' },
-    { title: '最后5件，中古风桌面摆画新款装饰画电视柜摆件高级客厅卧室床头 30×30黑色铝合框', price: '16.80', want: 27, seller: '家***馆', cat: 'appliance', tag: '居家好物', img: '/images/img/goods/12.png' },
-    { title: '【狂欢价】手动榨汁机摆摊商用挤压器橙汁专用压榨器手压鲜榨神器', price: '123.84', disc: '购入价4.8折', seller: '韩***杨', credit: '卖家信用极好', cat: 'appliance', tag: '居家好物', img: '/images/img/goods/13.png' }
+    { title: '开店商用 五香老卤调味料 四川卤味卤肉料包卤醇臻猪...', price: 14, want: 32, free: true, service: '描述不符包邮退', seller: '淘**销', credit: '卖家信用极好', cat: 'food', tag: '个人闲置', img: 'images/img/goods/9.png' },
+    { title: '【全新未拆】适用小米 SU7车载香薰替换芯家苛香氛...', price: 24, want: 1, free: true, service: '描述不符包邮退', seller: '米**店', credit: '卖家信用极好', cat: 'digital', tag: '居家好物', img: 'images/img/goods/10.png' },
+    { title: '【低价出售】加厚加强版人字梯家用折叠伸缩升降室内...', price: 88, want: 24, free: true, seller: '梯**店', credit: '卖家信用极好', cat: 'appliance', tag: '个人闲置', img: 'images/img/goods/11.png' },
+    { title: '茶道六君子配件茶勺茶夹茶叶夹三件茶具工夫茶零...', price: 25, want: 22, free: true, service: '描述不符包邮退', seller: '掌**厂', credit: '卖家信用极好', cat: 'free', tag: '居家好物', img: 'images/img/goods/12.png' },
+    { title: '全新正品Luspeed排球网架 便携式设计，高度可调0...', price: 151, want: 18, free: true, service: '描述不符包邮退', seller: '体**店', credit: '卖家信用极好', cat: 'sports', tag: '个人闲置', img: 'images/img/goods/13.png' },
+    { title: '海钓失手绳316不锈钢 船钓失手绳 船竿护竿绳 全新包邮 4mm粗2米长 弹性非常好 绝对结实耐用', price: 35, want: 73, free: true, seller: '新***乐', cat: 'sports', tag: '垂钓', img: 'images/img/goods/13.png' },
+    { title: '全新3T自行车贴纸公路车轮组贴纸碳刀圈贴纸包邮 适用于60mm框高轮组', price: 35, orig: '¥45', free: true, seller: '君***备', cat: 'bike', tag: '机车', img: 'images/img/goods/10.png' },
+    { title: '跆拳道卷垫 格斗卷垫 搏击卷垫 健身房卷垫 柔道卷垫 摔跤卷垫 各种厚度 各种尺寸，欢迎咨询', price: 90, seller: '全***地', credit: '卖家信用极好', cat: 'sports', tag: '台球', img: 'images/img/goods/12.png' },
+    { title: '二保焊焊丝全新没用过的 感兴趣的话点“我想要”和我私聊吧～', price: 160, want: 9, seller: '渔***活', cat: 'hardware', tag: '居家好物', img: 'images/img/goods/9.png' },
+    { title: '1-1337418-0 品牌：TE Connectivity(泰科电子) 射频/同轴连接器，N型同轴，直型法兰安装', price: 135, orig: '¥168', seller: '好***件', credit: '卖家信用极好', cat: 'digital', tag: '摄影摄像', img: 'images/img/goods/10.png' },
+    { title: '打气筒！给孩子打了两回气球，一直闲置！最好自提！感兴趣的话点“我想要”和我私聊吧～', price: 10, want: 8, seller: '手***肢', credit: '卖家信用极好', cat: 'bike', tag: '机车', img: 'images/img/goods/11.png' },
+    { title: '最后5件，中古风桌面摆画新款装饰画电视柜摆件高级客厅卧室床头 30×30黑色铝合框', price: '16.80', want: 27, seller: '家***馆', cat: 'appliance', tag: '居家好物', img: 'images/img/goods/12.png' },
+    { title: '【狂欢价】手动榨汁机摆摊商用挤压器橙汁专用压榨器手压鲜榨神器', price: '123.84', disc: '购入价4.8折', seller: '韩***杨', credit: '卖家信用极好', cat: 'appliance', tag: '居家好物', img: 'images/img/goods/13.png' }
 ];
 
 /* 彩色推荐卡片：mini 为固定展示的两个商品位 */
 var xu_themes = [
-    { color: 'xu_card-yellow', title: '衣橱捡漏', sub: '时尚美衣低价淘', cat: 'clothing', illus: '/images/img/tubiao/1.png', mini: [{ img: '/images/img/goods/1.png', price: 270 },   { img: '/images/img/goods/2.png', price: 248 }] },
-    { color: 'xu_card-blue',   title: '手机数码', sub: '热门装备省心入', cat: 'digital',  illus: '/images/img/tubiao/2.png', mini: [{ img: '/images/img/goods/3.png', price: '14.30' }, { img: '/images/img/goods/4.png', price: 3148 }] },
-    { color: 'xu_card-green',  title: '二次元',   sub: '烫门新品随手入', cat: 'free',     illus: '/images/img/tubiao/3.png', mini: [{ img: '/images/img/goods/5.png', price: 700 },    { img: '/images/img/goods/6.png', price: 1 }] },
-    { color: 'xu_card-pink',   title: '省钱卡券', sub: '吃喝玩乐放心购', cat: 'skill',    illus: '/images/img/tubiao/4.png', mini: [{ img: '/images/img/goods/7.png', price: 2 },      { img: '/images/img/goods/8.png', price: '0.01' }] }
+    { color: 'xu_card-yellow', title: '衣橱捡漏', sub: '时尚美衣低价淘', cat: 'clothing', illus: 'images/img/tubiao/1.png', mini: [{ img: 'images/img/goods/1.png', price: 270 },   { img: 'images/img/goods/2.png', price: 248 }] },
+    { color: 'xu_card-blue',   title: '手机数码', sub: '热门装备省心入', cat: 'digital',  illus: 'images/img/tubiao/2.png', mini: [{ img: 'images/img/goods/3.png', price: '14.30' }, { img: 'images/img/goods/4.png', price: 3148 }] },
+    { color: 'xu_card-green',  title: '二次元',   sub: '烫门新品随手入', cat: 'free',     illus: 'images/img/tubiao/3.png', mini: [{ img: 'images/img/goods/5.png', price: 700 },    { img: 'images/img/goods/6.png', price: 1 }] },
+    { color: 'xu_card-pink',   title: '省钱卡券', sub: '吃喝玩乐放心购', cat: 'skill',    illus: 'images/img/tubiao/4.png', mini: [{ img: 'images/img/goods/7.png', price: 2 },      { img: 'images/img/goods/8.png', price: '0.01' }] }
 ];
 
 /* ================= 状态 ================= */
@@ -693,7 +697,7 @@ function xu_renderTags() {
     var xu_html = '';
     xu_tags.forEach(function (xu_t, xu_i) {
         xu_html += '<div class="xu_tag' + (xu_state.tag === xu_t ? ' xu_is-active' : '') + '" data-xu-tag="' + xu_t + '">'
-                 +    (xu_i === 0 ? '<img class="xu_tag-logo" src="/images/img/19.png" alt="">' : '')
+                 +    (xu_i === 0 ? '<img class="xu_tag-logo" src="images/img/19.png" alt="">' : '')
                  +    xu_t
                  +  '</div>';
     });

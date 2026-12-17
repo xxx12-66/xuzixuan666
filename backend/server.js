@@ -13,6 +13,7 @@ const xu_itemsRouter = require('./routes/items');
 const xu_categoriesRouter = require('./routes/categories');
 const xu_userRouter = require('./routes/user');
 const xu_matchRouter = require('./routes/match');
+const xu_supportRouter = require('./routes/support');
 const xu_adminRouter = require('./routes/admin');
 
 const xu_app = express();
@@ -106,6 +107,7 @@ xu_app.use('/api/items', xu_itemsRouter);
 xu_app.use('/api/categories', xu_categoriesRouter);
 xu_app.use('/api/user', xu_userRouter);
 xu_app.use('/api/match', xu_matchRouter);
+xu_app.use('/api/support', xu_supportRouter);
 xu_app.use('/api/admin', xu_adminRouter);
 
 // 统一 404：接口不存在

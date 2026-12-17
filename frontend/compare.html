@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffe60f">
+  <meta name="description" content="校园物品互助平台 - 物品对比 - 徐梓轩 24001011020">
+  <title>物品对比 | 校园物品互助平台</title>
+  <link rel="stylesheet" href="css/xu_common.css">
+  <link rel="stylesheet" href="css/xu_compare.css">
+  <link rel="stylesheet" href="css/xu_pc.css">
+</head>
+<body>
+  <div class="xu_app">
+    <main class="xu_page">
+      <div class="xu_compare-head">
+        <div>
+          <h1 class="xu_compare-title">物品对比</h1>
+          <p class="xu_compare-sub">最多同时对比 3 件物品，从成色、交易方式、距离和热度横向比较。</p>
+        </div>
+        <div class="xu_compare-actions">
+          <a class="xu_btn xu_btn--ghost" href="list.html">继续挑选</a>
+          <button class="xu_btn xu_btn--ghost" id="xu_compare_clear" type="button" disabled>
+            <i class="xu_icon xu_icon--sm" aria-hidden="true">delete_sweep</i>
+            清空对比
+          </button>
+        </div>
+      </div>
+
+      <div class="xu_status xu_status--info" id="xu_compare_status" role="status">正在读取对比清单…</div>
+      <div class="xu_compare-wrap xu_hide" id="xu_compare_wrap"></div>
+
+      <div class="xu_empty xu_hide" id="xu_compare_empty">
+        <span class="xu_empty-icon"><i class="xu_icon xu_icon--xl">compare_arrows</i></span>
+        <span class="xu_empty-title">对比清单还是空的</span>
+        <span class="xu_empty-text">打开任意物品详情，点击“加入对比”，最多可同时比较 3 件。</span>
+        <a class="xu_btn xu_btn--primary" href="list.html">去挑选物品</a>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/xu_common.js"></script>
+  <script src="js/xu_compare.js"></script>
+  <script src="js/xu_pc_nav.js"></script>
+</body>
+</html>

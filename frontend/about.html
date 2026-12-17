@@ -203,6 +203,39 @@
         </div>
       </section>
 
+      <section class="xu_section" id="xu_about_support" aria-labelledby="xu_about_support_title">
+        <div class="xu_section-head">
+          <h2 id="xu_about_support_title" class="xu_section-title">AI 客服 · 小互</h2>
+          <span class="xu_count" id="xu_support_state">在线</span>
+        </div>
+
+        <div class="xu_card xu_support">
+          <div class="xu_support-head">
+            <span class="xu_support-avatar" aria-hidden="true"><i class="xu_icon xu_icon--md">support_agent</i></span>
+            <div class="xu_support-intro">
+              <p class="xu_support-name">小互 · 平台智能客服</p>
+              <p class="xu_support-desc">发布、搜索、匹配、对比和安全交易的问题都可以问我，回答由大模型生成。</p>
+            </div>
+          </div>
+
+          <div class="xu_support-log" id="xu_support_log" role="log" aria-live="polite" aria-label="客服对话记录"></div>
+
+          <div class="xu_support-quick" id="xu_support_quick">
+            <button class="xu_support-chip" type="button" data-xu-question="如何发布一件闲置物品？">如何发布闲置？</button>
+            <button class="xu_support-chip" type="button" data-xu-question="智能匹配是怎么算出候选的？">智能匹配怎么用？</button>
+            <button class="xu_support-chip" type="button" data-xu-question="当面交易需要注意哪些安全事项？">交易安全提醒</button>
+            <button class="xu_support-chip" type="button" data-xu-question="物品对比功能怎么用？">物品对比怎么用？</button>
+          </div>
+
+          <form class="xu_support-form" id="xu_support_form">
+            <input class="xu_support-input" id="xu_support_input" type="text" maxlength="200" placeholder="输入你的问题，例如：怎么联系发布者？" autocomplete="off" aria-label="输入问题">
+            <button class="xu_btn xu_btn--primary xu_support-send" id="xu_support_send" type="submit">发送</button>
+          </form>
+
+          <p class="xu_support-tip">AI 回答仅供参考，账号与交易安全请以「安全互助公约」为准。</p>
+        </div>
+      </section>
+
       <section class="xu_section" aria-labelledby="xu_about_project_title">
         <div class="xu_section-head">
           <h2 id="xu_about_project_title" class="xu_section-title">项目信息</h2>
@@ -263,6 +296,7 @@
 
   <script src="js/xu_common.js"></script>
   <script src="js/xu_about.js"></script>
+  <script src="js/xu_support.js"></script>
   <script src="js/xu_pc_nav.js"></script>
 </body>
 </html>

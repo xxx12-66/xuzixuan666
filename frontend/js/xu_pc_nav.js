@@ -1,4 +1,4 @@
-// 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+// 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash
 
 (function (xu_window, xu_document) {
   'use strict';
@@ -80,6 +80,12 @@
     if (xu_file.indexOf('database') > -1) {
       return 'database';
     }
+    if (xu_file.indexOf('history') > -1) {
+      return 'history';
+    }
+    if (xu_file.indexOf('compare') > -1) {
+      return 'compare';
+    }
     return 'other';
   }
 
@@ -126,6 +132,8 @@
     var xu_links = [
       { key: 'index', href: 'index.html', label: '首页' },
       { key: 'list', href: 'list.html', label: '闲置列表' },
+      { key: 'history', href: 'history.html', label: '浏览历史' },
+      { key: 'compare', href: 'compare.html', label: '物品对比' },
       { key: 'match', href: 'match.html', label: '智能匹配' },
       { key: 'publish', href: 'publish.html', label: '发布闲置' },
       { key: 'about', href: 'about.html', label: '关于' },
@@ -168,6 +176,8 @@
     var xu_links = [
       { href: 'index.html', label: '首页' },
       { href: 'list.html', label: '列表' },
+      { href: 'history.html', label: '浏览历史' },
+      { href: 'compare.html', label: '物品对比' },
       { href: 'search.html', label: '搜索' },
       { href: 'match.html', label: '匹配' },
       { href: 'publish.html', label: '发布' },
@@ -226,22 +236,14 @@
       '<a class="xu_pc_dock-item" href="publish.html">' +
         '<i class="xu_icon xu_icon--sm" aria-hidden="true">add_circle</i><span>发布</span>' +
       '</a>' +
-      '<button class="xu_pc_dock-item" id="xu_pc_dock_service" type="button">' +
+      '<a class="xu_pc_dock-item" href="about.html#xu_about_support">' +
         '<i class="xu_icon xu_icon--sm" aria-hidden="true">support_agent</i><span>客服</span>' +
-      '</button>' +
+      '</a>' +
       '<button class="xu_pc_dock-item" id="xu_pc_dock_top" type="button">' +
         '<i class="xu_icon xu_icon--sm" aria-hidden="true">vertical_align_top</i><span>回顶</span>' +
       '</button>';
     xu_document.body.appendChild(xu_dock);
 
-    var xu_service = xu_document.getElementById('xu_pc_dock_service');
-    if (xu_service) {
-      xu_service.addEventListener('click', function () {
-        if (xu_window.xu_toast) {
-          xu_window.xu_toast('客服提示：请在“关于”页查看安全互助公约', 'info');
-        }
-      });
-    }
     var xu_top = xu_document.getElementById('xu_pc_dock_top');
     if (xu_top) {
       xu_top.addEventListener('click', function () {

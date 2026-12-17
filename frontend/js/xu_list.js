@@ -1,4 +1,4 @@
-// 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+// 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash
 
 (function () {
   'use strict';
@@ -12,7 +12,8 @@
     keyword: '',
     condition: '',
     exchangeType: '',
-    distance: ''
+    distance: '',
+    sort: 'latest'
   };
   var xu_requestSeq = 0;
   var xu_loading = false;
@@ -25,6 +26,7 @@
   var xu_tabsNode = document.getElementById('xu_list_tabs');
   var xu_keywordForm = document.getElementById('xu_list_keyword_form');
   var xu_keywordInput = document.getElementById('xu_list_keyword');
+  var xu_sortSelect = document.getElementById('xu_list_sort');
   var xu_backtop = document.getElementById('xu_backtop');
 
   /**
@@ -169,6 +171,9 @@
     if (xu_state.distance) {
       xu_params.set('distance', xu_state.distance);
     }
+    if (xu_state.sort && xu_state.sort !== 'latest') {
+      xu_params.set('sort', xu_state.sort);
+    }
     return xu_params.toString();
   }
 
@@ -183,6 +188,9 @@
       }
       if (xu_state.keyword) {
         xu_params.set('keyword', xu_state.keyword);
+      }
+      if (xu_state.sort && xu_state.sort !== 'latest') {
+        xu_params.set('sort', xu_state.sort);
       }
       var xu_queryText = xu_params.toString();
       var xu_newUrl = window.location.pathname + (xu_queryText ? '?' + xu_queryText : '');
@@ -351,6 +359,13 @@
       });
     }
 
+    if (xu_sortSelect) {
+      xu_sortSelect.addEventListener('change', function () {
+        xu_state.sort = xu_sortSelect.value || 'latest';
+        xu_reload();
+      });
+    }
+
     var xu_groups = document.querySelectorAll('.xu_filter-group');
     Array.prototype.forEach.call(xu_groups, function (xu_group) {
       xu_group.addEventListener('click', function (xu_event) {
@@ -393,6 +408,7 @@
     if (window.xu_query) {
       var xu_categoryId = window.xu_query('categoryId');
       var xu_keyword = window.xu_query('keyword');
+      var xu_sort = window.xu_query('sort');
       if (/^\d+$/.test(xu_categoryId)) {
         xu_state.categoryId = xu_categoryId;
       }
@@ -400,6 +416,12 @@
         xu_state.keyword = xu_keyword;
         if (xu_keywordInput) {
           xu_keywordInput.value = xu_keyword;
+        }
+      }
+      if (xu_sort === 'hot' || xu_sort === 'wanted' || xu_sort === 'latest') {
+        xu_state.sort = xu_sort;
+        if (xu_sortSelect) {
+          xu_sortSelect.value = xu_sort;
         }
       }
     }

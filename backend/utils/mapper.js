@@ -1,4 +1,4 @@
-// 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+// 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash
 
 'use strict';
 
@@ -54,6 +54,8 @@ function xu_mapItem(xu_row) {
     status: xu_row.status,
     imagePath: xu_row.image_path,
     favoriteCount: xu_row.favorite_count !== undefined ? Number(xu_row.favorite_count) || 0 : 0,
+    viewCount: xu_row.view_count !== undefined ? Number(xu_row.view_count) || 0 : 0,
+    commentCount: xu_row.comment_count !== undefined ? Number(xu_row.comment_count) || 0 : 0,
     createdAt: xu_row.created_at
   };
   if (xu_row.favorited !== undefined && xu_row.favorited !== null) {

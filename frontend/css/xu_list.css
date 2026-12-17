@@ -1,4 +1,4 @@
-/* 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash */
+/* 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash */
 
 /* ========== 关键词搜索条（列表 / 搜索页共用） ========== */
 .xu_topbar .xu_topbar-btn {
@@ -194,6 +194,25 @@
 .xu_list-total {
   font-size: 12px;
   color: var(--xu_muted);
+}
+
+.xu_list-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.xu_list-sort-label {
+  font-size: 12px;
+  color: var(--xu_muted);
+}
+
+.xu_list-sort {
+  width: 118px;
+  min-height: 34px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
 }
 
 /* ========== 物品卡片列表 ========== */

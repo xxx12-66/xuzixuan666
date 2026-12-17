@@ -405,3 +405,60 @@ INSERT INTO xu_favorite (user_id, item_id, created_at) VALUES (11, 11, DATE_SUB(
 INSERT INTO xu_favorite (user_id, item_id, created_at) VALUES (12, 14, DATE_SUB(NOW(), INTERVAL 108 HOUR));
 INSERT INTO xu_favorite (user_id, item_id, created_at) VALUES (13, 15, DATE_SUB(NOW(), INTERVAL 114 HOUR));
 ```
+
+-- 2026-12-14 扩展功能：浏览量、评论
+USE xu_campus_help;
+
+ALTER TABLE xu_item ADD COLUMN view_count INT UNSIGNED NOT NULL DEFAULT 0 AFTER status;
+UPDATE xu_item SET view_count = 40 + ((id * 37) % 260);
+
+CREATE TABLE IF NOT EXISTS xu_comment (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  item_id INT UNSIGNED NOT NULL,
+  user_id INT UNSIGNED NOT NULL,
+  content VARCHAR(200) NOT NULL,
+  status TINYINT NOT NULL DEFAULT 1,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_xu_comment_item (item_id),
+  KEY idx_xu_comment_user (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO xu_comment (item_id, user_id, content, status, created_at) VALUES
+(1, 2, '教材还在吗？我周三下午可以到图书馆门口自取。', 1, DATE_SUB(NOW(), INTERVAL 1 DAY)),
+(1, 3, '我也想要这本，如果前面同学不要了可以联系我。', 1, DATE_SUB(NOW(), INTERVAL 20 HOUR)),
+(2, 4, '耳机续航怎么样？充电盒还在吗？', 1, DATE_SUB(NOW(), INTERVAL 2 DAY)),
+(2, 5, '可以约在二号教学楼当面试听吗？', 1, DATE_SUB(NOW(), INTERVAL 36 HOUR)),
+(3, 6, '单车有锁和挡泥板吗？', 1, DATE_SUB(NOW(), INTERVAL 3 DAY)),
+(3, 7, '周末方便看车吗？我在北区宿舍。', 1, DATE_SUB(NOW(), INTERVAL 50 HOUR)),
+(4, 8, '台灯是充电款还是插电款？', 1, DATE_SUB(NOW(), INTERVAL 4 DAY)),
+(4, 9, '可以便宜一点吗？我用来考研复习。', 1, DATE_SUB(NOW(), INTERVAL 70 HOUR)),
+(5, 10, '键盘是机械轴吗？声音大不大？', 1, DATE_SUB(NOW(), INTERVAL 5 DAY)),
+(5, 11, '键帽有磨损吗？想带去实验室用。', 1, DATE_SUB(NOW(), INTERVAL 90 HOUR)),
+(6, 12, '篮球气足吗？周末想约同学打球。', 1, DATE_SUB(NOW(), INTERVAL 6 DAY)),
+(6, 13, '七成新的话 20 元可以吗？', 1, DATE_SUB(NOW(), INTERVAL 110 HOUR)),
+(7, 14, '高数教材是哪个版本的？', 1, DATE_SUB(NOW(), INTERVAL 7 DAY)),
+(7, 2, '笔记可以一起拍给我看看吗？', 1, DATE_SUB(NOW(), INTERVAL 130 HOUR)),
+(8, 3, '宿舍小风扇还在吗？风力怎么样？', 1, DATE_SUB(NOW(), INTERVAL 8 DAY)),
+(8, 4, '我今晚就能来取，方便吗？', 1, DATE_SUB(NOW(), INTERVAL 150 HOUR)),
+(9, 5, '考研英语真题是哪一年的？', 1, DATE_SUB(NOW(), INTERVAL 9 DAY)),
+(9, 6, '可以只要真题不要单词书吗？', 1, DATE_SUB(NOW(), INTERVAL 170 HOUR)),
+(10, 7, '衣架一共有多少个？', 1, DATE_SUB(NOW(), INTERVAL 10 DAY)),
+(10, 8, '可以送到南区宿舍楼下吗？', 1, DATE_SUB(NOW(), INTERVAL 190 HOUR));
+
+-- 2026-12-17 补充近 3 天的匹配记录，用于仪表盘「近 7 天匹配趋势」展示
+USE xu_campus_help;
+
+INSERT INTO xu_match_record (user_id, demand_features_json, result_item_id, match_score, llm_explanation, status, created_at) VALUES
+(3, '{"categoryId":1,"exchangeType":"低价转让","conditionLevel":"几乎全新","distanceKm":3,"availableTime":"工作日晚间","tags":["键盘","电脑"]}', 1, 93.50, '候选物品与你描述的数码、低价转让需求高度一致，距离较近，适合校内当面验货。', 'success', DATE_SUB(NOW(), INTERVAL 2 DAY)),
+(4, '{"categoryId":2,"exchangeType":"物物交换","conditionLevel":"轻微使用","distanceKm":2,"availableTime":"周末白天","tags":["教材","考研"]}', 9, 89.00, '教材成色与你的交换需求匹配，周末白天可当面交易，建议先确认版本再交换。', 'success', DATE_SUB(NOW(), INTERVAL 2 DAY)),
+(5, '{"categoryId":1,"exchangeType":"物物交换","conditionLevel":"几乎全新","distanceKm":1,"availableTime":"周末晚间","tags":["音箱","蓝牙"]}', 3, 91.50, '同属数码分类且支持物物交换，距离仅 1.2 公里，晚间可在宿舍楼下交易。', 'success', DATE_SUB(NOW(), INTERVAL 1 DAY)),
+(6, '{"categoryId":3,"exchangeType":"赠送","conditionLevel":"轻微使用","distanceKm":2,"availableTime":"工作日白天","tags":["外套","卫衣"]}', 15, 86.00, '衣物为赠送方式，符合你的接受范围，建议确认尺码后当面取件。', 'success', DATE_SUB(NOW(), INTERVAL 1 DAY)),
+(7, '{"categoryId":4,"exchangeType":"免费借用","conditionLevel":"轻微使用","distanceKm":1,"availableTime":"工作日晚间","tags":["台灯","宿舍"]}', 21, 88.50, '生活用品支持免费借用，距离较近，适合短期使用后归还。', 'success', DATE_SUB(NOW(), INTERVAL 1 DAY)),
+(8, '{"categoryId":5,"exchangeType":"低价转让","conditionLevel":"明显使用","distanceKm":4,"availableTime":"周末白天","tags":["篮球","运动"]}', 27, 84.00, '运动户外类物品价格低、成色可接受，周末可约在体育馆门口交易。', 'success', NOW()),
+(9, '{"categoryId":2,"exchangeType":"低价转让","conditionLevel":"几乎全新","distanceKm":2,"availableTime":"工作日晚间","tags":["四六级","真题"]}', 12, 92.00, '真题资料成色较好、价格低，与你备考需求一致，建议先看目录再决定。', 'success', NOW());
+
+-- 清理管理端联调时产生的测试物品（id = 44，标题为 1111111）
+DELETE FROM xu_comment WHERE item_id = 44;
+DELETE FROM xu_favorite WHERE item_id = 44;
+DELETE FROM xu_item WHERE id = 44;

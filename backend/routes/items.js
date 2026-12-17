@@ -1,4 +1,4 @@
-// 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+// 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash
 
 'use strict';
 
@@ -23,8 +23,26 @@ const xu_imagePaths = [
 const xu_conditionLevels = ['全新', '几乎全新', '轻微使用', '明显使用', '有磨损'];
 const xu_exchangeTypes = ['赠送','物物交换','低价转让','免费借用'];
 
+/**
+ * 评论行映射为前端结构
+ * @param {object} xu_row 评论行
+ * @returns {object}
+ */
+function xu_mapComment(xu_row) {
+  return {
+    id: xu_row.id,
+    itemId: xu_row.item_id,
+    userId: xu_row.user_id,
+    content: xu_row.content,
+    userNickname: xu_row.user_nickname || '校园同学',
+    userAvatar: xu_row.user_avatar || '',
+    createdAt: xu_row.created_at
+  };
+}
+
 const xu_itemSelect = 'SELECT i.*, c.name AS category_name, u.nickname AS owner_nickname, u.phone AS owner_phone, u.avatar AS owner_avatar, ' +
-  '(SELECT COUNT(*) FROM xu_favorite f WHERE f.item_id = i.id) AS favorite_count ' +
+  '(SELECT COUNT(*) FROM xu_favorite f WHERE f.item_id = i.id) AS favorite_count, ' +
+  '(SELECT COUNT(*) FROM xu_comment cm WHERE cm.item_id = i.id AND cm.status = 1) AS comment_count ' +
   'FROM xu_item i LEFT JOIN xu_category c ON i.category_id = c.id LEFT JOIN xu_user u ON i.owner_id = u.id ';
 
 /**
@@ -96,8 +114,16 @@ async function xu_fetchItems(xu_options) {
   const xu_countRows = await xu_query('SELECT COUNT(*) AS xu_total FROM xu_item i' + xu_whereSql, xu_params);
   const xu_total = Number(xu_countRows[0].xu_total);
 
+  // latest：最新发布；hot：最多浏览；wanted：最多人想要
+  let xu_orderSql = 'i.created_at DESC, i.id DESC';
+  if (xu_options.sort === 'hot') {
+    xu_orderSql = 'i.view_count DESC, favorite_count DESC, i.created_at DESC';
+  } else if (xu_options.sort === 'wanted') {
+    xu_orderSql = 'favorite_count DESC, i.view_count DESC, i.created_at DESC';
+  }
+
   const xu_rows = await xu_query(
-    xu_itemSelect + xu_whereSql + ' ORDER BY i.created_at DESC, i.id DESC LIMIT ' + xu_pageInfo.size + ' OFFSET ' + xu_pageInfo.offset,
+    xu_itemSelect + xu_whereSql + ' ORDER BY ' + xu_orderSql + ' LIMIT ' + xu_pageInfo.size + ' OFFSET ' + xu_pageInfo.offset,
     xu_params
   );
   const xu_list = xu_rows.map(xu_mapItem);
@@ -194,6 +220,7 @@ xu_router.get('/', xu_optionalAuth, xu_wrap(async function (xu_req, xu_res) {
     exchangeType: xu_queryParams.exchangeType,
     maxDistance: xu_queryParams.distance,
     keyword: xu_queryParams.keyword,
+    sort: xu_queryParams.sort,
     userId: xu_req.xu_user ? xu_req.xu_user.id : null
   });
   xu_ok(xu_res, xu_data);
@@ -206,9 +233,87 @@ xu_router.get('/search', xu_optionalAuth, xu_wrap(async function (xu_req, xu_res
     page: xu_queryParams.page,
     size: xu_queryParams.size,
     keyword: xu_keyword,
+    sort: xu_queryParams.sort,
     userId: xu_req.xu_user ? xu_req.xu_user.id : null
   });
   xu_ok(xu_res, xu_data);
+}));
+
+/**
+ * 查询某个物品的评论列表
+ */
+xu_router.get('/:id/comments', xu_wrap(async function (xu_req, xu_res) {
+  const xu_id = parseInt(xu_req.params.id, 10);
+  if (!Number.isFinite(xu_id) || xu_id < 1) {
+    xu_fail(xu_res, 400, '物品 ID 不合法');
+    return;
+  }
+
+  const xu_itemRows = await xu_query('SELECT id FROM xu_item WHERE id = ? LIMIT 1', [xu_id]);
+  if (xu_itemRows.length === 0) {
+    xu_fail(xu_res, 404, '物品不存在');
+    return;
+  }
+
+  const xu_pageInfo = xu_pagination({ page: xu_req.query.page, size: xu_req.query.size });
+  const xu_countRows = await xu_query(
+    'SELECT COUNT(*) AS xu_total FROM xu_comment WHERE item_id = ? AND status = 1',
+    [xu_id]
+  );
+  const xu_rows = await xu_query(
+    'SELECT cm.*, u.nickname AS user_nickname, u.avatar AS user_avatar ' +
+    'FROM xu_comment cm LEFT JOIN xu_user u ON cm.user_id = u.id ' +
+    'WHERE cm.item_id = ? AND cm.status = 1 ' +
+    'ORDER BY cm.created_at DESC, cm.id DESC LIMIT ' + xu_pageInfo.size + ' OFFSET ' + xu_pageInfo.offset,
+    [xu_id]
+  );
+
+  xu_ok(xu_res, {
+    total: Number(xu_countRows[0].xu_total),
+    list: xu_rows.map(xu_mapComment),
+    page: xu_pageInfo.page,
+    size: xu_pageInfo.size
+  });
+}));
+
+/**
+ * 发表评论（需要登录）
+ */
+xu_router.post('/:id/comments', xu_requireAuth, xu_wrap(async function (xu_req, xu_res) {
+  const xu_id = parseInt(xu_req.params.id, 10);
+  if (!Number.isFinite(xu_id) || xu_id < 1) {
+    xu_fail(xu_res, 400, '物品 ID 不合法');
+    return;
+  }
+
+  const xu_content = typeof xu_req.body.content === 'string' ? xu_req.body.content.trim() : '';
+  if (!xu_content) {
+    xu_fail(xu_res, 400, '请输入评论内容');
+    return;
+  }
+  if (xu_content.length > 200) {
+    xu_fail(xu_res, 400, '评论内容不能超过 200 字');
+    return;
+  }
+
+  const xu_itemRows = await xu_query('SELECT id FROM xu_item WHERE id = ? LIMIT 1', [xu_id]);
+  if (xu_itemRows.length === 0) {
+    xu_fail(xu_res, 404, '物品不存在');
+    return;
+  }
+
+  const xu_result = await xu_query(
+    'INSERT INTO xu_comment (item_id, user_id, content, status) VALUES (?, ?, ?, 1)',
+    [xu_id, xu_req.xu_user.id, xu_content]
+  );
+  const xu_rows = await xu_query(
+    'SELECT cm.*, u.nickname AS user_nickname, u.avatar AS user_avatar ' +
+    'FROM xu_comment cm LEFT JOIN xu_user u ON cm.user_id = u.id WHERE cm.id = ? LIMIT 1',
+    [xu_result.insertId]
+  );
+
+  console.log('[xu_items] 用户 ' + xu_req.xu_user.username + ' 评论物品 ' + xu_id);
+  xu_ok(xu_res, xu_mapComment(xu_rows[0]), '评论成功');
 }));
 
 xu_router.get('/:id', xu_optionalAuth, xu_wrap(async function (xu_req, xu_res) {
@@ -217,6 +322,7 @@ xu_router.get('/:id', xu_optionalAuth, xu_wrap(async function (xu_req, xu_res) {
     xu_fail(xu_res, 400, '物品 ID 不合法');
     return;
   }
+  await xu_query('UPDATE xu_item SET view_count = view_count + 1 WHERE id = ?', [xu_id]);
   const xu_item = await xu_fetchItemDetail(xu_id, xu_req.xu_user ? xu_req.xu_user.id : null);
   if (!xu_item) {
     xu_fail(xu_res, 404, '物品不存在');

@@ -1,4 +1,4 @@
-/* 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash */
+/* 姓名：徐梓轩 | 学号：24001011020 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash */
 
 /* ============================================================
    详情页：左 46% 大图 + 右 54% 信息（闲鱼商品详情风格）
@@ -477,4 +477,193 @@
   .xu_detail-price {
     font-size: 26px;
   }
+}
+
+/* ========== 浏览量与评论 ========== */
+.xu_detail-wants-sep {
+  margin: 0 1px;
+  opacity: 0.45;
+}
+
+.xu_detail-comments {
+  padding: 18px 22px;
+  border: 1px solid var(--xu_line);
+  border-radius: 12px;
+  background: var(--xu_white);
+}
+
+.xu_detail-comment-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--xu_yellow_soft);
+  color: #7a5d00;
+  font-size: 12px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.xu_detail-comment-login {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fffbe6;
+  border: 1px solid #ffe9a8;
+  color: #7a5d00;
+  font-size: 12.5px;
+}
+
+.xu_detail-comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.xu_detail-comment-form .xu_textarea {
+  min-height: 82px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.xu_detail-comment-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.xu_detail-comment-tip {
+  color: var(--xu_muted);
+  font-size: 12px;
+}
+
+.xu_detail-comment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.xu_detail-comment {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #fafafa;
+  border: 1px solid #f0f0f2;
+}
+
+.xu_detail-comment-avatar {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--xu_yellow_soft);
+}
+
+.xu_detail-comment-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.xu_detail-comment-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.xu_detail-comment-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--xu_text);
+}
+
+.xu_detail-comment-time {
+  flex: none;
+  font-size: 11.5px;
+  color: var(--xu_muted);
+}
+
+.xu_detail-comment-text {
+  margin: 4px 0 0;
+  color: #4a4a50;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.xu_detail-comment-empty {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #fafafa;
+  color: var(--xu_muted);
+  font-size: 12.5px;
+  text-align: center;
+}
+
+@media (max-width: 899px) {
+  .xu_detail-comments {
+    padding: 16px;
+  }
+
+  .xu_detail-comment-actions {
+    align-items: flex-end;
+  }
+}
+
+/* ========== 加入对比 ========== */
+.xu_detail-extra-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.xu_detail-compare-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--xu_line);
+  border-radius: 999px;
+  background: var(--xu_white);
+  color: var(--xu_text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.xu_detail-compare-btn:hover:not(:disabled) {
+  border-color: var(--xu_black);
+  background: #fffbe6;
+  color: var(--xu_black);
+}
+
+.xu_detail-compare-btn:disabled {
+  border-color: var(--xu_line);
+  background: #f6f6f7;
+  color: var(--xu_muted);
+  cursor: default;
+}
+
+.xu_detail-compare-link {
+  color: #8a6d00;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
