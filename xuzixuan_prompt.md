@@ -149,3 +149,8 @@
 提示词全文：
 
 > 把源代码压缩包和数据库到`D:\Users\lenovo\Desktop\24001011020-徐梓轩（新）`
+## 2026-12-17 16:35 | DeepSeek-V4.1-Flash
+
+提示词全文：
+
+> 让首页可以运行到https://github.com/xxx12-66/xuzixuan666
